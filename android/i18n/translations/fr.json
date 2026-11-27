@@ -2,7 +2,7 @@
   "strings": {
     "app_name": "Coucou pour Android",
     "about_credit": "Coucou pour Android, par Rhytam Biswas. Fait partie de Coucou par Louis Raillé.",
-    "about_repo": "github.com/Louis-CFM/coucou",
+    "about_repo": "github.com/Halfszin/melow",
     "licences_title": "Licences",
     "licences_intro": "Le code de Coucou est sous licence MIT. Le nom, le personnage, l'icône et les sons appartiennent à Louis Raillé et n'en font pas partie. Les bibliothèques sont listées avec leur licence.",
     "about_assets": "Le nom Coucou, le personnage Mochi, l'icône et les sons sont © Louis Raillé et utilisés avec sa permission. Le code Android est © Rhytam Biswas, publié sous licence MIT.",

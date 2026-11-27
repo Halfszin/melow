@@ -2,7 +2,7 @@
   "strings": {
     "app_name": "Coucou for Android",
     "about_credit": "Coucou for Android，作者 Rhytam Biswas。属于 Louis Raillé 的 Coucou。",
-    "about_repo": "github.com/Louis-CFM/coucou",
+    "about_repo": "github.com/Halfszin/melow",
     "licences_title": "许可证",
     "licences_intro": "Coucou 的代码采用 MIT 许可证。名称、角色、图标和声音属于 Louis Raillé，不在该许可证之内。各个库及其许可证列在下方。",
     "about_assets": "Coucou 这个名称、Mochi 角色、图标和声音的版权归 © Louis Raillé 所有，并经其许可使用。Android 代码版权归 © Rhytam Biswas 所有，以 MIT 许可证发布。",

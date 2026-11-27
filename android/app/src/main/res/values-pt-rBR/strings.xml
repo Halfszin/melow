@@ -3,7 +3,7 @@
 <resources>
     <string name="app_name">Coucou para Android</string>
     <string name="about_credit">Coucou para Android, de Rhytam Biswas. Parte do Coucou de Louis Raillé.</string>
-    <string name="about_repo">github.com/Louis-CFM/coucou</string>
+    <string name="about_repo">github.com/Halfszin/melow</string>
     <string name="licences_title">Licenças</string>
     <string name="licences_intro">O código do Coucou tem licença MIT. O nome, o personagem, o ícone e os sons são de Louis Raillé e não estão sob essa licença. As bibliotecas são listadas com a sua licença.</string>
     <string name="about_assets">O nome Coucou, o personagem Mochi, o ícone e os sons são © Louis Raillé e usados com permissão. O código Android é © Rhytam Biswas, publicado sob a licença MIT.</string>

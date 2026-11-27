@@ -3,7 +3,7 @@
 <resources>
     <string name="app_name">Android용 Coucou</string>
     <string name="about_credit">Rhytam Biswas가 개발한 Android용 Coucou입니다. Louis Raillé의 Coucou 프로젝트에 속합니다.</string>
-    <string name="about_repo">github.com/Louis-CFM/coucou</string>
+    <string name="about_repo">github.com/Halfszin/melow</string>
     <string name="licences_title">라이선스</string>
     <string name="licences_intro">Coucou 코드는 MIT 라이선스로 제공됩니다. 이름, 캐릭터, 아이콘, 사운드는 Louis Raillé의 소유이며 MIT 라이선스에 포함되지 않습니다. 각 라이브러리와 해당 라이선스가 아래에 나열되어 있습니다.</string>
     <string name="about_assets">Coucou 이름, Mochi 캐릭터, 아이콘, 사운드의 저작권은 © Louis Raillé에 있으며 허가를 받아 사용합니다. Android 코드의 저작권은 © Rhytam Biswas에 있으며 MIT 라이선스로 공개됩니다.</string>

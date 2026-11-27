@@ -194,8 +194,8 @@ stdenv.mkDerivation {
       leaving what you are doing. Also: Flow dictation with Parakeet offline, and a
       notetaker for your calls.
     '';
-    homepage = "https://github.com/Louis-CFM/coucou";
-    changelog = "https://github.com/Louis-CFM/coucou/blob/main/CHANGELOG.md";
+    homepage = "https://github.com/Halfszin/melow";
+    changelog = "https://github.com/Halfszin/melow/blob/main/CHANGELOG.md";
     # The code is MIT. The name, Mochi, the icon and the sounds are © Louis Raillé
     # (LICENSE-ASSETS.md): building and running it for yourself is allowed,
     # redistributing binaries is not without written permission. Hence `unfree`,

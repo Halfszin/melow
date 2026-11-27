@@ -2,7 +2,7 @@
 {
   description = "Coucou: Mochi lives at the top of your screen and keeps an eye on your AI coding agents";
 
-  # Try it:          nix run github:Louis-CFM/coucou
+  # Try it:          nix run github:Halfszin/melow
   # On NixOS, add the flake to your inputs, then:
   #   environment.systemPackages = [ inputs.coucou.packages.${pkgs.stdenv.hostPlatform.system}.default ];
   # Through the overlay instead, allow it in your own nixpkgs config, since the
