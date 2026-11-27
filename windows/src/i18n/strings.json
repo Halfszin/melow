@@ -1337,21 +1337,6 @@
    "ko": "앗, Claude 계정에 결제 문제가 있어요.",
    "ja": "Claude アカウントの請求に問題があります。"
   },
-  "Botan: Maru is leaving the notch.": {
-   "zh-Hans": "Botan：Maru 要离开刘海了。",
-   "hi": "Botan: Maru नॉच से बाहर आ रहा है।",
-   "es": "Botan: Maru sale del notch.",
-   "ar": "Botan: يغادر Maru النوتش.",
-   "fr": "Botan : Maru quitte le notch.",
-   "bn": "Botan: Maru নচ ছেড়ে বেরিয়ে আসছে।",
-   "pt-BR": "Botan: o Maru está saindo do notch.",
-   "ru": "Botan: Maru покидает вырез.",
-   "id": "Botan: Maru keluar dari notch.",
-   "de": "Botan: Maru verlässt die Notch.",
-   "tr": "Botan: Maru çentikten çıkıyor.",
-   "ko": "Botan: Maru가 노치를 떠나요.",
-   "ja": "Botan：Maru がノッチを飛び出します。"
-  },
   "Both use Claude, on your Claude plan through Claude Code or with your own key: only the words go to Anthropic, never your voice, which stays on your Mac. If Claude doesn't answer in time, the words are pasted as heard. Through Claude Code it takes a little longer than with a key.": {
    "zh-Hans": "两者都使用 Claude：通过 Claude Code 使用你的套餐，或使用你自己的密钥。只有文字会发送给 Anthropic，声音始终留在你的 Mac 上。如果 Claude 没有及时回复，就按听到的原文粘贴。通过 Claude Code 会比用密钥稍慢一些。",
    "hi": "दोनों Claude का उपयोग करते हैं, Claude Code के ज़रिए आपके प्लान पर या आपकी अपनी कुंजी से: सिर्फ़ शब्द Anthropic को जाते हैं, आपकी आवाज़ कभी नहीं, वह आपके Mac पर रहती है। अगर Claude समय पर जवाब न दे, तो शब्द जैसे सुने गए वैसे पेस्ट होते हैं। Claude Code के ज़रिए कुंजी की तुलना में थोड़ा ज़्यादा समय लगता है।",
@@ -1456,21 +1441,6 @@
    "tr": "En yoğun gün",
    "ko": "제일 바빴던 날",
    "ja": "最も忙しかった日"
-  },
-  "Buy Maru a coffee": {
-   "zh-Hans": "请 Maru 喝咖啡",
-   "hi": "Maru को कॉफ़ी पिलाएँ",
-   "es": "Invitar a Maru a un café",
-   "ar": "ادعُ Maru إلى قهوة",
-   "fr": "Offrir un café à Maru",
-   "bn": "Maru-কে কফি খাওয়ান",
-   "pt-BR": "Pagar um café para o Maru",
-   "ru": "Угостить Maru кофе",
-   "id": "Traktir Maru kopi",
-   "de": "Maru einen Kaffee spendieren",
-   "tr": "Maru’ye kahve ısmarla",
-   "ko": "모찌에게 커피 사 주기",
-   "ja": "Maru にコーヒーをおごる"
   },
   "COMMANDS": {
    "zh-Hans": "命令",
@@ -2671,21 +2641,6 @@
    "tr": "Kohako yapıştıramadı: sözlerin kopyalandı. ⌘V tuşlarına bas ve Kohako'nun senin için yapıştırabilmesi için Erişilebilirlik izni ver.",
    "ko": "붙여넣기에 실패해서 대신 복사해 뒀어요. ⌘V를 누르고, 다음엔 알아서 붙여넣도록 손쉬운 사용을 허용해 주세요.",
    "ja": "Kohako はペーストできませんでした。言葉はコピーされています。⌘V を押し、アクセシビリティを許可すると自動でペーストされます。"
-  },
-  "Kohako is free and open source. If it saves you time, you can buy Maru a coffee.": {
-   "zh-Hans": "Kohako 免费且开源。如果它帮你节省了时间，可以请 Maru 喝杯咖啡。",
-   "hi": "Kohako मुफ़्त और ओपन सोर्स है। अगर यह आपका समय बचाता है, तो Maru को एक कॉफ़ी पिला सकते हैं।",
-   "es": "Kohako es gratis y de código abierto. Si te ahorra tiempo, puedes invitar a Maru a un café.",
-   "ar": "Kohako مجاني ومفتوح المصدر. إن وفّر عليك الوقت، يمكنك دعوة Maru إلى قهوة.",
-   "fr": "Kohako est gratuit et open source. S’il te fait gagner du temps, tu peux offrir un café à Maru.",
-   "bn": "Kohako বিনামূল্যে ও ওপেন সোর্স। এটি আপনার সময় বাঁচালে Maru-কে এক কাপ কফি খাওয়াতে পারেন।",
-   "pt-BR": "O Kohako é gratuito e de código aberto. Se ele economiza seu tempo, você pode pagar um café para o Maru.",
-   "ru": "Kohako бесплатный и с открытым кодом. Если он экономит вам время, можно угостить Maru кофе.",
-   "id": "Kohako gratis dan open source. Kalau ini menghemat waktumu, kamu bisa traktir Maru kopi.",
-   "de": "Kohako ist kostenlos und Open Source. Wenn es dir Zeit spart, kannst du Maru einen Kaffee spendieren.",
-   "tr": "Kohako ücretsiz ve açık kaynak. Sana zaman kazandırıyorsa Maru’ye bir kahve ısmarlayabilirsin.",
-   "ko": "Kohako는 무료 오픈소스예요. 시간을 아껴 줬다면 모찌에게 커피 한 잔 사 주세요.",
-   "ja": "Kohako は無料のオープンソースです。時間の節約になったら、Maru にコーヒーをおごってください。"
   },
   "Kohako is not allowed to control Mail. Allow it in Privacy & Security → Automation.": {
    "zh-Hans": "Kohako 无权控制“邮件”。请在“隐私与安全性”→“自动化”中允许。",
@@ -4936,21 +4891,6 @@
    "tr": "Entegrasyonlar",
    "ko": "연동",
    "ja": "連携"
-  },
-  "Join the founders": {
-   "zh-Hans": "加入创始成员",
-   "hi": "फ़ाउंडर्स में शामिल हों",
-   "es": "Únete a los fundadores",
-   "ar": "انضم إلى المؤسسين",
-   "fr": "Rejoindre les founders",
-   "bn": "ফাউন্ডারদের দলে যোগ দিন",
-   "pt-BR": "Entrar para os fundadores",
-   "ru": "Стать основателем",
-   "id": "Gabung jadi founder",
-   "de": "Founder werden",
-   "tr": "Kuruculara katıl",
-   "ko": "파운더로 참여하기",
-   "ja": "ファウンダーに参加する"
   },
   "Journal": {
    "zh-Hans": "记录",
@@ -12631,21 +12571,6 @@
    "tr": "Yapay zekâ abonelikleriniz",
    "ko": "내 AI 구독",
    "ja": "あなたのAIサブスクリプション"
-  },
-  "Your Kohako so far": {
-   "zh-Hans": "你的 Kohako 至今",
-   "hi": "अब तक आपका Kohako",
-   "es": "Tu Kohako hasta ahora",
-   "ar": "Kohako الخاص بك حتى الآن",
-   "fr": "Ton Kohako jusqu’ici",
-   "bn": "এ পর্যন্ত আপনার Kohako",
-   "pt-BR": "Seu Kohako até agora",
-   "ru": "Ваш Kohako на сегодня",
-   "id": "Kohako-mu sejauh ini",
-   "de": "Dein Kohako bisher",
-   "tr": "Şimdiye kadar Kohako’n",
-   "ko": "지금까지의 Kohako",
-   "ja": "これまでのあなたの Kohako"
   },
   "Your Mac is hot": {
    "zh-Hans": "你的 Mac 很热",

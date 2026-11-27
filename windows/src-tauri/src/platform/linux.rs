@@ -651,6 +651,11 @@ fn start_pointer_watch() {
 /// multi-monitor Hyprland or Sway desktop the island wandered from one screen
 /// to the other every time it was remapped. A no-op for a regular window, which
 /// `set_position` already places.
+/// No single call moves and resizes a GTK window: the caller sets both.
+pub fn set_bounds(_win: &WebviewWindow, _x: i32, _y: i32, _w: u32, _h: u32) -> bool {
+    false
+}
+
 pub fn pin_to_monitor(win: &WebviewWindow, x: i32, y: i32) {
     if !LAYER_SURFACE.load(Ordering::Relaxed) {
         return;

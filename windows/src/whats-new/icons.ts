@@ -44,14 +44,3 @@ export const WHATS_NEW_ICONS: Record<IconName, string> = {
   // ladybug
   bug: "M8.5 8.5h7a2.5 2.5 0 0 1 2.5 2.5v3a6 6 0 0 1-12 0v-3a2.5 2.5 0 0 1 2.5-2.5zM9.5 8.5a2.5 2.5 0 0 1 5 0M12 8.5V20M4 12h2M18 12h2M4.5 17.5 6.5 16M19.5 17.5 17.5 16",
 };
-
-/** Small icons on the "Your Kohako so far" chips. */
-export const STAT_ICONS = {
-  agentSessions: WHATS_NEW_ICONS.terminal,
-  agentTime: WHATS_NEW_ICONS.clock,
-  linesAdded: "M8.5 7 4 12l4.5 5M15.5 7 20 12l-4.5 5",
-  approvals: "M5 12.5 9.5 17 19 7.5",
-  words: WHATS_NEW_ICONS.mic,
-  saved: WHATS_NEW_ICONS.bolt,
-  calls: "M5.5 3.5h3l1.5 4-2 1.3a10 10 0 0 0 7.2 7.2l1.3-2 4 1.5v3a1.5 1.5 0 0 1-1.6 1.5A16.5 16.5 0 0 1 4 5.1 1.5 1.5 0 0 1 5.5 3.5z",
-} as const;

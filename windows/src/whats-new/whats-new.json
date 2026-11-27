@@ -2,6 +2,81 @@
   "about": "What's new, shown once in the island after Kohako updates itself (src/whats-new/). Every Windows and Linux release adds its entry here, in the 14 languages: 1 to 4 items, a short title and one line each, an icon from scripts/test-whats-new.py. python3 scripts/test-whats-new.py checks it.",
   "releases": [
     {
+      "version": "0.6.2",
+      "items": [
+        {
+          "icon": "bolt",
+          "title": {
+            "en": "The island folds back faster",
+            "zh-Hans": "岛收起得更快了",
+            "hi": "आइलैंड अब जल्दी सिमटता है",
+            "es": "La isla se recoge más rápido",
+            "ar": "تنطوي الجزيرة أسرع",
+            "fr": "L'île se replie plus vite",
+            "bn": "আইল্যান্ড এখন দ্রুত গুটিয়ে যায়",
+            "pt-BR": "A ilha recolhe mais rápido",
+            "ru": "Остров сворачивается быстрее",
+            "id": "Pulau menutup lebih cepat",
+            "de": "Die Insel klappt schneller zu",
+            "tr": "Ada daha hızlı kapanıyor",
+            "ko": "아일랜드가 더 빨리 접혀요",
+            "ja": "アイランドがすぐ閉じるように"
+          },
+          "detail": {
+            "en": "1.5 s after the pointer leaves, instead of a minute.",
+            "zh-Hans": "指针离开 1.5 秒后收起，而不是一分钟。",
+            "hi": "पॉइंटर हटने के 1.5 सेकंड बाद, एक मिनट नहीं।",
+            "es": "1,5 s después de que salga el puntero, en vez de un minuto.",
+            "ar": "بعد 1.5 ثانية من مغادرة المؤشر، بدل دقيقة.",
+            "fr": "1,5 s après le départ du pointeur, au lieu d'une minute.",
+            "bn": "পয়েন্টার সরার ১.৫ সেকেন্ড পরে, এক মিনিট নয়।",
+            "pt-BR": "1,5 s depois que o mouse sai, em vez de um minuto.",
+            "ru": "Через 1,5 с после ухода курсора, а не через минуту.",
+            "id": "1,5 detik setelah penunjuk pergi, bukan semenit.",
+            "de": "1,5 s nachdem der Zeiger geht, statt nach einer Minute.",
+            "tr": "İmleç ayrıldıktan 1,5 sn sonra, bir dakika değil.",
+            "ko": "포인터가 떠나고 1.5초 뒤에, 1분이 아니라.",
+            "ja": "ポインターが離れて 1.5 秒後に。1 分ではなく。"
+          }
+        },
+        {
+          "icon": "bug",
+          "title": {
+            "en": "No more flicker on hover",
+            "zh-Hans": "悬停时不再闪烁",
+            "hi": "होवर पर अब झिलमिलाहट नहीं",
+            "es": "Sin parpadeo al pasar el ratón",
+            "ar": "لا وميض عند التمرير",
+            "fr": "Plus de clignotement au survol",
+            "bn": "হোভারে আর ঝিলমিল নেই",
+            "pt-BR": "Sem piscar ao passar o mouse",
+            "ru": "Без мерцания при наведении",
+            "id": "Tak ada kedip saat diarahkan",
+            "de": "Kein Flackern mehr beim Überfahren",
+            "tr": "Üzerine gelince titreme yok",
+            "ko": "마우스를 올려도 깜빡이지 않아요",
+            "ja": "ホバー時のちらつきを解消"
+          },
+          "detail": {
+            "en": "The island grows in place instead of jumping aside for a frame.",
+            "zh-Hans": "岛在原地展开，不再闪到一旁。",
+            "hi": "आइलैंड अपनी जगह पर बढ़ता है, एक फ्रेम के लिए किनारे नहीं कूदता।",
+            "es": "La isla crece en su sitio, sin saltar a un lado un instante.",
+            "ar": "تكبر الجزيرة في مكانها بدل القفز جانبًا للحظة.",
+            "fr": "L'île grandit sur place au lieu de sauter de côté un instant.",
+            "bn": "আইল্যান্ড নিজের জায়গায় বড় হয়, এক ঝলকের জন্য পাশে লাফায় না।",
+            "pt-BR": "A ilha cresce no lugar, sem pular para o lado por um instante.",
+            "ru": "Остров растёт на месте, а не прыгает в сторону на кадр.",
+            "id": "Pulau membesar di tempat, tak melompat ke samping sesaat.",
+            "de": "Die Insel wächst an Ort und Stelle, statt kurz zur Seite zu springen.",
+            "tr": "Ada yerinde büyüyor, bir an yana sıçramıyor.",
+            "ko": "아일랜드가 옆으로 튀지 않고 제자리에서 커져요.",
+            "ja": "アイランドが一瞬横に飛ばず、その場で広がります。"
+          }
+        }
+      ]
+    },
+    {
       "version": "0.6.1",
       "items": [
         {

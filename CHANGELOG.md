@@ -7,7 +7,6 @@
 ## 0.6.1 — November 19, 2026
 
 - **Maru no longer weighs down 120 Hz Macs** — on a ProMotion screen Maru was redrawn 120 times a second, even folded in the notch: 35 to 60 % CPU, and as much again in WindowServer. He is now drawn at 60 fps while the island is open and 30 folded, the mini Marus at 30, with the same motion on every screen; on a ProMotion Mac he also stops moving twice as fast (#1116, found by @liztim17)
-- **Botan, the founders list** — the "Your Kohako so far" step of the card shown after an update has one more line: *Botan: Maru is leaving the notch. Join the founders ↗*, which opens [louisraille.fr/botan](https://louisraille.fr/botan). Botan is Maru on a little device that snaps onto the back of your iPhone. The Kohako page has the same link
 - **No crash when Kohako asks for speech recognition** (#1128 by @luchdom)
 - **Flow on macOS 27** — Flow no longer crashes when it reads your keyboard layouts (#1110 by @chennurivarun)
 - **Flow pastes your words as heard** when the clean-up model answers or refuses instead of rewriting them (#1124 by @liztim17)
@@ -70,7 +69,6 @@ Fixes:
 - **Settings → General follows changes made from the island**, and a failed drop's note no longer reopens a folded island (#695, #696 by @mahach666)
 - **Instant page switches in Settings** *(Linux)* (#906 by @RomainBrocheton)
 - **The finished card goes away when a new prompt comes** (#587) and **the GitHub week strip is graded against its own week** (#611), by @rollecode
-- **Botan, the founders list** — the second step of the card shown after an update has one more line, *Botan: Maru is leaving the notch. Join the founders ↗*, which opens [louisraille.fr/botan](https://louisraille.fr/botan). The card is a little taller for it
 
 ## Android 0.6.0 — November 21, 2026
 
@@ -226,7 +224,6 @@ Maru tells you a new version waits, and after the update he shows you what it br
 
 - **Maru turns blue when a new version waits** *(macOS, GitHub build)* — once you agreed to look for updates, a newer Kohako turns Maru blue with a little up arrow whenever he has nothing else to tell you, in the notch and in the menu bar, and opening the notch shows **Update now** first (it is also the first line of the menu). Later hides it for a day. Approvals and questions always come first
 - **What's new, after the update** — once Kohako updated itself, the notch shows what the new version brings (with an icon each, in your language), then *Your Kohako so far*: agent sessions, time with your agents, lines written, approvals from the notch, words dictated and time saved with Flow, calls transcribed. All of it is counted on your Mac and never leaves it
-- **Buy Maru a coffee** — Kohako stays free and open source; if it saves you time, the last step of What's new has a coffee for Maru (Stripe, the same page as Kohako's website)
 
 ## Windows and Linux 0.5.2 — October 22, 2026
 

@@ -9,8 +9,8 @@ import { NO_UPDATE } from "../src/core/update.ts";
 import { BotEngine } from "../src/maru/engine.ts";
 import { WHATS_NEW_ICONS } from "../src/whats-new/icons.ts";
 import {
-  COFFEE_URL, ICON_NAMES, LATER_MS, compareVersions, decideOnLaunch, iconName, localized, releaseFor,
-  releasePage, showsUpdateHint, soFar, updateWaiting, usedBefore,
+  ICON_NAMES, LATER_MS, compareVersions, decideOnLaunch, iconName, localized, releaseFor,
+  releasePage, showsUpdateHint, updateWaiting, usedBefore,
 } from "../src/whats-new/whats-new.ts";
 
 const FILE = JSON.parse(readFileSync(new URL("../src/whats-new/whats-new.json", import.meta.url), "utf8"));
@@ -81,35 +81,6 @@ test("signs of an earlier install", () => {
   assert.equal(usedBefore({ consent: null, history: empty, dictations: 0, notes: 1 }), true);
 });
 
-test("your Kohako so far: every kept number, zeros left out", () => {
-  const turn = (start, end, linesAdded) => ({
-    agent: "claude-code", project: "p", start, end, filesChanged: 1, linesAdded, linesRemoved: 3, commandsRun: 0, questions: 0,
-  });
-  const history = {
-    // Two turns overlap: their time counts once (10 min + 20 min - 5 min overlap = 25 min).
-    turns: [turn(0, 600, 40), turn(300, 1500, 60)],
-    decisions: [
-      { agent: "claude-code", date: 1, decision: "allow" },
-      { agent: "claude-code", date: 2, decision: "always" },
-      { agent: "claude-code", date: 3, decision: "deny" },
-      { agent: "claude-code", date: 4, decision: "ask" },
-    ],
-    prefs: {},
-  };
-  const stats = soFar({ history, flow: { words: 1234.7, minutesSaved: 18.2, dictations: 9 }, calls: 2 });
-  assert.deepEqual(stats, [
-    { kind: "agentSessions", value: 2 },
-    { kind: "agentTime", value: 25 },
-    { kind: "linesAdded", value: 100 },
-    { kind: "approvals", value: 3 },
-    { kind: "words", value: 1234 },
-    { kind: "saved", value: 18 },
-    { kind: "calls", value: 2 },
-  ]);
-  assert.deepEqual(soFar({ history: null, flow: null, calls: 0 }), [], "a quiet install: nothing to count");
-  assert.deepEqual(soFar({ history: null, flow: { words: 50, minutesSaved: 0, dictations: 3 }, calls: Number.NaN }), [{ kind: "words", value: 50 }]);
-});
-
 const out = (version = "0.6.0") => ({
   ...NO_UPDATE,
   consent: true,
@@ -153,9 +124,7 @@ test("the blue only when Maru has nothing else to say", () => {
   assert.equal(showsUpdateHint(false, "idle", false), false);
 });
 
-test("All changes and the coffee", () => {
+test("All changes", () => {
   assert.equal(releasePage("windows", "0.5.2"), "https://github.com/Halfszin/melow/releases/tag/windows-v0.5.2");
   assert.equal(releasePage("linux", "0.5.2"), "https://github.com/Halfszin/melow/releases/tag/linux-v0.5.2");
-  const site = readFileSync(new URL("../../docs/index.html", import.meta.url), "utf8");
-  assert.ok(site.includes(COFFEE_URL), "the same link as the Kohako page");
 });

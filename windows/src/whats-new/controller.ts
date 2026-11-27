@@ -12,11 +12,10 @@ import { FlowBridge } from "../core/flow";
 import type { IslandViewName } from "../core/layout";
 import { State } from "../core/state";
 import { Updates } from "../island/update";
-import { sampleHistory, previousWeekStart, type RecapHistory } from "../recap/summary";
 import FILE from "./whats-new.json";
 import {
-  decideOnLaunch, releaseFor, soFar, usedBefore,
-  type Stat, type WhatsNewFile, type WhatsNewRelease,
+  decideOnLaunch, releaseFor, usedBefore,
+  type WhatsNewFile, type WhatsNewRelease,
 } from "./whats-new";
 
 /** What the card needs from the island. */
@@ -55,9 +54,6 @@ function writeLast(version: string) {
 class WhatsNewController {
   /** The release the card shows (null: no card). */
   release: WhatsNewRelease | null = null;
-  stats: Stat[] = [];
-  /** 1: what's new; 2: your Kohako so far. */
-  step: 1 | 2 = 1;
   /** Bumped when the card opens, so the view rebuilds. */
   generation = 0;
   private host: WhatsNewHost | null = null;
@@ -74,8 +70,7 @@ class WhatsNewController {
       if (!location.search.includes("whats-new")) return;
       const release = (FILE as WhatsNewFile).releases[0] ?? null;
       if (!release) return;
-      const history = sampleHistory(previousWeekStart(new Date()));
-      this.prepare(release, soFar({ history, flow: { words: 4210, minutesSaved: 63, dictations: 88 }, calls: 3 }));
+      this.prepare(release);
       this.openWhenQuiet(null, 0);
       return;
     }
@@ -91,7 +86,6 @@ class WhatsNewController {
       FlowBridge.stats(),
       FlowBridge.notes(),
     ]);
-    const calls = notes?.notes.filter((n) => n.status === "ready").length ?? 0;
     const decision = decideOnLaunch({
       current,
       lastSeen,
@@ -107,14 +101,12 @@ class WhatsNewController {
       if (decision.record) writeLast(current);
       return;
     }
-    this.prepare(release, soFar({ history: history as RecapHistory | null, flow: flow?.all ?? null, calls }));
+    this.prepare(release);
     this.openWhenQuiet(current, 0);
   }
 
-  private prepare(release: WhatsNewRelease, stats: Stat[]) {
+  private prepare(release: WhatsNewRelease) {
     this.release = release;
-    this.stats = stats;
-    this.step = 1;
     this.generation++;
   }
 
@@ -135,26 +127,8 @@ class WhatsNewController {
     return State.mode !== "expanded" || QUIET_VIEWS.has(State.view);
   }
 
-  next() {
-    this.step = 2;
-    State.notify();
-  }
-
-  back() {
-    this.step = 1;
-    State.notify();
-  }
-
   /** "All changes": the release page of this version on GitHub. */
   openReleasePage(url: string) {
-    void Bridge.openUrl(url);
-  }
-
-  openCoffee(url: string) {
-    void Bridge.openUrl(url);
-  }
-
-  openBotan(url: string) {
     void Bridge.openUrl(url);
   }
 
