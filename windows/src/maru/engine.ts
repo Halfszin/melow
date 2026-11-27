@@ -825,7 +825,7 @@ export class BotEngine {
     const outfitState = { presence: this.outfitPresence, morph: this.morph };
     if (head) drawOutfitBehind(x, this.outfit, head, outfitState);
 
-    if (!this.isMini) this.drawEars(x, R, rx, ry);
+    this.drawEars(x, R, rx, ry);
     const body = this.bodyPath(rx, ry, R);
     this.drawBody(x, body, R, rx, ry);
 
@@ -953,7 +953,8 @@ export class BotEngine {
       // The far ear narrows as he turns away from it.
       const face = Math.max(0.45, Math.cos(this.yaw - sd * 0.5));
       const w = R * 0.32 * face;
-      const h = R * 0.74 * k;
+      // Minis get shorter ears: their canvas overflows a slot only a body tall.
+      const h = R * (this.isMini ? 0.6 : 0.74) * k;
       x.save();
       x.translate(sd * rx * 0.5 + shift, -ry * 0.6 + lift);
       x.rotate(sd * 0.35 + this.physDx * 0.2);
@@ -964,13 +965,17 @@ export class BotEngine {
         x.quadraticCurveTo(ew * 0.55, -eh * 0.7, ew, 0);
         x.closePath();
       };
-      const g = x.createLinearGradient(w, -h, -w, 0);
-      g.addColorStop(0, rgba(BASE_TOP));
-      g.addColorStop(1, rgba(BASE_BOTTOM));
-      x.fillStyle = g;
+      if (this.bodyColor) {
+        x.fillStyle = rgba(this.bodyColor);
+      } else {
+        const g = x.createLinearGradient(w, -h, -w, 0);
+        g.addColorStop(0, rgba(BASE_TOP));
+        g.addColorStop(1, rgba(BASE_BOTTOM));
+        x.fillStyle = g;
+      }
       ear(w, h);
       x.fill();
-      x.fillStyle = EAR_INNER;
+      x.fillStyle = this.bodyColor ? rgba(mix3(this.bodyColor, [1, 1, 1], 0.45)) : EAR_INNER;
       x.translate(0, -h * 0.12);
       ear(w * 0.55, h * 0.72);
       x.fill();
@@ -1063,11 +1068,6 @@ export class BotEngine {
         break;
       case "pill": {
         const hh = Math.max(h * this.open, w * 0.3);
-        if (this.isMini) {
-          roundRectPath(x, -w / 2, -hh / 2, w, hh, Math.min(w / 2, hh / 2));
-          x.fill();
-          break;
-        }
         // Kohako: round eyes with a sparkle while they are open.
         const ww = w * 1.15;
         x.beginPath();

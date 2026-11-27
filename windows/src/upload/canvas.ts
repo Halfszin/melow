@@ -373,6 +373,37 @@ export class UploadCanvas {
 
     const { rx, ry } = bodyPath(ctx, f.morph, R);
 
+    // Cat ears behind the body; they fold away as it turns into the box.
+    const ek = 1 - mc;
+    if (ek > 0.01) {
+      for (const sd of [-1, 1]) {
+        ctx.save();
+        ctx.translate(sd * rx * 0.5, -ry * 0.6);
+        ctx.rotate(sd * 0.35);
+        const ear = (w: number, h: number) => {
+          ctx.beginPath();
+          ctx.moveTo(-w, 0);
+          ctx.quadraticCurveTo(-w * 0.55, -h * 0.7, 0, -h);
+          ctx.quadraticCurveTo(w * 0.55, -h * 0.7, w, 0);
+          ctx.closePath();
+        };
+        const w = R * 0.32;
+        const h = R * 0.74 * ek;
+        const eg = ctx.createLinearGradient(w, -h, -w, 0);
+        eg.addColorStop(0, "#FFD9B8");
+        eg.addColorStop(1, "#F0A673");
+        ctx.fillStyle = eg;
+        ear(w, h);
+        ctx.fill();
+        ctx.translate(0, -h * 0.12);
+        ctx.fillStyle = "rgb(255,160,170)";
+        ear(w * 0.55, h * 0.72);
+        ctx.fill();
+        ctx.restore();
+      }
+      bodyPath(ctx, f.morph, R);
+    }
+
     // Body.
     const bg = ctx.createLinearGradient(rx * 0.7, -ry * 0.9, -rx * 0.8, ry * 0.9);
     bg.addColorStop(0, "#FFD9B8");

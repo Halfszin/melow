@@ -90,7 +90,7 @@ object MaruPainter {
             val outfitCtx = if (head != null) Ctx2D(ComposeGfx(c, Rect(Offset(-w.toFloat(), -h.toFloat()), Offset(w.toFloat(), h.toFloat())))) else null
             if (head != null && outfitCtx != null) drawOutfitBehind(outfitCtx, e.outfit, head, outfitState)
 
-            if (!e.isMini) drawEars(c, e, r, rx, ry)
+            drawEars(c, e, r, rx, ry)
             val body = bodyPath(e, rx, ry, r)
             drawBody(c, e, body, r, rx, ry)
 
@@ -209,11 +209,13 @@ object MaruPainter {
             // The far ear narrows as he turns away from it.
             val face = max(0.45, cos(e.yaw - sd * 0.5))
             val w = r * 0.32 * face
-            val h = r * 0.74 * k
+            // Minis get shorter ears: their canvas overflows a slot only a body tall.
+            val h = r * (if (e.isMini) 0.6 else 0.74) * k
             c.save()
             c.translate((sd * rx * 0.5 + shift).toFloat(), (-ry * 0.6 + lift).toFloat())
             c.rotate(((sd * 0.35 + e.physDx * 0.2) * 180 / PI).toFloat())
-            val g = Paint().apply {
+            val bodyColor = e.bodyColor
+            val g = if (bodyColor != null) fillPaint(bodyColor.color()) else Paint().apply {
                 isAntiAlias = true
                 shader = LinearGradientShader(
                     Offset(w.toFloat(), (-h).toFloat()), Offset((-w).toFloat(), 0f),
@@ -222,7 +224,8 @@ object MaruPainter {
             }
             c.drawPath(ear(w, h), g)
             c.translate(0f, (-h * 0.12).toFloat())
-            c.drawPath(ear(w * 0.55, h * 0.72), fillPaint(EAR_INNER))
+            val inner = if (bodyColor != null) bodyColor.mix(Rgb(1.0, 1.0, 1.0), 0.45).color() else EAR_INNER
+            c.drawPath(ear(w * 0.55, h * 0.72), fillPaint(inner))
             c.restore()
         }
     }
@@ -333,18 +336,14 @@ object MaruPainter {
             EyeShape.WIDE -> drawEyeShape(c, e, nowSec, EyeShape.PILL, w * 1.16, h * 1.12, sd, ink)
             EyeShape.PILL -> {
                 val hh = max(h * e.open, w * 0.3)
-                if (e.isMini) {
-                    roundRect(c, -w / 2, -hh / 2, w, hh, min(w / 2, hh / 2), fill)
-                } else {
-                    // Kohako: round eyes with a sparkle while they are open.
-                    val ww = w * 1.15
-                    val eh2 = hh / 2 * 1.05
-                    c.drawOval(Rect((-ww / 2).toFloat(), (-eh2).toFloat(), (ww / 2).toFloat(), eh2.toFloat()), fill)
-                    if (hh > h * 0.55) {
-                        val white = fillPaint(Color.White)
-                        c.drawCircle(Offset((-ww * 0.16).toFloat(), (-hh * 0.2).toFloat()), (ww * 0.17).toFloat(), white)
-                        c.drawCircle(Offset((ww * 0.14).toFloat(), (hh * 0.18).toFloat()), (ww * 0.07).toFloat(), white)
-                    }
+                // Round eyes with a sparkle while they are open.
+                val ww = w * 1.15
+                val eh2 = hh / 2 * 1.05
+                c.drawOval(Rect((-ww / 2).toFloat(), (-eh2).toFloat(), (ww / 2).toFloat(), eh2.toFloat()), fill)
+                if (hh > h * 0.55) {
+                    val white = fillPaint(Color.White)
+                    c.drawCircle(Offset((-ww * 0.16).toFloat(), (-hh * 0.2).toFloat()), (ww * 0.17).toFloat(), white)
+                    c.drawCircle(Offset((ww * 0.14).toFloat(), (hh * 0.18).toFloat()), (ww * 0.07).toFloat(), white)
                 }
             }
             EyeShape.DOT -> c.drawCircle(Offset.Zero, (w * 0.45).toFloat(), fill)

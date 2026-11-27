@@ -382,14 +382,14 @@ function maruPath(hw: number, hh: number): Path2D {
   return p;
 }
 
-/** White body gradient. A canvas gradient pads past its ends, so the corners are never left unpainted. */
+/** Peach body gradient (the cat's colours in engine.ts). A canvas gradient pads past its ends, so the corners are never left unpainted. */
 function whiteFill(
   x: CanvasRenderingContext2D, path: Path2D,
   x0: number, y0: number, x1: number, y1: number,
 ) {
   const g = x.createLinearGradient(x0, y0, x1, y1);
-  g.addColorStop(0, "rgb(251,251,252)");
-  g.addColorStop(1, "rgb(231,233,236)");
+  g.addColorStop(0, "rgb(255,217,184)");
+  g.addColorStop(1, "rgb(240,166,115)");
   x.fillStyle = g;
   x.fill(path);
 }
@@ -416,12 +416,66 @@ function drawHandR(x: CanvasRenderingContext2D, hw: number, hh: number, p: Pose)
   x.rotate(h.ang);
   rr(x, -h.L / 2, -h.T / 2, h.L, h.T, h.T / 2);
   const g = x.createLinearGradient(h.L / 2, -h.T / 2, -h.L / 2, h.T / 2);
-  g.addColorStop(0, "rgb(251,251,252)");
-  g.addColorStop(1, "rgb(231,233,236)");
+  g.addColorStop(0, "rgb(255,217,184)");
+  g.addColorStop(1, "rgb(240,166,115)");
   x.fillStyle = g;
   x.fill();
   x.strokeStyle = "rgba(0,0,0,0.08)";
   x.lineWidth = 0.8;
+  x.stroke();
+  x.restore();
+}
+
+/** The cat's two pointed ears, behind the body (as BotEngine.drawEars at rest). */
+function drawEars(x: CanvasRenderingContext2D, hw: number, hh: number) {
+  const R = hh / 0.88;
+  for (const sd of [-1, 1]) {
+    x.save();
+    x.translate(sd * hw * 0.5, -hh * 0.6);
+    x.rotate(sd * 0.35);
+    const ear = (w: number, h: number) => {
+      const e = new Path2D();
+      e.moveTo(-w, 0);
+      e.quadraticCurveTo(-w * 0.55, -h * 0.7, 0, -h);
+      e.quadraticCurveTo(w * 0.55, -h * 0.7, w, 0);
+      e.closePath();
+      return e;
+    };
+    const w = R * 0.32;
+    const h = R * 0.74;
+    whiteFill(x, ear(w, h), w, -h, -w, 0);
+    x.translate(0, -h * 0.12);
+    x.fillStyle = "rgb(255,160,170)";
+    x.fill(ear(w * 0.55, h * 0.72));
+    x.restore();
+  }
+}
+
+/** Cheeks, nose and "w" mouth, following the eyes' look. */
+function drawFace(x: CanvasRenderingContext2D, hw: number, hh: number, lx: number, ly: number, p: Pose) {
+  const R = hh / 0.88;
+  x.fillStyle = "rgba(255,120,150,0.18)";
+  for (const sd of [-1, 1]) {
+    x.beginPath();
+    x.ellipse(sd * hw * 0.55 + lx * 0.5, hh * 0.2, R * 0.17, R * 0.1, 0, 0, Math.PI * 2);
+    x.fill();
+  }
+  const s = R * 0.07;
+  x.save();
+  x.translate(lx, ly + p.hb * 0.15);
+  x.fillStyle = "rgb(232,96,110)";
+  x.beginPath();
+  x.moveTo(-s, -s * 0.5);
+  x.quadraticCurveTo(0, -s * 0.9, s, -s * 0.5);
+  x.quadraticCurveTo(s * 0.4, s * 0.6, 0, s * 0.6);
+  x.quadraticCurveTo(-s * 0.4, s * 0.6, -s, -s * 0.5);
+  x.fill();
+  x.lineWidth = Math.max(0.8, R * 0.035);
+  x.lineCap = "round";
+  x.beginPath();
+  x.moveTo(-s * 1.6, s * 0.9);
+  x.quadraticCurveTo(-s * 0.8, s * 2, 0, s * 0.8);
+  x.quadraticCurveTo(s * 0.8, s * 2, s * 1.6, s * 0.9);
   x.stroke();
   x.restore();
 }
@@ -456,6 +510,7 @@ function drawMaru(x: CanvasRenderingContext2D, p: Pose) {
   drawHandL(x, hw, hh, p);
   drawHandR(x, hw, hh, p);
 
+  drawEars(x, hw, hh);
   const body = maruPath(hw, hh);
   whiteFill(x, body, hw * 0.6, -hh, -hw * 0.6, hh);
 
@@ -470,8 +525,8 @@ function drawMaru(x: CanvasRenderingContext2D, p: Pose) {
   // Eyes
   x.save();
   x.clip(body);
-  x.fillStyle = "#16171A";
-  x.strokeStyle = "#16171A";
+  x.fillStyle = "#3A221A";
+  x.strokeStyle = "#3A221A";
   const er = p.hb * 0.06;
   const sp = p.hb * 0.19;
   const lx = p.lookX * hw * 0.42;
@@ -494,11 +549,19 @@ function drawMaru(x: CanvasRenderingContext2D, p: Pose) {
     } else {
       x.scale(1, Math.max(0.12, p.open));
       x.beginPath();
-      x.arc(0, 0, er, 0, Math.PI * 2);
+      x.arc(0, 0, er * 1.25, 0, Math.PI * 2);
       x.fill();
+      if (p.open > 0.55) {
+        x.fillStyle = "#fff";
+        x.beginPath();
+        x.arc(-er * 0.4, -er * 0.45, er * 0.42, 0, Math.PI * 2);
+        x.fill();
+        x.fillStyle = "#3A221A";
+      }
     }
     x.restore();
   }
+  drawFace(x, hw, hh, lx, ly, p);
   x.restore();
 
   // Activity badge
@@ -578,6 +641,14 @@ function drawMinis(x: CanvasRenderingContext2D, alpha: number) {
     x.scale(scale, scale);
     x.fillStyle = MINI_COLORS[i];
     x.fill(maruPath(5.3, 4));
+    for (const sd of [-1, 1]) {
+      x.beginPath();
+      x.moveTo(sd * 1.2, -3);
+      x.lineTo(sd * 3.6, -6.4);
+      x.lineTo(sd * 4.6, -1.8);
+      x.closePath();
+      x.fill();
+    }
     x.restore();
   });
 }

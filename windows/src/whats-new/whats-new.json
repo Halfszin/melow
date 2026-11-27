@@ -2,6 +2,81 @@
   "about": "What's new, shown once in the island after Kohako updates itself (src/whats-new/). Every Windows and Linux release adds its entry here, in the 14 languages: 1 to 4 items, a short title and one line each, an icon from scripts/test-whats-new.py. python3 scripts/test-whats-new.py checks it.",
   "releases": [
     {
+      "version": "0.6.1",
+      "items": [
+        {
+          "icon": "paint",
+          "title": {
+            "en": "Maru is a peach kitten",
+            "zh-Hans": "Maru 变成了桃色小猫",
+            "hi": "Maru अब आड़ू रंग की बिल्ली है",
+            "es": "Maru es una gatita color melocotón",
+            "ar": "Maru أصبحت قطة بلون الخوخ",
+            "fr": "Maru est un chaton pêche",
+            "bn": "Maru এখন পীচ রঙের বিড়ালছানা",
+            "pt-BR": "O Maru virou um gatinho pêssego",
+            "ru": "Мару теперь персиковый котёнок",
+            "id": "Maru kini anak kucing warna persik",
+            "de": "Maru ist ein pfirsichfarbenes Kätzchen",
+            "tr": "Maru artık şeftali renkli bir kedi",
+            "ko": "Maru가 복숭아색 고양이가 됐어요",
+            "ja": "Maru が桃色の子猫に"
+          },
+          "detail": {
+            "en": "Ears, round eyes and a little nose, in the island, the greeting and the agent pills.",
+            "zh-Hans": "耳朵、圆眼睛和小鼻子，出现在岛、问候和代理标签中。",
+            "hi": "कान, गोल आँखें और छोटी नाक: आइलैंड, स्वागत और एजेंट पिल्स में।",
+            "es": "Orejas, ojos redondos y naricita, en la isla, el saludo y las píldoras.",
+            "ar": "أذنان وعينان مستديرتان وأنف صغير، في الجزيرة والترحيب وشارات الوكلاء.",
+            "fr": "Des oreilles, des yeux ronds et un petit nez, sur l'île, l'accueil et les pastilles.",
+            "bn": "কান, গোল চোখ আর ছোট্ট নাক: আইল্যান্ড, স্বাগত আর এজেন্ট পিলে।",
+            "pt-BR": "Orelhas, olhos redondos e narizinho, na ilha, na saudação e nas pílulas.",
+            "ru": "Ушки, круглые глаза и носик: на острове, в приветствии и плашках.",
+            "id": "Telinga, mata bulat dan hidung kecil, di pulau, sapaan dan pil agen.",
+            "de": "Ohren, runde Augen und ein Näschen: auf der Insel, beim Gruß, in den Pills.",
+            "tr": "Kulaklar, yuvarlak gözler ve minik burun: adada, karşılamada ve rozetlerde.",
+            "ko": "귀, 동그란 눈, 작은 코: 아일랜드, 인사, 에이전트 필에서.",
+            "ja": "耳と丸い目と小さな鼻。アイランド、あいさつ、エージェントのピルで。"
+          }
+        },
+        {
+          "icon": "sparkles",
+          "title": {
+            "en": "A new app icon",
+            "zh-Hans": "新的应用图标",
+            "hi": "नया ऐप आइकन",
+            "es": "Un nuevo icono",
+            "ar": "أيقونة تطبيق جديدة",
+            "fr": "Une nouvelle icône",
+            "bn": "নতুন অ্যাপ আইকন",
+            "pt-BR": "Ícone novo",
+            "ru": "Новая иконка",
+            "id": "Ikon aplikasi baru",
+            "de": "Ein neues App-Symbol",
+            "tr": "Yeni uygulama simgesi",
+            "ko": "새 앱 아이콘",
+            "ja": "新しいアプリアイコン"
+          },
+          "detail": {
+            "en": "The kitten's face, on the taskbar and in the tray.",
+            "zh-Hans": "小猫的脸，出现在任务栏和托盘中。",
+            "hi": "बिल्ली का चेहरा, टास्कबार और ट्रे में।",
+            "es": "La cara de la gatita, en la barra de tareas y la bandeja.",
+            "ar": "وجه القطة، في شريط المهام وفي علبة النظام.",
+            "fr": "La tête du chaton, dans la barre des tâches et la zone de notification.",
+            "bn": "বিড়ালছানার মুখ, টাস্কবার আর ট্রেতে।",
+            "pt-BR": "O rosto do gatinho, na barra de tarefas e na bandeja.",
+            "ru": "Мордочка котёнка на панели задач и в трее.",
+            "id": "Wajah anak kucing, di taskbar dan tray.",
+            "de": "Das Kätzchengesicht in der Taskleiste und im Infobereich.",
+            "tr": "Kedinin yüzü, görev çubuğunda ve tepside.",
+            "ko": "고양이 얼굴, 작업 표시줄과 트레이에.",
+            "ja": "子猫の顔。タスクバーとトレイに。"
+          }
+        }
+      ]
+    },
+    {
       "version": "0.6.0",
       "items": [
         {
