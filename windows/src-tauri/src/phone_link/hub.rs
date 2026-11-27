@@ -73,7 +73,7 @@ const STATES: &[&str] = &[
 ];
 
 /// How a decision gets back to the agent. The app's implementation answers the
-/// waiting `coucou-hook` and closes the card on the island.
+/// waiting `kohako-hook` and closes the card on the island.
 pub trait Host: Send + Sync {
     fn decide(&self, request_id: &str, allow: bool);
     /// A phone answered a question Claude Code asked: each question's text mapped to the label picked (a list of
@@ -166,7 +166,7 @@ pub struct ApprovalIn {
     pub command: String,
 }
 
-/// The values the island stores for Mochi's wardrobe ("auto" follows the seasons on the phone's own calendar).
+/// The values the island stores for Maru's wardrobe ("auto" follows the seasons on the phone's own calendar).
 /// Same raw values as the Mac and the PC; anything else is not sent.
 pub const OUTFIT_CHOICES: [&str; 13] = [
     "auto", "none", "partyHat", "beanie", "crown", "sunglasses", "roundGlasses",
@@ -506,7 +506,7 @@ struct Sub {
     details: bool,
     /// The phone asked for `answers` and the user's switch was on when it connected.
     answers: bool,
-    /// The phone asked for `prefs` (the outfit Mochi wears on the computer).
+    /// The phone asked for `prefs` (the outfit Maru wears on the computer).
     prefs: bool,
     /// The phone asked for `diffs` and the user's switch was on when it connected.
     diffs: bool,
@@ -546,7 +546,7 @@ struct Inner {
     sessions: Vec<Session>,
     approval: Option<Approval>,
     question: Option<Question>,
-    /// What Mochi wears on the computer: one of [`OUTFIT_CHOICES`]; None until the island has said.
+    /// What Maru wears on the computer: one of [`OUTFIT_CHOICES`]; None until the island has said.
     outfit: Option<&'static str>,
     /// The last `usage` line (None: the island has nothing to say).
     usage: Option<Arc<str>>,
@@ -1055,7 +1055,7 @@ impl Hub {
         }
     }
 
-    /// What Mochi wears on the computer ("auto" or an outfit, see [`OUTFIT_CHOICES`]); anything else is ignored.
+    /// What Maru wears on the computer ("auto" or an outfit, see [`OUTFIT_CHOICES`]); anything else is ignored.
     /// Only phones that have `prefs` hear of it, and a new one at once.
     pub fn publish_outfit(&self, outfit: &str) {
         let Some(choice) = OUTFIT_CHOICES.iter().find(|c| **c == outfit) else { return };
@@ -1441,7 +1441,7 @@ mod tests {
             step_count: 3,
             steps: vec!["Read · a.rs".into(), "Edit · a.rs".into()],
             final_line: Some("All done".into()),
-            project: Some("/home/me/work/coucou".into()),
+            project: Some("/home/me/work/kohako".into()),
             color: Some("#2DD4BF".into()),
             ..Default::default()
         }
@@ -1479,7 +1479,7 @@ mod tests {
         assert!(p.get("steps").is_none() && p.get("finalLine").is_none() && p.get("project").is_none() && p.get("color").is_none());
         assert_eq!(r["steps"], json!(["Read · a.rs", "Edit · a.rs"]));
         assert_eq!(r["finalLine"], "All done");
-        assert_eq!(r["project"], "coucou");
+        assert_eq!(r["project"], "kohako");
         assert_eq!(r["color"], "#2DD4BF");
         // and the shared fields are the same for both
         assert_eq!(p["statusText"], r["statusText"]);
@@ -1491,7 +1491,7 @@ mod tests {
         hub.publish(vec![rich("integration_claude")], None, 1_000);
         let (tx, mut rx) = mpsc::channel(8);
         hub.subscribe(tx, 1_001, true);
-        assert_eq!(first_sessions(&mut rx)[0]["project"], "coucou");
+        assert_eq!(first_sessions(&mut rx)[0]["project"], "kohako");
     }
 
     #[test]
@@ -1523,8 +1523,8 @@ mod tests {
 
     #[test]
     fn the_project_is_a_folder_name_never_a_path() {
-        assert_eq!(project_name("/home/me/work/coucou").as_deref(), Some("coucou"));
-        assert_eq!(project_name("/home/me/work/coucou/").as_deref(), Some("coucou"));
+        assert_eq!(project_name("/home/me/work/kohako").as_deref(), Some("kohako"));
+        assert_eq!(project_name("/home/me/work/kohako/").as_deref(), Some("kohako"));
         assert_eq!(project_name("C:\\Users\\me\\proj").as_deref(), Some("proj"));
         assert_eq!(project_name("C:\\Users\\me\\proj\\").as_deref(), Some("proj"));
         assert_eq!(project_name("proj").as_deref(), Some("proj"));
@@ -1580,7 +1580,7 @@ mod tests {
         assert!(!steps.is_empty() && steps.len() < MAX_STEPS);
         assert!(steps.last().unwrap().as_str().unwrap().starts_with("29: "));
         // and the short fields are all still there
-        assert_eq!(list[15]["project"], "coucou");
+        assert_eq!(list[15]["project"], "kohako");
     }
 
     #[test]
@@ -1971,7 +1971,7 @@ mod tests {
 
     #[test]
     fn the_outfit_list_is_the_one_of_the_island() {
-        let ts = include_str!("../../../src/mochi/wardrobe.ts");
+        let ts = include_str!("../../../src/maru/wardrobe.ts");
         let body = ts.split("export const OUTFIT_SELECTIONS = [").nth(1).unwrap().split("] as const").next().unwrap();
         let ids: Vec<&str> = body.split('"').skip(1).step_by(2).collect();
         assert_eq!(ids, OUTFIT_CHOICES.to_vec());
@@ -2216,7 +2216,7 @@ mod tests {
             allowed: 20.0,
             denied: 3.0,
             top_agent: Some("Claude Code\n<b>".into()),
-            top_project: Some("/home/someone/private/coucou".into()),
+            top_project: Some("/home/someone/private/kohako".into()),
         }
     }
 
@@ -2250,10 +2250,10 @@ mod tests {
         drain(&mut detailed);
         hub.publish_recap(recap_in());
         assert!(drain(&mut plain)[0].get("project").is_none());
-        assert_eq!(drain(&mut detailed)[0]["project"], "coucou", "the folder, never the path");
+        assert_eq!(drain(&mut detailed)[0]["project"], "kohako", "the folder, never the path");
         // A phone arriving later is told the form it may have.
         let (_, mut late) = sub_with(&hub, Caps { recap: true, details: true, ..Caps::default() });
-        assert_eq!(drain(&mut late).iter().find(|l| l["type"] == "recap").unwrap()["project"], "coucou");
+        assert_eq!(drain(&mut late).iter().find(|l| l["type"] == "recap").unwrap()["project"], "kohako");
         let (_, mut late_plain) = sub_with(&hub, Caps { recap: true, ..Caps::default() });
         assert!(drain(&mut late_plain).iter().find(|l| l["type"] == "recap").unwrap().get("project").is_none());
     }

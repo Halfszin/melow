@@ -156,7 +156,7 @@ impl Client {
         socket.bind(format!("{source}:0").parse().unwrap()).map_err(|e| e.to_string())?;
         let tcp = socket.connect(std::net::SocketAddr::from(([127, 0, 0, 1], port))).await.map_err(|e| e.to_string())?;
         let tls = TlsConnector::from(Arc::new(config))
-            .connect(ServerName::try_from("coucou").unwrap(), tcp)
+            .connect(ServerName::try_from("kohako").unwrap(), tcp)
             .await
             .map_err(|e| e.to_string())?;
         let (r, w) = tokio::io::split(tls);
@@ -1052,7 +1052,7 @@ mod details_tests {
             step_count: 3,
             steps: vec!["Read · a.rs".into(), "Edit · a.rs".into()],
             final_line: Some("Fixed the bug".into()),
-            project: Some("/home/me/secret-folder/coucou".into()),
+            project: Some("/home/me/secret-folder/kohako".into()),
             color: Some("#2DD4BF".into()),
             ..Default::default()
         }
@@ -1085,7 +1085,7 @@ mod details_tests {
             let s = &sessions["sessions"][0];
             assert_eq!(s["steps"], json!(["Read · a.rs", "Edit · a.rs"]));
             assert_eq!(s["finalLine"], "Fixed the bug");
-            assert_eq!(s["project"], "coucou", "the folder name, never the path");
+            assert_eq!(s["project"], "kohako", "the folder name, never the path");
             assert_eq!(s["color"], "#2DD4BF");
             assert!(!sessions.to_string().contains("secret-folder"));
         });
@@ -1101,7 +1101,7 @@ mod details_tests {
             let mut keys: Vec<&str> = s.keys().map(String::as_str).collect();
             keys.sort_unstable();
             assert_eq!(keys, ["agent", "pillId", "state", "statusText", "stepCount", "stepIndex", "updatedAt"]);
-            assert!(!sessions.to_string().contains("coucou") && !sessions.to_string().contains("Fixed the bug"));
+            assert!(!sessions.to_string().contains("kohako") && !sessions.to_string().contains("Fixed the bug"));
         });
     }
 
@@ -1624,7 +1624,7 @@ mod recap_tests {
             allowed: 20.0,
             denied: 3.0,
             top_agent: Some("Claude Code".into()),
-            top_project: Some("/home/someone/private/coucou".into()),
+            top_project: Some("/home/someone/private/kohako".into()),
         }
     }
 
@@ -1688,7 +1688,7 @@ mod recap_tests {
             assert_eq!(welcome["caps"], json!(["details", "recap"]));
             c.expect("sessions").await;
             let line = c.expect("recap").await;
-            assert_eq!(line["project"], "coucou");
+            assert_eq!(line["project"], "kohako");
             assert!(!line.to_string().contains("someone"), "{line}");
         });
     }
@@ -1941,13 +1941,13 @@ mod launch {
         }
     }
 
-    const COUCOU: &str = "/home/someone/code/coucou";
+    const KOHAKO: &str = "/home/someone/code/kohako";
     const SITE: &str = r"C:\Users\someone\Sites\my site";
 
     async fn rig(on: bool) -> (Rig, Arc<Switch>) {
         let switch = Arc::new(Switch(AtomicBool::new(on)));
         let rig = Rig::start_full(None, switch.clone()).await;
-        rig.hub.publish_projects(vec![COUCOU.into(), SITE.into()]);
+        rig.hub.publish_projects(vec![KOHAKO.into(), SITE.into()]);
         (rig, switch)
     }
 
@@ -2000,7 +2000,7 @@ mod launch {
             let line = c.expect("projects").await;
             let list = line["projects"].as_array().unwrap();
             assert_eq!(list.len(), 2);
-            assert_eq!(list[0]["name"], "coucou");
+            assert_eq!(list[0]["name"], "kohako");
             assert_eq!(list[1]["name"], "my site");
             for p in list {
                 assert_eq!(p.as_object().unwrap().len(), 2, "an id and a name, nothing else: {p}");
@@ -2012,7 +2012,7 @@ mod launch {
                 assert!(!text.contains(secret), "{secret} left the computer: {text}");
             }
             // A change reaches the phone; the same list again does not.
-            rig.hub.publish_projects(vec![COUCOU.into()]);
+            rig.hub.publish_projects(vec![KOHAKO.into()]);
             assert_eq!(c.expect("projects").await["projects"].as_array().unwrap().len(), 1);
         });
     }
@@ -2027,7 +2027,7 @@ mod launch {
             assert_eq!(c.expect("launchResult").await, json!({ "type": "launchResult", "id": "a1", "ok": true }));
             // The launcher got the computer's own path for that id, and the words exactly: they are data, handed to the
             // island's launcher, which never writes them into a command line (launch.rs has the tests for that).
-            assert_eq!(launched(&rig), vec![(COUCOU.to_string(), prompt.to_string())]);
+            assert_eq!(launched(&rig), vec![(KOHAKO.to_string(), prompt.to_string())]);
             c.send(ask("a2", &list[1]["id"], "line one\nline two")).await;
             assert_eq!(c.expect("launchResult").await["ok"], true);
             assert_eq!(launched(&rig)[1], (SITE.to_string(), "line one line two".to_string()));
@@ -2039,7 +2039,7 @@ mod launch {
         block_on(async {
             let (rig, _) = rig(true).await;
             let (mut c, list) = ready(&rig).await;
-            let tries = [json!(COUCOU), json!("/"), json!("coucou"), json!("../.."), json!(""), json!("0000000000000000"), json!(7), Value::Null];
+            let tries = [json!(KOHAKO), json!("/"), json!("kohako"), json!("../.."), json!(""), json!("0000000000000000"), json!(7), Value::Null];
             for (i, project) in tries.iter().enumerate() {
                 c.send(ask(&format!("p{i}"), project, "do it")).await;
                 let r = c.expect("launchResult").await;
@@ -2053,7 +2053,7 @@ mod launch {
             extra["args"] = json!(["--dangerously-skip-permissions"]);
             c.send(extra).await;
             assert_eq!(c.expect("launchResult").await["ok"], true);
-            assert_eq!(launched(&rig), vec![(COUCOU.to_string(), "do it".to_string())]);
+            assert_eq!(launched(&rig), vec![(KOHAKO.to_string(), "do it".to_string())]);
         });
     }
 
@@ -2155,7 +2155,7 @@ mod launch {
     fn a_terminal_that_does_not_open_is_reported_and_the_rate_is_limited() {
         block_on(async {
             let (rig, _) = rig(true).await;
-            rig.hub.publish_projects(vec![COUCOU.into(), "/home/someone/broken".into()]);
+            rig.hub.publish_projects(vec![KOHAKO.into(), "/home/someone/broken".into()]);
             let (mut c, list) = ready(&rig).await;
             c.send(ask("f1", &list[1]["id"], "do it")).await;
             let r = c.expect("launchResult").await;
@@ -2221,10 +2221,10 @@ fn only_the_right_window_may_call_a_command_that_changes_something() {
     use super::{caller_allowed, Caller};
     assert!(caller_allowed("settings", Caller::Settings));
     assert!(caller_allowed("island", Caller::Island));
-    for other in ["island", "mochi", "", "Settings", "settings ", "main", "settings2"] {
+    for other in ["island", "maru", "", "Settings", "settings ", "main", "settings2"] {
         assert!(!caller_allowed(other, Caller::Settings), "{other:?} must not act as the settings window");
     }
-    for other in ["settings", "mochi", "", "Island", "island ", "main"] {
+    for other in ["settings", "maru", "", "Island", "island ", "main"] {
         assert!(!caller_allowed(other, Caller::Island), "{other:?} must not act as the island");
     }
 }

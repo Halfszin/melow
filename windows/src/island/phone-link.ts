@@ -11,7 +11,7 @@ import { fileName, parseDiffStep, type FileDiff } from "../core/diff";
 import { Launch } from "../core/launch";
 import type { PlanUsage, CodexPlanUsage } from "../core/plan";
 import { State } from "../core/state";
-import { parseOutfit } from "../mochi/wardrobe";
+import { parseOutfit } from "../maru/wardrobe";
 import { recapForPhone, recapWeekKey } from "../recap/phone";
 import { previousWeekStart } from "../recap/summary";
 import { dropPendingCard } from "./hooks";
@@ -177,7 +177,7 @@ export function registerPhoneLink(island: Island): () => void {
   };
 
   const publishOutfit = () => {
-    const outfit = parseOutfit(State.settings.mochiOutfit);
+    const outfit = parseOutfit(State.settings.maruOutfit);
     if (outfit === lastOutfit) return;
     lastOutfit = outfit;
     void Bridge.phoneLinkPublishPrefs(outfit);

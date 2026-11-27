@@ -1,4 +1,4 @@
-# Coucou for Android 0.6.0: plan
+# Kohako for Android 0.6.0: plan
 
 For Louis, to review before any pull request. Two features that only Coucou can do, because the phone is linked to the
 computer. Nothing here changes the Mac app. Dictation and a voice keyboard are not part of this release and are not built.
@@ -37,7 +37,7 @@ find the speech engine; no permission is added (no microphone).
 **Decisions you may want changed**
 
 1. The switch is in the *Sound* section, under the volume. It could go under *Notices* instead.
-2. It speaks while the app is on screen too (Mochi's sounds do the same).
+2. It speaks while the app is on screen too (Maru's sounds do the same).
 3. Failed and rate-limited sessions are not spoken: you asked for "needs you" and "finishes" only.
 4. A finish follows mute and quiet hours but not the switch "When an agent finishes or fails": spoken alerts are their own opt-in.
 5. The line is spoken on the notification volume, after anything already being said (two events are heard one after the other).
@@ -65,7 +65,7 @@ The states it can say, each in plain words:
 | Sent | the computer answered that the terminal opened. The session then shows on Home like any other |
 | Refused | the computer answered no, with why: the switch was turned off, the project is no longer in its list, too many starts, the terminal could not open |
 | No answer | nothing came back in 10 seconds (the link dropped). The phone says to look at the computer before sending again |
-| Your computer doesn't offer this yet | the computer did not offer the feature: an older Coucou, a Mac, or the switch is off there. The sheet says where the switch is |
+| Your computer doesn't offer this yet | the computer did not offer the feature: an older Kohako, a Mac, or the switch is off there. The sheet says where the switch is |
 | No project yet | the feature is on but the computer has no project to offer yet (no Claude Code session has run there) |
 | Not connected | the computer is not reachable right now |
 
@@ -74,7 +74,7 @@ The states it can say, each in plain words:
 A new optional capability, `launch`, negotiated like the others (`hello.caps` / `welcome.caps`). Protocol v1 is unchanged.
 
 ```
-computer → phone   {"type":"projects","projects":[{"id":"3f9a…","name":"coucou"}, …]}
+computer → phone   {"type":"projects","projects":[{"id":"3f9a…","name":"kohako"}, …]}
 phone → computer   {"type":"launch","id":"<made by the phone>","project":"<an id of the list>","prompt":"<text>"}
 computer → phone   {"type":"launchResult","id":"…","ok":true}
                    {"type":"launchResult","id":"…","ok":false,"reason":"off|empty|too_long|unknown_project|rate|failed"}
@@ -82,7 +82,7 @@ computer → phone   {"type":"launchResult","id":"…","ok":true}
 
 - `projects` is the list of the island's own card: the folders Claude Code sessions ran in (and any folder you chose there),
   ten at most. The phone is told a **folder name** and an **id** for each. The id is 16 hex characters derived from the path
-  and a random value made at each start of Coucou; **the path never leaves the computer**.
+  and a random value made at each start of Kohako; **the path never leaves the computer**.
 - `launch` carries an id of that list and the text. **There is no field for a path**, and the computer reads none: a phone
   cannot name a folder, a command or an option.
 - The text is at most 4000 characters, like a chat message.
@@ -106,7 +106,7 @@ Refused or ignored:
 - the same request arriving twice (same `id`) starts one session;
 - nothing is logged about the text. The log says that a phone asked, and the folder's name.
 
-**The prompt is passed exactly as the island passes it, never in a command line**: on Linux in the `COUCOU_PROMPT`
+**The prompt is passed exactly as the island passes it, never in a command line**: on Linux in the `KOHAKO_PROMPT`
 environment variable of the terminal; on Windows in a temporary file that PowerShell reads and deletes. That code is not
 touched; its tests already cover quotes, `;`, `$( )` and backticks.
 
@@ -123,7 +123,7 @@ the row is there when a computer is paired, and says what is missing.
 
 - Any folder that is not in the computer's list (no typed path, no "Choose a folder…" from the phone).
 - Any agent but Claude Code; any option of `claude` (model, permission mode, flags).
-- Dictating the prompt. The text field takes whatever keyboard the phone has; Coucou adds no microphone.
+- Dictating the prompt. The text field takes whatever keyboard the phone has; Kohako adds no microphone.
 - Seeing the terminal, or typing into the session afterwards. The session shows on Home like any other, and its requests
   arrive as usual.
 - The Mac: Windows and Linux only, as agreed. The relay needs nothing new: the same messages travel through it.

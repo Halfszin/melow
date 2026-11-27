@@ -3,12 +3,12 @@
 //
 // Launch: the user's terminal opens in the project with `claude` and the
 // prompt. The prompt is never spliced into a command line:
-// - Linux: it travels in COUCOU_PROMPT, set on the terminal's process, and the
-//   user's login shell runs `claude "$COUCOU_PROMPT"` (as the Mac's script).
+// - Linux: it travels in KOHAKO_PROMPT, set on the terminal's process, and the
+//   user's login shell runs `claude "$KOHAKO_PROMPT"` (as the Mac's script).
 // - Windows: Windows Terminal starts its tabs with a fresh environment, not
 //   wt.exe's (microsoft/terminal#11094), so an environment variable set on
 //   wt.exe never reaches the tab. The prompt goes into a file of ours in the
-//   temp folder instead; PowerShell reads it into $env:COUCOU_PROMPT, deletes
+//   temp folder instead; PowerShell reads it into $env:KOHAKO_PROMPT, deletes
 //   it, and runs claude with that variable. Only the file's path, which we
 //   made, is in the command line.
 // The session then shows in the island like any other, through the hooks.
@@ -93,12 +93,12 @@ pub fn sh_quote(s: &str) -> String {
 }
 
 /// What the terminal runs: the user's login shell (so `claude` is found as in
-/// any terminal), Claude Code with the prompt from COUCOU_PROMPT, then the
+/// any terminal), Claude Code with the prompt from KOHAKO_PROMPT, then the
 /// shell again in the project once Claude Code quits.
 #[cfg_attr(windows, allow(dead_code))]
 pub fn shell_command(shell: &str, has_prompt: bool, origin: Origin) -> Vec<String> {
     let (claude, flags) = (origin.shell_claude(), origin.claude_flags());
-    let run = if has_prompt { format!(r#"{claude}{flags} "$COUCOU_PROMPT""#) } else { format!("{claude}{flags}") };
+    let run = if has_prompt { format!(r#"{claude}{flags} "$KOHAKO_PROMPT""#) } else { format!("{claude}{flags}") };
     vec![shell.to_string(), "-lic".to_string(), format!("{run}; exec {} -l", sh_quote(shell))]
 }
 
@@ -128,7 +128,7 @@ pub fn linux_candidates(env_terminal: Option<&str>) -> Vec<String> {
 /// The arguments that make `terminal` open a window in `dir` running `command`.
 /// Unknown terminals get the common `-e` (as x-terminal-emulator must take).
 /// konsole and wezterm are asked for a process of their own, so the window
-/// gets this environment (COUCOU_PROMPT) and not the one of a running copy.
+/// gets this environment (KOHAKO_PROMPT) and not the one of a running copy.
 #[cfg_attr(windows, allow(dead_code))]
 pub fn linux_terminal_args(terminal: &str, dir: &str, command: &[String]) -> Vec<String> {
     let name = Path::new(terminal).file_name().and_then(|n| n.to_str()).unwrap_or(terminal);
@@ -151,7 +151,7 @@ pub fn linux_terminal_args(terminal: &str, dir: &str, command: &[String]) -> Vec
 pub fn linux_spawn(terminal: &str, shell: &str, folder: &str, prompt: &str, origin: Origin) -> Spawn {
     let prompt = clean_prompt(prompt);
     let command = shell_command(shell, !prompt.is_empty(), origin);
-    let env = if prompt.is_empty() { Vec::new() } else { vec![("COUCOU_PROMPT".to_string(), prompt)] };
+    let env = if prompt.is_empty() { Vec::new() } else { vec![("KOHAKO_PROMPT".to_string(), prompt)] };
     Spawn { program: terminal.to_string(), args: linux_terminal_args(terminal, folder, &command), env, dir: folder.to_string() }
 }
 
@@ -172,7 +172,7 @@ pub fn windows_prompt(prompt: &str) -> String {
     clean_prompt(prompt).replace('"', "'")
 }
 
-/// What PowerShell runs. With a prompt: read the file into COUCOU_PROMPT,
+/// What PowerShell runs. With a prompt: read the file into KOHAKO_PROMPT,
 /// delete it, start Claude Code with it. `Get-Command -CommandType
 /// Application` takes claude.exe or claude.cmd, never npm's claude.ps1, which
 /// the default execution policy refuses to run. No double quote and nothing
@@ -185,8 +185,8 @@ pub fn powershell_script(prompt_file: Option<&str>, origin: Origin) -> String {
         Some(file) => {
             let f = ps_quote(file);
             format!(
-                "$env:COUCOU_PROMPT = Get-Content -LiteralPath {f} -Raw -Encoding UTF8; \
-                 Remove-Item -LiteralPath {f}; {claude} $env:COUCOU_PROMPT"
+                "$env:KOHAKO_PROMPT = Get-Content -LiteralPath {f} -Raw -Encoding UTF8; \
+                 Remove-Item -LiteralPath {f}; {claude} $env:KOHAKO_PROMPT"
             )
         }
     }
@@ -271,7 +271,7 @@ fn start(spawn: &Spawn, new_console: bool) -> std::io::Result<()> {
     #[cfg(not(windows))]
     {
         let _ = new_console;
-        // Coucou's own GDK settings stay out of the terminal (platform/linux.rs).
+        // Kohako's own GDK settings stay out of the terminal (platform/linux.rs).
         platform::no_console(&mut cmd);
     }
     for (k, v) in &spawn.env {
@@ -309,7 +309,7 @@ fn launch_here(folder: &str, prompt: &str, origin: Origin) -> Result<String, Str
     } else {
         let mut bytes = [0u8; 8];
         ring::rand::SecureRandom::fill(&ring::rand::SystemRandom::new(), &mut bytes).map_err(|_| "no randomness")?;
-        let name = format!("coucou-prompt-{}.txt", bytes.iter().map(|b| format!("{b:02x}")).collect::<String>());
+        let name = format!("kohako-prompt-{}.txt", bytes.iter().map(|b| format!("{b:02x}")).collect::<String>());
         let path = std::env::temp_dir().join(name);
         std::fs::write(&path, prompt.as_bytes()).map_err(|e| e.to_string())?;
         // PowerShell deletes it once read; this catches a terminal that never started.
@@ -431,8 +431,8 @@ mod tests {
         assert!(valid_folder(&dir.to_string_lossy()));
         assert!(!valid_folder(""));
         assert!(!valid_folder("relative/path"));
-        assert!(!valid_folder("/no/such/folder/coucou-xyz"));
-        let file = dir.join("coucou-launch-test-file.txt");
+        assert!(!valid_folder("/no/such/folder/kohako-xyz"));
+        let file = dir.join("kohako-launch-test-file.txt");
         std::fs::write(&file, "x").unwrap();
         assert!(!valid_folder(&file.to_string_lossy()), "a file is not a folder");
         let _ = std::fs::remove_file(file);
@@ -450,7 +450,7 @@ mod tests {
     fn the_shell_runs_claude_with_the_variable_never_the_prompt() {
         assert_eq!(
             shell_command("/bin/zsh", true, Origin::Island),
-            s(&["/bin/zsh", "-lic", r#"claude "$COUCOU_PROMPT"; exec /bin/zsh -l"#])
+            s(&["/bin/zsh", "-lic", r#"claude "$KOHAKO_PROMPT"; exec /bin/zsh -l"#])
         );
         assert_eq!(shell_command("/usr/bin/fish", false, Origin::Island), s(&["/usr/bin/fish", "-lic", "claude; exec /usr/bin/fish -l"]));
     }
@@ -469,7 +469,7 @@ mod tests {
         // Linux, with and without a prompt; the prompt stays in the environment.
         assert_eq!(
             shell_command("/bin/zsh", true, Origin::Phone),
-            s(&["/bin/zsh", "-lic", r#"command claude --permission-mode default "$COUCOU_PROMPT"; exec /bin/zsh -l"#])
+            s(&["/bin/zsh", "-lic", r#"command claude --permission-mode default "$KOHAKO_PROMPT"; exec /bin/zsh -l"#])
         );
         assert_eq!(
             shell_command("/bin/bash", false, Origin::Phone),
@@ -477,13 +477,13 @@ mod tests {
         );
         assert_eq!(
             shell_command("/usr/bin/fish", true, Origin::Phone),
-            s(&["/usr/bin/fish", "-lic", r#"command claude --permission-mode default "$COUCOU_PROMPT"; exec /usr/bin/fish -l"#])
+            s(&["/usr/bin/fish", "-lic", r#"command claude --permission-mode default "$KOHAKO_PROMPT"; exec /usr/bin/fish -l"#])
         );
         let nasty = r#"--dangerously-skip-permissions "x"; claude --permission-mode bypassPermissions"#;
         let spawn = linux_spawn("/usr/bin/kitty", "/bin/zsh", "/home/me/p", nasty, Origin::Phone);
-        assert_eq!(spawn.args.last().unwrap(), r#"command claude --permission-mode default "$COUCOU_PROMPT"; exec /bin/zsh -l"#);
+        assert_eq!(spawn.args.last().unwrap(), r#"command claude --permission-mode default "$KOHAKO_PROMPT"; exec /bin/zsh -l"#);
         assert!(spawn.args.iter().all(|a| !a.contains("dangerously") && !a.contains("bypass")), "{:?}", spawn.args);
-        assert_eq!(spawn.env, vec![("COUCOU_PROMPT".to_string(), nasty.to_string())]);
+        assert_eq!(spawn.env, vec![("KOHAKO_PROMPT".to_string(), nasty.to_string())]);
 
         // Windows, with and without a prompt, in Windows Terminal and in a console.
         assert_eq!(
@@ -492,7 +492,7 @@ mod tests {
         );
         let script = powershell_script(Some(r"C:\Temp\p.txt"), Origin::Phone);
         assert!(
-            script.ends_with("& (Get-Command claude -CommandType Application -TotalCount 1) --permission-mode default $env:COUCOU_PROMPT"),
+            script.ends_with("& (Get-Command claude -CommandType Application -TotalCount 1) --permission-mode default $env:KOHAKO_PROMPT"),
             "{script}"
         );
         assert!(!script.contains('"'));
@@ -547,9 +547,9 @@ mod tests {
         let spawn = linux_spawn("/usr/bin/kitty", "/bin/zsh", "/home/me/p", nasty, Origin::Island);
         assert_eq!(spawn.program, "/usr/bin/kitty");
         assert_eq!(spawn.dir, "/home/me/p");
-        assert_eq!(spawn.env, vec![("COUCOU_PROMPT".to_string(), nasty.to_string())]);
+        assert_eq!(spawn.env, vec![("KOHAKO_PROMPT".to_string(), nasty.to_string())]);
         assert!(spawn.args.iter().all(|a| !a.contains("login") && !a.contains("rm -rf")), "{:?}", spawn.args);
-        assert_eq!(spawn.args.last().unwrap(), r#"claude "$COUCOU_PROMPT"; exec /bin/zsh -l"#);
+        assert_eq!(spawn.args.last().unwrap(), r#"claude "$KOHAKO_PROMPT"; exec /bin/zsh -l"#);
 
         let empty = linux_spawn("kitty", "/bin/zsh", "/home/me/p", "  \n ", Origin::Island);
         assert!(empty.env.is_empty());
@@ -566,12 +566,12 @@ mod tests {
     #[test]
     fn powershell_reads_the_prompt_from_our_file() {
         assert_eq!(powershell_script(None, Origin::Island), "& (Get-Command claude -CommandType Application -TotalCount 1)");
-        let script = powershell_script(Some(r"C:\Temp\coucou-prompt-ab.txt"), Origin::Island);
+        let script = powershell_script(Some(r"C:\Temp\kohako-prompt-ab.txt"), Origin::Island);
         assert_eq!(
             script,
-            "$env:COUCOU_PROMPT = Get-Content -LiteralPath 'C:\\Temp\\coucou-prompt-ab.txt' -Raw -Encoding UTF8; \
-             Remove-Item -LiteralPath 'C:\\Temp\\coucou-prompt-ab.txt'; \
-             & (Get-Command claude -CommandType Application -TotalCount 1) $env:COUCOU_PROMPT"
+            "$env:KOHAKO_PROMPT = Get-Content -LiteralPath 'C:\\Temp\\kohako-prompt-ab.txt' -Raw -Encoding UTF8; \
+             Remove-Item -LiteralPath 'C:\\Temp\\kohako-prompt-ab.txt'; \
+             & (Get-Command claude -CommandType Application -TotalCount 1) $env:KOHAKO_PROMPT"
         );
         // wt.exe re-joins its arguments in quotes: none may be inside.
         assert!(!script.contains('"'));

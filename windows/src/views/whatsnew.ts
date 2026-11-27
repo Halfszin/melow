@@ -1,7 +1,7 @@
 // What's new after an update (whats-new/controller.ts decides when): first
 // what this version brings — an icon, a title and a line per item — then
-// "Your Coucou so far", the numbers this computer kept, and Buy Mochi a
-// coffee. Same left inset as the other cards, Mochi on the left.
+// "Your Kohako so far", the numbers this computer kept, and Buy Maru a
+// coffee. Same left inset as the other cards, Maru on the left.
 
 import { h, clear, svg } from "./dom";
 import { washRGBA } from "../core/layout";
@@ -40,11 +40,11 @@ function botanMark(size: number): SVGSVGElement {
   return el;
 }
 
-/** "Botan: Mochi is leaving the notch. Join the founders ↗": one line, the founders list. */
+/** "Botan: Maru is leaving the notch. Join the founders ↗": one line, the founders list. */
 function botanLink(): HTMLButtonElement {
   return h("button", { class: "whatsnew-botan", onclick: () => WhatsNew.openBotan(BOTAN_URL) },
     h("span", { class: "whatsnew-botan-mark" }, botanMark(12)),
-    h("span", { class: "whatsnew-botan-text", text: t("Botan: Mochi is leaving the notch.") }),
+    h("span", { class: "whatsnew-botan-text", text: t("Botan: Maru is leaving the notch.") }),
     h("span", { class: "whatsnew-botan-join", text: `${t("Join the founders")} ↗` }),
   );
 }
@@ -95,7 +95,7 @@ export function buildWhatsNew(): ViewHost {
     }
     const page = releasePage(Updates.status.platform, release.version);
     stack.append(
-      h("div", { class: "title one-line", text: t("You're on Coucou {version}", { version: release.version }) }),
+      h("div", { class: "title one-line", text: t("You're on Kohako {version}", { version: release.version }) }),
       grid,
       h("div", { class: "actions" },
         btn(t("Next"), "primary", () => WhatsNew.next()),
@@ -115,13 +115,13 @@ export function buildWhatsNew(): ViewHost {
         ),
       ));
     }
-    stack.append(h("div", { class: "title one-line", text: t("Your Coucou so far") }));
+    stack.append(h("div", { class: "title one-line", text: t("Your Kohako so far") }));
     if (WhatsNew.stats.length > 0) stack.append(chips);
     stack.append(
-      h("div", { class: "sub whatsnew-thanks", text: t("Coucou is free and open source. If it saves you time, you can buy Mochi a coffee.") }),
+      h("div", { class: "sub whatsnew-thanks", text: t("Kohako is free and open source. If it saves you time, you can buy Maru a coffee.") }),
       botanLink(),
       h("div", { class: "actions" },
-        btn(`☕ ${t("Buy Mochi a coffee")}`, "primary", () => WhatsNew.openCoffee(COFFEE_URL)),
+        btn(`☕ ${t("Buy Maru a coffee")}`, "primary", () => WhatsNew.openCoffee(COFFEE_URL)),
         btn(t("OK"), "secondary", () => WhatsNew.done()),
       ),
     );

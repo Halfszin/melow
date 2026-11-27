@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// A pretend Coucou desktop for developing and testing the Android app without the real one.
+// A pretend Kohako desktop for developing and testing the Android app without the real one.
 // Speaks docs/ANDROID_LINK.md (v1): TLS with a self-signed certificate, newline-delimited JSON.
 //
 //   node android/tools/dev-desktop.mjs [--host IP] [--port N] [--name "My PC"] [--step MS] [--once] [--fake-chat] [--details] [--answers] [--diffs] [--usage] [--recap] [--services] [--launch]
@@ -22,7 +22,7 @@
 //
 // --recap offers the "recap" capability: last week's counts (FAKE numbers) sent once after the first sessions, for the phone's recap card.
 //
-// --launch offers the "launch" capability with three FAKE projects (coucou, website, notes). A request for one of them is
+// --launch offers the "launch" capability with three FAKE projects (kohako, website, notes). A request for one of them is
 // answered as started (nothing is started: this is a pretend computer); a prompt that begins with /fail is answered as a
 // terminal that did not open, and any other project id as unknown. The prompt is never logged.
 //
@@ -67,11 +67,11 @@ const HOST = arg("host", lanIp());
 export const fingerprint = (pill, session, tool, command, inputKey) =>
   crypto.createHash("sha256").update([pill, session, tool, command, inputKey].join("\u001f"), "utf8").digest("hex");
 
-const dir = fs.mkdtempSync(path.join(os.tmpdir(), "coucou-dev-"));
+const dir = fs.mkdtempSync(path.join(os.tmpdir(), "kohako-dev-"));
 execFileSync("openssl", [
   "req", "-x509", "-newkey", "ec", "-pkeyopt", "ec_paramgen_curve:prime256v1", "-nodes",
   "-keyout", path.join(dir, "key.pem"), "-out", path.join(dir, "cert.pem"),
-  "-days", "30", "-subj", "/CN=coucou-dev-desktop",
+  "-days", "30", "-subj", "/CN=kohako-dev-desktop",
 ], { stdio: "ignore" });
 const key = fs.readFileSync(path.join(dir, "key.pem"));
 const cert = fs.readFileSync(path.join(dir, "cert.pem"));
@@ -82,7 +82,7 @@ const log = (...a) => console.log(...a);
 
 // Details the way the real desktop adds them (hub.rs): only for a phone that asked and was offered them.
 const DETAILS = {
-  integration_claude: { steps: ["Read · README.md", "Grep · TODO", "Edit · src/app.ts", "Bash · npm test", "Edit · src/app.ts"], project: "coucou", color: "#2DD4BF" },
+  integration_claude: { steps: ["Read · README.md", "Grep · TODO", "Edit · src/app.ts", "Bash · npm test", "Edit · src/app.ts"], project: "kohako", color: "#2DD4BF" },
   agent_codex: { steps: ["Search · the code", "Read · lib.rs"], project: "api-server", color: "#E879F9" },
   agent_gemini: { steps: [], project: "notes", color: "#8AB4F8" },
 };
@@ -118,7 +118,7 @@ const withDetails = (list, state) =>
 // ── Fake chat (the messages are those of phone_link/chat.rs, with a fake provider) ─────────────
 /** --launch: projects as the real computer sends them (an id and a folder name, never a path). */
 const FAKE_PROJECTS = [
-  { id: "3f9a00112233aabb", name: "coucou" },
+  { id: "3f9a00112233aabb", name: "kohako" },
   { id: "00ff00ff00ff00ff", name: "website" },
   { id: "1234567890abcdef", name: "notes" },
 ];
@@ -398,7 +398,7 @@ const server = tls.createServer({ key, cert, minVersion: "TLSv1.2" }, (sock) => 
 
 server.listen(Number(arg("port", "47821")), "0.0.0.0", () => {
   const port = server.address().port;
-  const link = `coucou://pair?v=${V}&host=${HOST}&port=${port}&fp=${certSha256}&token=${TOKEN}&name=${encodeURIComponent(NAME)}`;
+  const link = `kohako://pair?v=${V}&host=${HOST}&port=${port}&fp=${certSha256}&token=${TOKEN}&name=${encodeURIComponent(NAME)}`;
   log(JSON.stringify({ listening: port, fp: certSha256, link }));
-  if (!flag("quiet")) console.error(`\nPairing link (paste it in Coucou for Android):\n${link}\n`);
+  if (!flag("quiet")) console.error(`\nPairing link (paste it in Kohako for Android):\n${link}\n`);
 });

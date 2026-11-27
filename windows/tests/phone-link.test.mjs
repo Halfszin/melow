@@ -202,11 +202,11 @@ test("a session carries its last steps, its final line, its folder name and its 
   State.appendStep(CLAUDE, makeDiffStep("src/app.ts", 3, 1, 7));
   const task = State.tasks.find((t) => t.id === CLAUDE);
   task.finalLine = "All done";
-  task.sessionCwd = "/home/me/private/coucou";
+  task.sessionCwd = "/home/me/private/kohako";
   const claude = linkSnapshot().sessions.find((s) => s.pillId === CLAUDE);
   assert.deepEqual(claude.steps.slice(-2), ["Reading the project", "src/app.ts"], "a diff step is its file name");
   assert.equal(claude.finalLine, "All done");
-  assert.equal(claude.project, "coucou", "the folder's name, not the path");
+  assert.equal(claude.project, "kohako", "the folder's name, not the path");
   assert.equal(claude.color, task.color);
   assert.ok(!JSON.stringify(claude).includes("private"));
 });
@@ -296,7 +296,7 @@ test("the outfit is published when the link comes up and whenever the wardrobe c
   assert.equal(p().length, 1);
   assert.equal(p()[0].outfit, "auto", "the default of the wardrobe");
 
-  State.settings.mochiOutfit = "beanie";
+  State.settings.maruOutfit = "beanie";
   State.notify();
   tick(250);
   assert.equal(p().length, 2);
@@ -306,7 +306,7 @@ test("the outfit is published when the link comes up and whenever the wardrobe c
   tick(250);
   assert.equal(p().length, 2, "unchanged: not sent again");
 
-  State.settings.mochiOutfit = "topHat"; // a value no build knows: the wardrobe reads it as auto
+  State.settings.maruOutfit = "topHat"; // a value no build knows: the wardrobe reads it as auto
   State.notify();
   tick(250);
   assert.equal(p().at(-1).outfit, "auto");
@@ -525,13 +525,13 @@ test("the island's projects are published when the link comes up and when they c
   const { Launch } = await import("../src/core/launch.ts");
   const before = [...Launch.projects];
   try {
-    Launch.projects = ["/home/me/code/coucou", "/home/me/code/site"];
+    Launch.projects = ["/home/me/code/kohako", "/home/me/code/site"];
     dispose = registerPhoneLink(island);
     await settle();
     tick(250);
     const p = () => sent("phone_link_publish_projects");
     // The paths go to Rust, which keeps them and tells a phone the folder names only (hub.rs, tested there).
-    assert.deepEqual(p(), [{ projects: ["/home/me/code/coucou", "/home/me/code/site"] }]);
+    assert.deepEqual(p(), [{ projects: ["/home/me/code/kohako", "/home/me/code/site"] }]);
     State.notify();
     tick(250);
     assert.equal(p().length, 1, "the same list is not sent again");
