@@ -12,11 +12,17 @@ import { fileURLToPath } from "node:url";
 const OUT = join(dirname(fileURLToPath(import.meta.url)), "..", "src-tauri", "icons");
 
 // ── Maru ─────────────────────────────────────────────────────────────────────
+// The peach cat face of BotEngine (engine.ts): ears, round eyes with a sparkle,
+// nose, "w" mouth and cheeks, seen from the front.
 
-const BASE_TOP = [255, 250, 245]; // #FFFAF5
-const BASE_BOTTOM = [221, 204, 191]; // #DDCCBF
-const INK = [26, 20, 18]; // #1A1412
-const RIM = [0, 0, 0];
+const BASE_TOP = [255, 217, 184]; // #FFD9B8
+const BASE_BOTTOM = [240, 166, 115]; // #F0A673
+const INK = [58, 34, 26]; // #3A221A
+const EAR_INNER = [255, 160, 170];
+const NOSE = [232, 96, 110];
+const BLUSH = [255, 120, 150];
+const WHITE = [255, 255, 255];
+const RIM = INK; // dark outline so the tray icon reads on light themes
 
 const SS = 4; // supersampling factor
 
@@ -26,83 +32,102 @@ function insideBody(x, y, rx, ry) {
   return Math.pow(Math.abs(x / rx), n) + Math.pow(Math.abs(y / ry), n) <= 1;
 }
 
-function insidePill(x, y, w, h) {
-  const hw = w / 2;
-  const hh = h / 2;
-  const r = Math.min(hw, hh);
-  const cx = Math.max(-hw + r, Math.min(hw - r, x));
-  const cy = Math.max(-hh + r, Math.min(hh - r, y));
-  return (x - cx) ** 2 + (y - cy) ** 2 <= r * r;
+const insideEllipse = (x, y, a, b) => (x / a) ** 2 + (y / b) ** 2 <= 1;
+
+/** Ear-local test: a triangle with its base on y = 0 and its tip at (0, -h). */
+function insideEar(x, y, w, h) {
+  if (y > 0 || y < -h) return false;
+  return Math.abs(x) <= w * (1 + y / h);
 }
 
 function renderMaru(size) {
   const px = new Uint8Array(size * size * 4);
-  const R = size * 0.34;
+  const R = size * 0.32;
   const rx = R * 1.14;
   const ry = R * 0.88;
   const cx = size / 2;
-  const cy = size / 2 + R * 0.06;
-  const rim = R * 0.055; // dark outline so the tray icon reads on light themes
+  const cy = size / 2 + R * 0.24; // room above for the ears
+  const rim = R * 0.055;
 
-  // Eyes — same geometry as BotEngine (yaw ±0.37, pitch −0.12)
-  const eyeYaw = 0.37;
-  const eyePitch = -0.12;
-  const cp = Math.cos(eyePitch);
-  const ex = Math.sin(eyeYaw) * cp * rx;
-  const ey = -Math.sin(eyePitch) * ry;
-  const fx = Math.max(0.18, Math.cos(eyeYaw));
-  const fy = Math.max(0.18, cp);
-  const ew = R * 0.25 * fx;
-  const eh = R * 0.27 * fy;
+  // Ears — same placement as BotEngine.drawEars at rest.
+  const earW = R * 0.32;
+  const earH = R * 0.74;
+  const ears = [-1, 1].map((sd) => ({ sd, bx: sd * rx * 0.5, by: -ry * 0.6, c: Math.cos(-sd * 0.35), s: Math.sin(-sd * 0.35) }));
+  const earLocal = (e, x, y) => {
+    const dx = x - e.bx;
+    const dy = y - e.by;
+    return [dx * e.c - dy * e.s, dx * e.s + dy * e.c];
+  };
+
+  // Eyes — same geometry as BotEngine (yaw ±0.37, pitch −0.12).
+  const cp = Math.cos(-0.12);
+  const ex = Math.sin(0.37) * cp * rx;
+  const ey = -Math.sin(-0.12) * ry;
+  const fx = Math.max(0.18, Math.cos(0.37));
+  const eA = ((R * 0.25 * 1.15) / 2) * fx;
+  const eB = ((R * 0.27) / 2) * 1.05 * cp;
+
+  // Nose and mouth — BotEngine.drawFace (pitch −0.42).
+  const fy = -Math.sin(-0.42) * ry;
+  const s = R * 0.07;
+  const lw = Math.max(size / 64, R * 0.045);
+
+  function sample(x, y) {
+    let col = null;
+    let inRim = insideBody(x, y, rx + rim, ry + rim);
+    for (const e of ears) {
+      const [lx, ly] = earLocal(e, x, y);
+      if (insideEar(lx, ly - rim * 0.5, earW + rim * 1.6, earH + rim * 2.2)) inRim = true;
+    }
+    if (!inRim) return null;
+    col = RIM;
+    const t = Math.min(1, Math.max(0, ((x * -0.6 + y * 0.8) / (2 * ry)) + 0.5));
+    const body = [0, 1, 2].map((i) => BASE_TOP[i] + (BASE_BOTTOM[i] - BASE_TOP[i]) * t);
+    for (const e of ears) {
+      const [lx, ly] = earLocal(e, x, y);
+      if (insideEar(lx, ly, earW, earH)) col = body;
+      if (insideEar(lx, ly + earH * 0.12, earW * 0.55, earH * 0.72)) col = EAR_INNER;
+    }
+    if (!insideBody(x, y, rx, ry)) return col;
+    col = body;
+    for (const sd of [-1, 1]) {
+      if (insideEllipse(x - sd * rx * 0.55, y - ry * 0.2, R * 0.17, R * 0.1)) col = col.map((c, i) => c * 0.6 + BLUSH[i] * 0.4);
+      const lx = x - sd * ex;
+      const ly = y - ey;
+      if (insideEllipse(lx, ly, eA, eB)) {
+        col = INK;
+        if ((lx + eA * 0.32) ** 2 + (ly + eB * 0.4) ** 2 <= (eA * 0.34) ** 2) col = WHITE;
+        if ((lx - eA * 0.28) ** 2 + (ly - eB * 0.36) ** 2 <= (eA * 0.14) ** 2) col = WHITE;
+      }
+    }
+    const nx = x;
+    const ny = y - fy;
+    if (insideEllipse(nx, ny + s * 0.05, s, s * 0.6)) col = NOSE;
+    for (const sd of [-1, 1]) {
+      // Each half of the "w" is the lower half of a small circle.
+      const mx = nx - sd * s * 0.8;
+      const my = ny - s * 0.9;
+      if (my >= 0 && Math.abs(Math.hypot(mx, my) - s * 0.8) <= lw / 2) col = INK;
+    }
+    return col;
+  }
 
   for (let y = 0; y < size; y++) {
     for (let x = 0; x < size; x++) {
-      let bodyHits = 0;
-      let rimHits = 0;
-      let eyeHits = 0;
+      const acc = [0, 0, 0];
+      let hits = 0;
       for (let sy = 0; sy < SS; sy++) {
         for (let sx = 0; sx < SS; sx++) {
-          const px0 = x + (sx + 0.5) / SS - cx;
-          const py0 = y + (sy + 0.5) / SS - cy;
-          if (!insideBody(px0, py0, rx + rim, ry + rim)) continue;
-          rimHits++;
-          if (!insideBody(px0, py0, rx, ry)) continue;
-          bodyHits++;
-          if (
-            insidePill(px0 + ex, py0 - ey, ew, eh) ||
-            insidePill(px0 - ex, py0 - ey, ew, eh)
-          ) {
-            eyeHits++;
-          }
+          const c = sample(x + (sx + 0.5) / SS - cx, y + (sy + 0.5) / SS - cy);
+          if (!c) continue;
+          hits++;
+          for (let i = 0; i < 3; i++) acc[i] += c[i];
         }
       }
-      if (rimHits === 0) continue;
-
-      const total = SS * SS;
-      const rimA = rimHits / total;
-      const bodyA = bodyHits / total;
-      const eyeA = eyeHits / total;
-
-      // Body gradient: top-right → bottom-left, like the Canvas gradient.
-      const t = Math.min(1, Math.max(0, ((x - cx) * -0.6 + (y - cy) * 0.8) / (2 * ry) + 0.5));
-      const body = [0, 1, 2].map((i) => BASE_TOP[i] + (BASE_BOTTOM[i] - BASE_TOP[i]) * t);
-
-      // rim under body, body over rim, eyes over body
-      let col = RIM.slice();
-      let alpha = rimA;
-      if (bodyA > 0) {
-        col = col.map((c, i) => c * (1 - bodyA / rimA) + body[i] * (bodyA / rimA));
-        alpha = rimA;
-      }
-      if (eyeA > 0) {
-        col = col.map((c, i) => c * (1 - eyeA) + INK[i] * eyeA);
-      }
-
+      if (hits === 0) continue;
       const o = (y * size + x) * 4;
-      px[o] = Math.round(col[0]);
-      px[o + 1] = Math.round(col[1]);
-      px[o + 2] = Math.round(col[2]);
-      px[o + 3] = Math.round(Math.min(1, alpha) * 255);
+      for (let i = 0; i < 3; i++) px[o + i] = Math.round(acc[i] / hits);
+      px[o + 3] = Math.round((hits / (SS * SS)) * 255);
     }
   }
   return px;
