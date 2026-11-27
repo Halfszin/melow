@@ -829,16 +829,21 @@ export class BotEngine {
     const body = this.bodyPath(rx, ry, R);
     this.drawBody(x, body, R, rx, ry);
 
-    // Kohako always has a little blush; minis keep the old behaviour.
+    // The cat always has a little blush; minis keep the old behaviour.
     const blushVal = Math.max(this.blush, this.tint * 0.5, this.isMini ? 0 : 0.35) * (1 - this.morph);
     if (blushVal > 0.01) {
       x.save();
       x.clip(body);
-      const yOffset = Math.sin(this.yaw) * rx * 0.8;
       x.fillStyle = `rgba(255,120,150,${0.5 * blushVal})`;
+      // On the face like the eyes, so the cheeks turn and look down with them.
+      const pitch = EYE_P - 0.08 + this.pitch + (this.rigidRoll ? 0 : this.roll);
+      const cp = Math.cos(pitch);
       for (const sd of [-1, 1]) {
+        const yaw = sd * 0.58 + this.yaw;
+        const facing = Math.cos(yaw) * cp;
+        if (facing <= 0.05) continue;
         x.beginPath();
-        x.ellipse(sd * rx * 0.55 + yOffset, ry * 0.2, R * 0.17, R * 0.1, 0, 0, Math.PI * 2);
+        x.ellipse(Math.sin(yaw) * cp * rx, -Math.sin(pitch) * ry, R * 0.17 * Math.max(0.2, Math.cos(yaw)), R * 0.1 * Math.max(0.2, cp), 0, 0, Math.PI * 2);
         x.fill();
       }
       x.restore();

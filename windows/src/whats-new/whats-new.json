@@ -2,6 +2,46 @@
   "about": "What's new, shown once in the island after Kohako updates itself (src/whats-new/). Every Windows and Linux release adds its entry here, in the 14 languages: 1 to 4 items, a short title and one line each, an icon from scripts/test-whats-new.py. python3 scripts/test-whats-new.py checks it.",
   "releases": [
     {
+      "version": "0.6.3",
+      "items": [
+        {
+          "icon": "paint",
+          "title": {
+            "en": "Cheeks that follow the face",
+            "zh-Hans": "脸颊跟着脸转",
+            "hi": "गाल अब चेहरे के साथ चलते हैं",
+            "es": "Mejillas que siguen la cara",
+            "ar": "خدود تتبع الوجه",
+            "fr": "Des joues qui suivent le visage",
+            "bn": "গাল এখন মুখের সঙ্গে ঘোরে",
+            "pt-BR": "Bochechas que acompanham o rosto",
+            "ru": "Щёчки следуют за лицом",
+            "id": "Pipi yang mengikuti wajah",
+            "de": "Wangen, die dem Gesicht folgen",
+            "tr": "Yüzü takip eden yanaklar",
+            "ko": "얼굴을 따라가는 볼",
+            "ja": "顔についてくるほっぺ"
+          },
+          "detail": {
+            "en": "When Maru turns or looks down, the cheeks move with the eyes.",
+            "zh-Hans": "Maru 转头或低头时，脸颊会跟着眼睛移动。",
+            "hi": "जब Maru मुड़ता या नीचे देखता है, गाल आँखों के साथ चलते हैं।",
+            "es": "Cuando Maru gira o mira abajo, las mejillas se mueven con los ojos.",
+            "ar": "عندما تلتفت Maru أو تنظر للأسفل، تتحرك الخدود مع العينين.",
+            "fr": "Quand Maru tourne ou regarde en bas, les joues suivent les yeux.",
+            "bn": "Maru ঘুরলে বা নিচে তাকালে গাল চোখের সঙ্গে সরে।",
+            "pt-BR": "Quando o Maru vira ou olha para baixo, as bochechas vão junto com os olhos.",
+            "ru": "Когда Мару поворачивается или смотрит вниз, щёчки двигаются с глазами.",
+            "id": "Saat Maru menoleh atau melihat ke bawah, pipi ikut bergerak dengan mata.",
+            "de": "Dreht sich Maru oder schaut nach unten, wandern die Wangen mit den Augen.",
+            "tr": "Maru dönünce ya da aşağı bakınca yanaklar gözlerle birlikte hareket eder.",
+            "ko": "Maru가 돌아보거나 아래를 볼 때 볼도 눈과 함께 움직여요.",
+            "ja": "Maru が振り向いたり下を見たりすると、ほっぺも目と一緒に動きます。"
+          }
+        }
+      ]
+    },
+    {
       "version": "0.6.2",
       "items": [
         {

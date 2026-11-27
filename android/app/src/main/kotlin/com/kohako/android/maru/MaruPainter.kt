@@ -94,20 +94,23 @@ object MaruPainter {
             val body = bodyPath(e, rx, ry, r)
             drawBody(c, e, body, r, rx, ry)
 
-            // Kohako always has a little blush; minis keep the old behaviour.
+            // The cat always has a little blush; minis keep the old behaviour.
             val blushVal = max(max(e.blush, e.tint * 0.5), if (e.isMini) 0.0 else 0.35) * (1 - e.morph)
             if (blushVal > 0.01) {
                 c.save()
                 c.clipPath(body)
-                val yOffset = sin(e.yaw) * rx * 0.8
                 val p = fillPaint(Color(255, 120, 150, (255 * 0.5 * blushVal).toInt().coerceIn(0, 255)))
+                // On the face like the eyes, so the cheeks turn and look down with them.
+                val pitch = MaruConst.EYE_P - 0.08 + e.pitch + (if (e.rigidRoll) 0.0 else e.roll)
+                val cp = cos(pitch)
                 for (sd in intArrayOf(-1, 1)) {
-                    c.drawOval(
-                        Rect(
-                            (sd * rx * 0.55 + yOffset - r * 0.17).toFloat(), (ry * 0.2 - r * 0.1).toFloat(),
-                            (sd * rx * 0.55 + yOffset + r * 0.17).toFloat(), (ry * 0.2 + r * 0.1).toFloat(),
-                        ), p,
-                    )
+                    val yaw = sd * 0.58 + e.yaw
+                    if (cos(yaw) * cp <= 0.05) continue
+                    val cx0 = sin(yaw) * cp * rx
+                    val cy0 = -sin(pitch) * ry
+                    val hw = r * 0.17 * max(0.2, cos(yaw))
+                    val hh = r * 0.1 * max(0.2, cp)
+                    c.drawOval(Rect((cx0 - hw).toFloat(), (cy0 - hh).toFloat(), (cx0 + hw).toFloat(), (cy0 + hh).toFloat()), p)
                 }
                 c.restore()
             }

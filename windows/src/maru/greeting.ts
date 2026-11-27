@@ -457,7 +457,7 @@ function drawFace(x: CanvasRenderingContext2D, hw: number, hh: number, lx: numbe
   x.fillStyle = "rgba(255,120,150,0.18)";
   for (const sd of [-1, 1]) {
     x.beginPath();
-    x.ellipse(sd * hw * 0.55 + lx * 0.5, hh * 0.2, R * 0.17, R * 0.1, 0, 0, Math.PI * 2);
+    x.ellipse(sd * hw * 0.55 + lx, ly + hh * 0.08, R * 0.17, R * 0.1, 0, 0, Math.PI * 2);
     x.fill();
   }
   const s = R * 0.07;
