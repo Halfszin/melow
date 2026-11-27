@@ -67,9 +67,12 @@ const EYE_W = 0.25;
 const EYE_H = 0.27;
 const EYE_SP = 0.37;
 const EYE_P = -0.12;
-const BASE_TOP: RGB = [0.929, 0.929, 0.937]; // #EDEDEF
-const BASE_BOTTOM: RGB = [0.769, 0.773, 0.792]; // #C4C5CA
-const INK = "rgb(26,20,18)"; // #1A1412
+// Melow: peach fox-cat, not the original grey Mochi.
+const BASE_TOP: RGB = [1, 0.851, 0.722]; // #FFD9B8
+const BASE_BOTTOM: RGB = [0.941, 0.651, 0.451]; // #F0A673
+const INK = "rgb(58,34,26)"; // #3A221A
+const EAR_INNER = "rgb(255,160,170)";
+const NOSE = "rgb(232,96,110)";
 const MINI_INK = "rgb(16,19,26)"; // #10131A
 
 const C = {
@@ -822,10 +825,12 @@ export class BotEngine {
     const outfitState = { presence: this.outfitPresence, morph: this.morph };
     if (head) drawOutfitBehind(x, this.outfit, head, outfitState);
 
+    if (!this.isMini) this.drawEars(x, R, rx, ry);
     const body = this.bodyPath(rx, ry, R);
     this.drawBody(x, body, R, rx, ry);
 
-    const blushVal = Math.max(this.blush, this.tint * 0.5) * (1 - this.morph);
+    // Melow always has a little blush; minis keep the old behaviour.
+    const blushVal = Math.max(this.blush, this.tint * 0.5, this.isMini ? 0 : 0.35) * (1 - this.morph);
     if (blushVal > 0.01) {
       x.save();
       x.clip(body);
@@ -840,6 +845,7 @@ export class BotEngine {
     }
 
     this.drawEyes(x, body, R, rx, ry);
+    if (!this.isMini) this.drawFace(x, body, R, rx, ry);
     if (this.morph > 0.05) this.drawMouth(x, body, R);
 
     if (head) drawOutfitFront(x, this.outfit, head, outfitState);
@@ -937,6 +943,73 @@ export class BotEngine {
     x.restore();
   }
 
+  /** Pointed ears behind the body; they fold away under a hat or into the mailbox box. */
+  private drawEars(x: CanvasRenderingContext2D, R: number, rx: number, ry: number) {
+    const k = (1 - this.morph) * (this.outfit === "none" ? 1 : 1 - this.outfitPresence);
+    if (k < 0.01) return;
+    const shift = Math.sin(this.yaw) * rx * 0.35;
+    const lift = -Math.sin(this.pitch) * ry * 0.2;
+    for (const sd of [-1, 1]) {
+      // The far ear narrows as he turns away from it.
+      const face = Math.max(0.45, Math.cos(this.yaw - sd * 0.5));
+      const w = R * 0.32 * face;
+      const h = R * 0.74 * k;
+      x.save();
+      x.translate(sd * rx * 0.5 + shift, -ry * 0.6 + lift);
+      x.rotate(sd * 0.35 + this.physDx * 0.2);
+      const ear = (ew: number, eh: number) => {
+        x.beginPath();
+        x.moveTo(-ew, 0);
+        x.quadraticCurveTo(-ew * 0.55, -eh * 0.7, 0, -eh);
+        x.quadraticCurveTo(ew * 0.55, -eh * 0.7, ew, 0);
+        x.closePath();
+      };
+      const g = x.createLinearGradient(w, -h, -w, 0);
+      g.addColorStop(0, rgba(BASE_TOP));
+      g.addColorStop(1, rgba(BASE_BOTTOM));
+      x.fillStyle = g;
+      ear(w, h);
+      x.fill();
+      x.fillStyle = EAR_INNER;
+      x.translate(0, -h * 0.12);
+      ear(w * 0.55, h * 0.72);
+      x.fill();
+      x.restore();
+    }
+  }
+
+  /** Small nose and "w" mouth, placed on the face like the eyes so they turn with him. */
+  private drawFace(x: CanvasRenderingContext2D, body: Path2D, R: number, rx: number, ry: number) {
+    const k = 1 - this.morph;
+    if (k < 0.05) return;
+    const pitch = EYE_P - 0.3 + this.pitch + (this.rigidRoll ? 0 : this.roll);
+    const cp = Math.cos(pitch);
+    const facing = Math.cos(this.yaw) * cp;
+    if (facing <= 0.2) return;
+    x.save();
+    x.clip(body);
+    x.globalAlpha = k * Math.min(1, (facing - 0.2) * 4);
+    x.translate(Math.sin(this.yaw) * cp * rx, -Math.sin(pitch) * ry);
+    x.scale(Math.max(0.3, Math.cos(this.yaw)), 1);
+    const s = R * 0.07;
+    x.fillStyle = NOSE;
+    x.beginPath();
+    x.moveTo(-s, -s * 0.5);
+    x.quadraticCurveTo(0, -s * 0.9, s, -s * 0.5);
+    x.quadraticCurveTo(s * 0.4, s * 0.6, 0, s * 0.6);
+    x.quadraticCurveTo(-s * 0.4, s * 0.6, -s, -s * 0.5);
+    x.fill();
+    x.strokeStyle = INK;
+    x.lineWidth = Math.max(1, R * 0.035);
+    x.lineCap = "round";
+    x.beginPath();
+    x.moveTo(-s * 1.6, s * 0.9);
+    x.quadraticCurveTo(-s * 0.8, s * 2, 0, s * 0.8);
+    x.quadraticCurveTo(s * 0.8, s * 2, s * 1.6, s * 0.9);
+    x.stroke();
+    x.restore();
+  }
+
   private drawEyes(x: CanvasRenderingContext2D, body: Path2D, R: number, rx: number, ry: number) {
     let shape: EyeShape = this.eyeOverride ?? this.cfg.eye;
     // Dancing: happy eyes in the calm states.
@@ -990,8 +1063,25 @@ export class BotEngine {
         break;
       case "pill": {
         const hh = Math.max(h * this.open, w * 0.3);
-        roundRectPath(x, -w / 2, -hh / 2, w, hh, Math.min(w / 2, hh / 2));
+        if (this.isMini) {
+          roundRectPath(x, -w / 2, -hh / 2, w, hh, Math.min(w / 2, hh / 2));
+          x.fill();
+          break;
+        }
+        // Melow: round eyes with a sparkle while they are open.
+        const ww = w * 1.15;
+        x.beginPath();
+        x.ellipse(0, 0, ww / 2, Math.max(hh, w * 0.3) / 2 * 1.05, 0, 0, Math.PI * 2);
         x.fill();
+        if (hh > h * 0.55) {
+          x.fillStyle = "#fff";
+          x.beginPath();
+          x.arc(-ww * 0.16, -hh * 0.2, ww * 0.17, 0, Math.PI * 2);
+          x.moveTo(ww * 0.21, hh * 0.18);
+          x.arc(ww * 0.14, hh * 0.18, ww * 0.07, 0, Math.PI * 2);
+          x.fill();
+          x.fillStyle = ink;
+        }
         break;
       }
       case "dot":

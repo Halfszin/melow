@@ -36,7 +36,9 @@ import kotlin.math.sin
  * Draws hands, body, blush, eyes, mouth, badge, particles and the outfits (mochi/outfit, checked against the PC's drawing).
  */
 object MochiPainter {
-    private val INK = Color(26, 20, 18)
+    private val INK = Color(58, 34, 26)
+    private val EAR_INNER = Color(255, 160, 170)
+    private val NOSE = Color(232, 96, 110)
     private val MINI_INK = Color(16, 19, 26)
 
     private fun Rgb.color(a: Double = 1.0) =
@@ -88,10 +90,12 @@ object MochiPainter {
             val outfitCtx = if (head != null) Ctx2D(ComposeGfx(c, Rect(Offset(-w.toFloat(), -h.toFloat()), Offset(w.toFloat(), h.toFloat())))) else null
             if (head != null && outfitCtx != null) drawOutfitBehind(outfitCtx, e.outfit, head, outfitState)
 
+            if (!e.isMini) drawEars(c, e, r, rx, ry)
             val body = bodyPath(e, rx, ry, r)
             drawBody(c, e, body, r, rx, ry)
 
-            val blushVal = max(e.blush, e.tint * 0.5) * (1 - e.morph)
+            // Melow always has a little blush; minis keep the old behaviour.
+            val blushVal = max(max(e.blush, e.tint * 0.5), if (e.isMini) 0.0 else 0.35) * (1 - e.morph)
             if (blushVal > 0.01) {
                 c.save()
                 c.clipPath(body)
@@ -109,6 +113,7 @@ object MochiPainter {
             }
 
             drawEyes(c, e, nowSec, body, r, rx, ry)
+            if (!e.isMini) drawFace(c, e, body, r, rx, ry)
             if (e.morph > 0.05) drawMouth(c, e, body, r)
 
             if (head != null && outfitCtx != null) drawOutfitFront(outfitCtx, e.outfit, head, outfitState)
@@ -188,6 +193,71 @@ object MochiPainter {
         c.drawPath(body, hl)
     }
 
+    /** Pointed ears behind the body; they fold away under a hat or into the mailbox box. */
+    private fun drawEars(c: Canvas, e: MochiEngine, r: Double, rx: Double, ry: Double) {
+        val k = (1 - e.morph) * (if (e.outfit == Outfit.NONE) 1.0 else 1 - e.outfitPresence)
+        if (k < 0.01) return
+        val shift = sin(e.yaw) * rx * 0.35
+        val lift = -sin(e.pitch) * ry * 0.2
+        fun ear(ew: Double, eh: Double) = Path().apply {
+            moveTo((-ew).toFloat(), 0f)
+            quadraticBezierTo((-ew * 0.55).toFloat(), (-eh * 0.7).toFloat(), 0f, (-eh).toFloat())
+            quadraticBezierTo((ew * 0.55).toFloat(), (-eh * 0.7).toFloat(), ew.toFloat(), 0f)
+            close()
+        }
+        for (sd in intArrayOf(-1, 1)) {
+            // The far ear narrows as he turns away from it.
+            val face = max(0.45, cos(e.yaw - sd * 0.5))
+            val w = r * 0.32 * face
+            val h = r * 0.74 * k
+            c.save()
+            c.translate((sd * rx * 0.5 + shift).toFloat(), (-ry * 0.6 + lift).toFloat())
+            c.rotate(((sd * 0.35 + e.physDx * 0.2) * 180 / PI).toFloat())
+            val g = Paint().apply {
+                isAntiAlias = true
+                shader = LinearGradientShader(
+                    Offset(w.toFloat(), (-h).toFloat()), Offset((-w).toFloat(), 0f),
+                    listOf(MochiConst.BASE_TOP.color(), MochiConst.BASE_BOTTOM.color()),
+                )
+            }
+            c.drawPath(ear(w, h), g)
+            c.translate(0f, (-h * 0.12).toFloat())
+            c.drawPath(ear(w * 0.55, h * 0.72), fillPaint(EAR_INNER))
+            c.restore()
+        }
+    }
+
+    /** Small nose and "w" mouth, placed on the face like the eyes so they turn with him. */
+    private fun drawFace(c: Canvas, e: MochiEngine, body: Path, r: Double, rx: Double, ry: Double) {
+        val k = 1 - e.morph
+        if (k < 0.05) return
+        val pitch = MochiConst.EYE_P - 0.3 + e.pitch + (if (e.rigidRoll) 0.0 else e.roll)
+        val cp = cos(pitch)
+        val facing = cos(e.yaw) * cp
+        if (facing <= 0.2) return
+        val alpha = (k * min(1.0, (facing - 0.2) * 4)).toFloat()
+        c.save()
+        c.clipPath(body)
+        c.translate((sin(e.yaw) * cp * rx).toFloat(), (-sin(pitch) * ry).toFloat())
+        c.scale(max(0.3, cos(e.yaw)).toFloat(), 1f)
+        val s = (r * 0.07).toFloat()
+        val nose = Path().apply {
+            moveTo(-s, -s * 0.5f)
+            quadraticBezierTo(0f, -s * 0.9f, s, -s * 0.5f)
+            quadraticBezierTo(s * 0.4f, s * 0.6f, 0f, s * 0.6f)
+            quadraticBezierTo(-s * 0.4f, s * 0.6f, -s, -s * 0.5f)
+            close()
+        }
+        c.drawPath(nose, fillPaint(NOSE.copy(alpha = alpha)))
+        val mouth = Path().apply {
+            moveTo(-s * 1.6f, s * 0.9f)
+            quadraticBezierTo(-s * 0.8f, s * 2f, 0f, s * 0.8f)
+            quadraticBezierTo(s * 0.8f, s * 2f, s * 1.6f, s * 0.9f)
+        }
+        c.drawPath(mouth, strokePaint(INK.copy(alpha = alpha), max(1.0, r * 0.035).toFloat()))
+        c.restore()
+    }
+
     private fun drawEyes(c: Canvas, e: MochiEngine, nowSec: Double, body: Path, r: Double, rx: Double, ry: Double) {
         var shape = e.eyeOverride ?: e.cfg.eye
         if (e.morph > 0.5) {
@@ -263,7 +333,19 @@ object MochiPainter {
             EyeShape.WIDE -> drawEyeShape(c, e, nowSec, EyeShape.PILL, w * 1.16, h * 1.12, sd, ink)
             EyeShape.PILL -> {
                 val hh = max(h * e.open, w * 0.3)
-                roundRect(c, -w / 2, -hh / 2, w, hh, min(w / 2, hh / 2), fill)
+                if (e.isMini) {
+                    roundRect(c, -w / 2, -hh / 2, w, hh, min(w / 2, hh / 2), fill)
+                } else {
+                    // Melow: round eyes with a sparkle while they are open.
+                    val ww = w * 1.15
+                    val eh2 = hh / 2 * 1.05
+                    c.drawOval(Rect((-ww / 2).toFloat(), (-eh2).toFloat(), (ww / 2).toFloat(), eh2.toFloat()), fill)
+                    if (hh > h * 0.55) {
+                        val white = fillPaint(Color.White)
+                        c.drawCircle(Offset((-ww * 0.16).toFloat(), (-hh * 0.2).toFloat()), (ww * 0.17).toFloat(), white)
+                        c.drawCircle(Offset((ww * 0.14).toFloat(), (hh * 0.18).toFloat()), (ww * 0.07).toFloat(), white)
+                    }
+                }
             }
             EyeShape.DOT -> c.drawCircle(Offset.Zero, (w * 0.45).toFloat(), fill)
             EyeShape.LINE -> {

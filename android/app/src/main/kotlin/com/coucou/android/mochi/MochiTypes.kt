@@ -41,8 +41,9 @@ object MochiConst {
     const val EYE_H = 0.27
     const val EYE_SP = 0.37
     const val EYE_P = -0.12
-    val BASE_TOP = Rgb(0.929, 0.929, 0.937)    // #EDEDEF
-    val BASE_BOTTOM = Rgb(0.769, 0.773, 0.792) // #C4C5CA
+    // Melow: peach fox-cat, not the original grey Mochi.
+    val BASE_TOP = Rgb(1.0, 0.851, 0.722)      // #FFD9B8
+    val BASE_BOTTOM = Rgb(0.941, 0.651, 0.451) // #F0A673
 
     val C_IDLE = Rgb(0.902, 0.914, 0.933)
     val C_WORKING = Rgb(0.231, 0.62, 1.0)

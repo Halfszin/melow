@@ -375,8 +375,8 @@ export class UploadCanvas {
 
     // Body.
     const bg = ctx.createLinearGradient(rx * 0.7, -ry * 0.9, -rx * 0.8, ry * 0.9);
-    bg.addColorStop(0, "#EDEDEF");
-    bg.addColorStop(1, "#C4C5CA");
+    bg.addColorStop(0, "#FFD9B8");
+    bg.addColorStop(1, "#F0A673");
     ctx.fillStyle = bg;
     ctx.fill();
 
