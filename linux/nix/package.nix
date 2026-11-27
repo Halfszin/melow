@@ -83,7 +83,7 @@ let
           ]
         )
       ))
-      ../../NotchBuddy/Resources/sounds
+      ../../sounds
     ];
   };
 in

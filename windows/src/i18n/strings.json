@@ -1,5 +1,5 @@
 {
- "_generated": "By scripts/gen-strings.mjs from NotchBuddy/Resources/Localizable.xcstrings. Do not edit: run `node scripts/gen-strings.mjs`.",
+ "_generated": "Originally generated from the old Mac catalog; now edited by hand.",
  "languages": [
   "en",
   "zh-Hans",
