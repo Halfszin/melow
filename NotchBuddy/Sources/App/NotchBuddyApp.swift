@@ -5,6 +5,11 @@ import AppKit
 struct NotchBuddyApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) var delegate
 
+    init() {
+        // Fork: Portuguese (Brazil) unless another language is picked in Settings (registered defaults lose to a saved choice).
+        UserDefaults.standard.register(defaults: ["AppleLanguages": ["pt-BR"]])
+    }
+
     var body: some Scene {
         Settings {
             SettingsView()

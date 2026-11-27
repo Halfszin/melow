@@ -53,19 +53,9 @@ fn state() -> &'static RwLock<Current> {
 }
 
 /// LANGUAGE (a list), then LC_ALL, LC_MESSAGES and LANG, as gettext reads them.
+// Fork: Portuguese (Brazil) whatever the system speaks; a language picked in Settings still wins.
 fn env_languages() -> Vec<String> {
-    let mut out = Vec::new();
-    if let Ok(list) = std::env::var("LANGUAGE") {
-        out.extend(list.split(':').filter(|s| !s.is_empty()).map(str::to_string));
-    }
-    for name in ["LC_ALL", "LC_MESSAGES", "LANG"] {
-        if let Ok(v) = std::env::var(name) {
-            if !v.is_empty() && v != "C" && v != "POSIX" {
-                out.push(v);
-            }
-        }
-    }
-    out
+    vec!["pt-BR".to_string()]
 }
 
 /// The language to show: `picked` when it is one of ours, else the first of

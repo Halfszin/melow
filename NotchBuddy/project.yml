@@ -146,13 +146,13 @@ targets:
         LSUIElement: YES
         NSHighResolutionCapable: YES
         NSSupportsAutomaticGraphicsSwitching: YES
-        NSAppleEventsUsageDescription: "Pour sauter au terminal, envoyer des mails et piloter Musique et Spotify."
-        NSMicrophoneUsageDescription: "Coucou uses the microphone when you dictate, and to note your calls when you ask it to."
-        NSAudioCaptureUsageDescription: "Coucou records what your Mac plays only while you note a call, to write down what the other people say."
-        NSSpeechRecognitionUsageDescription: "Coucou turns your voice into the text of a chat message."
-        NSAccessibilityUsageDescription: "Pour lire le titre de la fenêtre active et l'attacher comme contexte."
-        NSContactsUsageDescription: "Coucou looks up an email address when you ask it, by voice, to prepare an email."
-        NSFocusStatusUsageDescription: "Coucou stays quiet about new WhatsApp messages while a Focus is on."
+        NSAppleEventsUsageDescription: "Para pular para o terminal, enviar e-mails e controlar o Música e o Spotify."
+        NSMicrophoneUsageDescription: "O Coucou usa o microfone quando você dita e para anotar suas chamadas quando você pede."
+        NSAudioCaptureUsageDescription: "O Coucou grava o que o seu Mac reproduz apenas enquanto você anota uma chamada, para transcrever o que as outras pessoas dizem."
+        NSSpeechRecognitionUsageDescription: "O Coucou transforma sua voz no texto de uma mensagem de chat."
+        NSAccessibilityUsageDescription: "Para ler o título da janela ativa e anexá-lo como contexto."
+        NSContactsUsageDescription: "O Coucou procura um endereço de e-mail quando você pede, por voz, para preparar um e-mail."
+        NSFocusStatusUsageDescription: "O Coucou não avisa sobre novas mensagens do WhatsApp enquanto um Foco está ativo."
         NSAppTransportSecurity:
           NSAllowsLocalNetworking: true
         CFBundleLocalizations:
@@ -241,8 +241,8 @@ targets:
         NSSupportsAutomaticGraphicsSwitching: YES
         LSApplicationCategoryType: public.app-category.developer-tools
         ITSAppUsesNonExemptEncryption: NO
-        NSMicrophoneUsageDescription: "Coucou uses the microphone when you dictate a chat message."
-        NSSpeechRecognitionUsageDescription: "Coucou turns your voice into the text of a chat message."
+        NSMicrophoneUsageDescription: "O Coucou usa o microfone quando você dita uma mensagem de chat."
+        NSSpeechRecognitionUsageDescription: "O Coucou transforma sua voz no texto de uma mensagem de chat."
         NSAppTransportSecurity:
           NSAllowsLocalNetworking: true
         CFBundleLocalizations:
@@ -333,9 +333,9 @@ targets:
           - UIInterfaceOrientationLandscapeLeft
           - UIInterfaceOrientationLandscapeRight
         ITSAppUsesNonExemptEncryption: NO
-        NSFaceIDUsageDescription: "Coucou asks for Face ID before allowing a command from your iPhone."
-        NSMicrophoneUsageDescription: "Coucou uses the microphone when you dictate an instruction for Claude Code."
-        NSSpeechRecognitionUsageDescription: "Coucou turns your voice into the text of an instruction for Claude Code."
+        NSFaceIDUsageDescription: "O Coucou pede o Face ID antes de permitir um comando do seu iPhone."
+        NSMicrophoneUsageDescription: "O Coucou usa o microfone quando você dita uma instrução para o Claude Code."
+        NSSpeechRecognitionUsageDescription: "O Coucou transforma sua voz no texto de uma instrução para o Claude Code."
         NSSupportsLiveActivities: YES
         # Lets Mochi move at 120 Hz on ProMotion screens, like the Mac's notch.
         CADisableMinimumFrameDurationOnPhone: YES

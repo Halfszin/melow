@@ -16,5 +16,11 @@ class CoucouApp : Application() {
         super.onCreate()
         // The words of the pure rules follow the app's language like every other text.
         Texts.source = AppLanguage.texts(this)
+        // Fork: Portuguese (Brazil) on first launch; the picker in Settings can change it afterwards.
+        val prefs = getSharedPreferences("coucou_fork", MODE_PRIVATE)
+        if (!prefs.getBoolean("pt_default_set", false)) {
+            AppLanguage.set(this, "pt-BR")
+            prefs.edit().putBoolean("pt_default_set", true).apply()
+        }
     }
 }

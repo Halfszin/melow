@@ -50757,6 +50757,12 @@
             "value" : "%@ 준비 완료!"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ está pronto."
+          }
+        },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
@@ -51447,6 +51453,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "주소"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Endereço"
           }
         },
         "th" : {
@@ -56362,6 +56374,12 @@
             "value" : "Codex 요금제"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plano do Codex"
+          }
+        },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
@@ -60128,6 +60146,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "마우스 따라가기"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seguir o mouse"
           }
         },
         "th" : {
@@ -66649,6 +66673,12 @@
             "value" : "주 화면 (메뉴 막대)"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tela principal (barra de menus)"
+          }
+        },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
@@ -68857,6 +68887,12 @@
             "value" : "끔: Warp, 터미널, iTerm… 세션이 노치에 보이긴 하지만, 질문과 권한 요청은 터미널에서 물어봐요. 켬: 노치에 먼저 띄우고, 노치에서 답하거나 아일랜드를 닫을 때까지 터미널이 얌전히 기다려요(최대 2분)."
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desligado: as sessões no Warp, Terminal, iTerm… aparecem no notch, mas as perguntas e pedidos de permissão são feitos no terminal. Ligado: o notch mostra primeiro, e o terminal espera até você responder lá ou fechar a ilha (até 2 min)."
+          }
+        },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
@@ -69005,6 +69041,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "노치가 없는 화면에서는 모찌가 상단의 작은 막대에 쏙 들어가 있어요. '마우스 따라가기'를 켜면 닫혀 있는 동안 커서가 있는 화면으로 졸졸 따라가요."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Em uma tela sem notch, o Mochi fica em uma pequena barra no topo. Seguir o mouse o leva para a tela do cursor enquanto está fechado."
           }
         },
         "zh-Hant" : {
@@ -78096,6 +78138,12 @@
             "value" : "Binance → API Management에서 Read Info 권한만 있는 키를 만들어 주세요. Spot Trading이나 Withdrawals는 절대 켜면 안 돼요!"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No Binance → Gerenciamento de API, crie uma chave apenas com a permissão Read Info. Não ative Spot Trading nem Withdrawals."
+          }
+        },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
@@ -78146,6 +78194,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bybit → API Management에서 Read Only 권한으로 키를 만들어 주세요. 다른 권한은 전부 체크 해제!"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No Bybit → Gerenciamento de API, crie uma chave com permissões Read Only. Desmarque todos os outros escopos."
           }
         },
         "th" : {
@@ -78200,6 +78254,12 @@
             "value" : "이 개인 키를 읽을 수 없어요. BEGIN EC PRIVATE KEY부터 END EC PRIVATE KEY까지 키 전체를 붙여넣어 주세요(ECDSA 키)."
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Não foi possível ler esta chave privada. Cole a chave inteira, de BEGIN EC PRIVATE KEY até END EC PRIVATE KEY (chave ECDSA)."
+          }
+        },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
@@ -78250,6 +78310,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "coinbase.com → Settings → API (CDP) → Create API key에서 서명은 ECDSA, 권한은 View only로 만들어 주세요. 키 이름(organizations/…/apiKeys/…)과 개인 키 전체(BEGIN EC PRIVATE KEY…)를 붙여넣으면 돼요."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Em coinbase.com → Configurações → API (CDP) → Criar chave de API, assinatura ECDSA, permissão View only. Cole o nome da chave (organizations/…/apiKeys/…) e a chave privada inteira (BEGIN EC PRIVATE KEY…)."
           }
         },
         "th" : {
@@ -78304,6 +78370,12 @@
             "value" : "Kraken → Security → API에서 Query Funds 권한만 있는 키를 만들어 주세요. Private Key(base64)를 비밀 키 칸에 붙여넣으면 돼요."
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No Kraken → Segurança → API, crie uma chave apenas com a permissão Query Funds. Cole a Private Key (base64) como segredo."
+          }
+        },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
@@ -78354,6 +78426,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "OKX → API → Create V5 API Key에서 권한을 Read only로 설정해 주세요. 패스프레이즈는 딱 한 번만 보여 주니까 꼭 적어 둬요!"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No OKX → API → Criar chave de API V5. Defina a permissão como Read only. Anote sua senha (passphrase) — ela é mostrada apenas uma vez."
           }
         },
         "th" : {
@@ -78976,6 +79054,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "테스트 중…"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Testando…"
           }
         },
         "th" : {
@@ -82625,6 +82709,12 @@
             "value" : "Hermes를 최신 버전으로 올려 주세요 — 실행: hermes update"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Requer uma versão mais recente do Hermes — execute: hermes update"
+          }
+        },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
@@ -82745,6 +82835,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "초기화"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Redefinições"
           }
         },
         "th" : {
@@ -83275,6 +83371,12 @@
             "value" : "저장된 화면 (연결 안 됨)"
           }
         },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tela salva (não conectada)"
+          }
+        },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
@@ -83501,6 +83603,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "노치가 있는 화면"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tela com o notch"
           }
         },
         "th" : {
@@ -87330,6 +87438,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "노치 상단에 Codex 요금제 사용량(주간 한도와 남은 무료 초기화 횟수)을 보여 줘요. 모찌가 보일 때 Coucou가 Codex CLI(codex app-server)에 물어볼 뿐, 아무것도 설치하지 않아요. Codex는 ChatGPT로 로그인돼 있어야 해요."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostra o uso do seu plano do Codex (limite semanal e redefinições gratuitas restantes) no cabeçalho do notch. O Coucou consulta a CLI do Codex (codex app-server) quando a pílula aparece; nada é instalado. O Codex precisa estar conectado com o ChatGPT."
           }
         },
         "zh-Hant" : {

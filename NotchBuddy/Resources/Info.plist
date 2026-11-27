@@ -42,26 +42,26 @@
 	<key>LSUIElement</key>
 	<true/>
 	<key>NSAccessibilityUsageDescription</key>
-	<string>Pour lire le titre de la fenêtre active et l'attacher comme contexte.</string>
+	<string>Para ler o título da janela ativa e anexá-lo como contexto.</string>
 	<key>NSAppTransportSecurity</key>
 	<dict>
 		<key>NSAllowsLocalNetworking</key>
 		<true/>
 	</dict>
 	<key>NSAppleEventsUsageDescription</key>
-	<string>Pour sauter au terminal, envoyer des mails et piloter Musique et Spotify.</string>
+	<string>Para pular para o terminal, enviar e-mails e controlar o Música e o Spotify.</string>
 	<key>NSAudioCaptureUsageDescription</key>
-	<string>Coucou records what your Mac plays only while you note a call, to write down what the other people say.</string>
+	<string>O Coucou grava o que o seu Mac reproduz apenas enquanto você anota uma chamada, para transcrever o que as outras pessoas dizem.</string>
 	<key>NSContactsUsageDescription</key>
-	<string>Coucou looks up an email address when you ask it, by voice, to prepare an email.</string>
+	<string>O Coucou procura um endereço de e-mail quando você pede, por voz, para preparar um e-mail.</string>
 	<key>NSFocusStatusUsageDescription</key>
-	<string>Coucou stays quiet about new WhatsApp messages while a Focus is on.</string>
+	<string>O Coucou não avisa sobre novas mensagens do WhatsApp enquanto um Foco está ativo.</string>
 	<key>NSHighResolutionCapable</key>
 	<true/>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>Coucou uses the microphone when you dictate, and to note your calls when you ask it to.</string>
+	<string>O Coucou usa o microfone quando você dita e para anotar suas chamadas quando você pede.</string>
 	<key>NSSpeechRecognitionUsageDescription</key>
-	<string>Coucou turns your voice into the text of a chat message.</string>
+	<string>O Coucou transforma sua voz no texto de uma mensagem de chat.</string>
 	<key>NSSupportsAutomaticGraphicsSwitching</key>
 	<true/>
 </dict>

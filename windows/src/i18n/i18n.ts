@@ -81,12 +81,9 @@ export function resolveLanguage(picked: string | undefined | null, system: reado
   return "en";
 }
 
-/** The system's languages, as the webview knows them. */
+/** Fork: Portuguese (Brazil) whatever the system speaks; a language picked in Settings still wins. */
 export function systemLanguages(): string[] {
-  if (typeof navigator === "undefined") return [];
-  const list = navigator.languages?.length ? [...navigator.languages] : [];
-  if (navigator.language && !list.includes(navigator.language)) list.push(navigator.language);
-  return list;
+  return ["pt-BR"];
 }
 
 export function language(): Language {

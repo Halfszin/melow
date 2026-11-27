@@ -53,9 +53,9 @@
 	<key>NSHighResolutionCapable</key>
 	<true/>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>Coucou uses the microphone when you dictate a chat message.</string>
+	<string>O Coucou usa o microfone quando você dita uma mensagem de chat.</string>
 	<key>NSSpeechRecognitionUsageDescription</key>
-	<string>Coucou turns your voice into the text of a chat message.</string>
+	<string>O Coucou transforma sua voz no texto de uma mensagem de chat.</string>
 	<key>NSSupportsAutomaticGraphicsSwitching</key>
 	<true/>
 </dict>
