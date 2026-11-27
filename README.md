@@ -4,6 +4,8 @@ Fork pessoal do [Coucou](https://github.com/Louis-CFM/coucou), só com as versõ
 
 Maru, um personagem animado que fica numa ilha no topo da tela, mostra as sessões dos seus agentes de IA (Claude Code, Gemini CLI, Codex, Antigravity e outros) e deixa você aprovar, responder, conversar e soltar arquivos sem sair do que está fazendo. No celular Android, você aprova e responde de onde estiver.
 
+**[Baixar o instalador para Windows](https://github.com/Halfszin/melow/releases/latest)**
+
 ## Onde está cada coisa
 - [`windows/`](windows/) — app de Windows e Linux (Tauri: Rust em `src-tauri/`, TypeScript em `src/`, o relay `kohako-hook` em `hook/`). Detalhes em [`windows/README.md`](windows/README.md).
 - [`android/`](android/) — app Android e o relay de internet (`android/relay/`). Guia em [`android/README.md`](android/README.md).
