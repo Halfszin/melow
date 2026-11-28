@@ -18,9 +18,17 @@ pub struct Toast {
     pub body: String,
 }
 
-/// The `<text>` elements of a toast's XML, in order, entities decoded, empty ones left out.
+/// The `<text>` elements of a toast's XML, in order, entities decoded, empty ones
+/// left out, without the attribution line (see `parts`).
 pub fn texts(xml: &str) -> Vec<String> {
+    parts(xml).0
+}
+
+/// The texts, and the `placement="attribution"` one apart: where a browser puts
+/// the site ("web.whatsapp.com").
+fn parts(xml: &str) -> (Vec<String>, Option<String>) {
     let mut out = Vec::new();
+    let mut attribution = None;
     let mut rest = xml;
     while let Some(start) = rest.find("<text") {
         rest = &rest[start + 5..];
@@ -33,16 +41,49 @@ pub fn texts(xml: &str) -> Vec<String> {
             rest = &rest[open_end + 1..];
             continue;
         }
+        let is_attribution = rest[..open_end].contains("placement=\"attribution\"");
         rest = &rest[open_end + 1..];
         let Some(close) = rest.find("</text>") else { break };
         let text = decode(&rest[..close]);
         let text = text.trim();
-        if !text.is_empty() {
+        if is_attribution {
+            attribution = Some(text.to_string()).filter(|t| !t.is_empty());
+        } else if !text.is_empty() {
             out.push(text.to_string());
         }
         rest = &rest[close + 7..];
     }
-    out
+    (out, attribution)
+}
+
+const BROWSERS: [&str; 7] = ["chrome", "msedge", "edge", "firefox", "brave", "opera", "vivaldi"];
+
+/// "web.whatsapp.com" → "WhatsApp", "mail.google.com" → "Gmail", "discord.com" → "Discord".
+pub fn site_name(host: &str) -> String {
+    let host = host.trim().trim_start_matches("https://").trim_start_matches("http://");
+    let host = host.split('/').next().unwrap_or(host).to_ascii_lowercase();
+    let host = host.trim_start_matches("www.").trim_start_matches("web.").trim_start_matches("m.");
+    const KNOWN: [(&str, &str); 7] = [
+        ("whatsapp.", "WhatsApp"), ("mail.google.", "Gmail"), ("youtube.", "YouTube"), ("github.", "GitHub"),
+        ("linkedin.", "LinkedIn"), ("teams.microsoft.", "Teams"), ("outlook.", "Outlook"),
+    ];
+    if let Some((_, name)) = KNOWN.iter().find(|(k, _)| host.starts_with(k)) {
+        return name.to_string();
+    }
+    let first = host.split('.').next().unwrap_or(&host);
+    let mut c = first.chars();
+    c.next().map(|f| f.to_uppercase().chain(c).collect()).unwrap_or_default()
+}
+
+/// A host on its own, like a browser's last line ("web.whatsapp.com").
+fn looks_like_host(s: &str) -> bool {
+    s.contains('.') && !s.contains(' ') && s.chars().all(|c| c.is_ascii_alphanumeric() || ".-:/".contains(c))
+}
+
+/// Windows' own toasts (screenshots, security, devices…): not messages, never shown.
+fn is_system(app_id: &str) -> bool {
+    let id = app_id.to_ascii_lowercase();
+    id.starts_with("windows.systemtoast") || id.contains("screensketch") || id.contains("snippingtool") || id.contains("kohako")
 }
 
 fn decode(s: &str) -> String {
@@ -102,18 +143,30 @@ pub fn app_name(id: &str) -> String {
         })
         .unwrap_or(id);
     let part = part.strip_suffix("Desktop").filter(|p| !p.is_empty()).unwrap_or(part);
+    // Classic Office files its toasts as "Microsoft.Office.OUTLOOK.EXE.15": "Outlook".
+    if part.len() > 3 && part.chars().all(|c| c.is_ascii_uppercase()) {
+        let lower = part.to_ascii_lowercase();
+        return lower[..1].to_ascii_uppercase() + &lower[1..];
+    }
     part.to_string()
 }
 
-/// One toast row → what the island shows, or None for an empty one or Kohako's own.
+/// One toast row → what the island shows, or None for an empty one, Kohako's own
+/// or Windows' own. A browser's toast is named after its site ("WhatsApp", not "Chrome").
 pub fn toast(app_id: &str, payload: &str) -> Option<Toast> {
-    if app_id.to_ascii_lowercase().contains("kohako") {
+    if is_system(app_id) {
         return None;
     }
-    let mut t = texts(payload).into_iter();
+    let (mut lines, mut site) = parts(payload);
+    let app = app_name(app_id);
+    if site.is_none() && BROWSERS.contains(&app.to_ascii_lowercase().as_str()) && lines.len() > 1 {
+        site = lines.pop_if(|l| looks_like_host(l));
+    }
+    let mut t = lines.into_iter();
     let title = t.next()?;
     let body = t.collect::<Vec<_>>().join(" ");
-    Some(Toast { app: app_name(app_id), title, body })
+    let app = site.filter(|s| looks_like_host(s)).map(|s| site_name(&s)).unwrap_or(app);
+    Some(Toast { app, title, body })
 }
 
 /// A row of the database, newest first: a key for (row, content) and the toast it shows.
@@ -272,7 +325,7 @@ mod tests {
     fn readable_app_names() {
         assert_eq!(app_name("com.squirrel.Discord.Discord"), "Discord");
         assert_eq!(app_name("5319275A.WhatsAppDesktop_cv1g1gvanyjgm!App"), "WhatsApp");
-        assert_eq!(app_name("Microsoft.Office.OUTLOOK.EXE.15"), "OUTLOOK");
+        assert_eq!(app_name("Microsoft.Office.OUTLOOK.EXE.15"), "Outlook");
         assert_eq!(app_name("Chrome"), "Chrome");
         assert_eq!(app_name(r"C:\Program Files\Slack\slack.exe"), "slack");
     }
@@ -285,6 +338,28 @@ mod tests {
         let rows = vec![(4, t("d")), (9, None), (3, t("a again")), (2, t("b"))];
         assert_eq!(fresh(&seen, &rows), vec![t("a again").unwrap(), t("d").unwrap()]);
         assert!(fresh(&rows.iter().map(|r| r.0).collect(), &rows).is_empty());
+    }
+
+    #[test]
+    fn a_browser_toast_is_named_after_its_site() {
+        let chrome = r#"<toast><visual><binding template="ToastGeneric"><text>Rafa</text><text>Dnv</text><text placement="attribution">web.whatsapp.com</text></binding></visual></toast>"#;
+        assert_eq!(toast("Chrome", chrome), Some(Toast { app: "WhatsApp".into(), title: "Rafa".into(), body: "Dnv".into() }));
+        // Without the attribute, a browser's last line that is a host is the site too.
+        let plain = "<toast><text>Ana</text><text>oi</text><text>discord.com</text></toast>";
+        assert_eq!(toast("Chrome", plain), Some(Toast { app: "Discord".into(), title: "Ana".into(), body: "oi".into() }));
+        assert_eq!(site_name("mail.google.com"), "Gmail");
+        assert_eq!(site_name("https://www.example.org/x"), "Example");
+        // Another app's last line is left alone.
+        let slack = "<toast><text>Ana</text><text>see example.com</text></toast>";
+        assert_eq!(toast("com.squirrel.slack.slack", slack).unwrap().body, "see example.com");
+    }
+
+    #[test]
+    fn windows_own_toasts_never_show() {
+        let xml = "<toast><text>Screenshot copied</text></toast>";
+        assert_eq!(toast("Microsoft.ScreenSketch_8wekyb3d8bbwe!App", xml), None);
+        assert_eq!(toast("Windows.SystemToast.ScreenClip", xml), None);
+        assert_eq!(toast("Windows.SystemToast.SecurityAndMaintenance", xml), None);
     }
 
     #[test]

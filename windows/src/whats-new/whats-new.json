@@ -2,6 +2,46 @@
   "about": "What's new, shown once in the island after Kohako updates itself (src/whats-new/). Every Windows and Linux release adds its entry here, in the 14 languages: 1 to 4 items, a short title and one line each, an icon from scripts/test-whats-new.py. python3 scripts/test-whats-new.py checks it.",
   "releases": [
     {
+      "version": "0.6.10",
+      "items": [
+        {
+          "icon": "bell",
+          "title": {
+            "en": "Cleaner notifications",
+            "zh-Hans": "更清爽的通知",
+            "hi": "साफ़-सुथरी सूचनाएँ",
+            "es": "Notificaciones más limpias",
+            "ar": "إشعارات أوضح",
+            "fr": "Des notifications plus nettes",
+            "bn": "আরও পরিষ্কার বিজ্ঞপ্তি",
+            "pt-BR": "Notificações mais limpas",
+            "ru": "Уведомления аккуратнее",
+            "id": "Notifikasi lebih rapi",
+            "de": "Aufgeräumtere Benachrichtigungen",
+            "tr": "Daha sade bildirimler",
+            "ko": "더 깔끔한 알림",
+            "ja": "すっきりした通知"
+          },
+          "detail": {
+            "en": "\"WhatsApp · Rafa: hi\" instead of the browser's name; Windows' own notices stay out.",
+            "zh-Hans": "显示“WhatsApp · Rafa: 你好”而不是浏览器名；Windows 自己的提示不再显示。",
+            "hi": "ब्राउज़र के नाम की जगह \"WhatsApp · Rafa: hi\"; Windows की अपनी सूचनाएँ नहीं दिखतीं।",
+            "es": "\"WhatsApp · Rafa: hola\" en vez del navegador; los avisos de Windows no aparecen.",
+            "ar": "\"WhatsApp · Rafa: مرحبًا\" بدل اسم المتصفح؛ تنبيهات Windows نفسها لا تظهر.",
+            "fr": "« WhatsApp · Rafa : salut » au lieu du navigateur ; les avis de Windows restent dehors.",
+            "bn": "ব্রাউজারের নামের বদলে \"WhatsApp · Rafa: hi\"; Windows-এর নিজের নোটিশ দেখায় না।",
+            "pt-BR": "\"WhatsApp · Rafa: oi\" em vez do navegador; os avisos do próprio Windows ficam de fora.",
+            "ru": "«WhatsApp · Rafa: привет» вместо браузера; системные уведомления Windows скрыты.",
+            "id": "\"WhatsApp · Rafa: hai\" bukan nama peramban; pemberitahuan Windows sendiri disembunyikan.",
+            "de": "„WhatsApp · Rafa: hi“ statt des Browsers; Windows' eigene Hinweise bleiben draußen.",
+            "tr": "Tarayıcı adı yerine \"WhatsApp · Rafa: selam\"; Windows'un kendi uyarıları gösterilmez.",
+            "ko": "브라우저 이름 대신 \"WhatsApp · Rafa: 안녕\"; Windows 자체 알림은 빠져요.",
+            "ja": "ブラウザ名ではなく「WhatsApp · Rafa: やあ」。Windows 自身の通知は出ません。"
+          }
+        }
+      ]
+    },
+    {
       "version": "0.6.9",
       "items": [
         {
