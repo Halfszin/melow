@@ -7503,6 +7503,36 @@
       "tr": "Discord, WhatsApp ve diğer uygulamaların bildirimleri de kısa süre adada görünür. Yalnızca bu bilgisayarda okunur.",
       "ko": "Discord, WhatsApp 등 다른 앱의 알림도 잠깐 아일랜드에 표시돼요. 이 컴퓨터에서만 읽어요.",
       "ja": "Discord や WhatsApp などのアプリの通知も、少しのあいだアイランドに表示されます。このパソコンの中だけで読み取ります。"
+    },
+    "Compact island folds": {
+      "zh-Hans": "紧凑岛收起",
+      "hi": "कॉम्पैक्ट आइलैंड सिमटता है",
+      "es": "La isla compacta se recoge",
+      "ar": "تنطوي الجزيرة المصغّرة",
+      "fr": "L'île compacte se replie",
+      "bn": "কমপ্যাক্ট আইল্যান্ড গুটিয়ে যায়",
+      "pt-BR": "Ilha compacta recolhe",
+      "ru": "Компактный остров сворачивается",
+      "id": "Pulau ringkas menutup",
+      "de": "Kompakte Insel klappt zu",
+      "tr": "Kompakt ada kapanır",
+      "ko": "작은 아일랜드 접기",
+      "ja": "コンパクトなアイランドを閉じる"
+    },
+    "seconds after the pointer leaves it": {
+      "zh-Hans": "指针离开后的秒数",
+      "hi": "पॉइंटर हटने के बाद सेकंड",
+      "es": "segundos después de que el puntero salga",
+      "ar": "ثوانٍ بعد مغادرة المؤشر",
+      "fr": "secondes après le départ du pointeur",
+      "bn": "পয়েন্টার সরার পর সেকেন্ড",
+      "pt-BR": "segundos depois que o mouse sai dela",
+      "ru": "секунд после ухода курсора",
+      "id": "detik setelah penunjuk pergi",
+      "de": "Sekunden, nachdem der Zeiger sie verlässt",
+      "tr": "imleç ayrıldıktan sonra saniye",
+      "ko": "포인터가 떠난 뒤 초",
+      "ja": "ポインターが離れてからの秒数"
     }
   }
 }

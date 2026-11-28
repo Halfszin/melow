@@ -125,6 +125,9 @@ pub struct Settings {
     /// Settings → General → Windows notifications in the island: the toasts Windows
     /// shows (Discord, WhatsApp Desktop…) appear on the island too (toasts.rs). Off by default.
     pub windows_notifications: bool,
+    /// Seconds the compact island stays after the pointer leaves it, before it
+    /// folds to the closed island (Settings → General). 5 by default.
+    pub compact_hide_delay: f64,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -199,6 +202,7 @@ impl Default for Settings {
             closed_island: "maru".into(),
             agy_approvals_enabled: false,
             windows_notifications: false,
+            compact_hide_delay: 5.0,
         }
     }
 }
@@ -503,7 +507,8 @@ mod tests {
   "showClock": true,
   "closedIsland": "music",
   "agyApprovalsEnabled": true,
-  "windowsNotifications": true
+  "windowsNotifications": true,
+  "compactHideDelay": 12.0
 }"##;
 
     fn custom() -> Value {
@@ -1038,6 +1043,7 @@ mod tests {
                 "closedIsland",
                 "agyApprovalsEnabled",
                 "windowsNotifications",
+                "compactHideDelay",
             ]
         );
         let _ = std::fs::remove_dir_all(&dir);

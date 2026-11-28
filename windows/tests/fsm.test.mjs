@@ -58,19 +58,24 @@ test("the mouse wakes a hidden island, which stays while it is hovered", () => {
   assert.equal(fsm.state, "petit");
 });
 
-test("the compact island hides 1.5 s after the mouse leaves", () => {
+test("the compact island hides 5 s after the mouse leaves, or as Settings says", () => {
   fsm.mouseEntered();
   fsm.mouseLeft();
-  seconds(1.4);
+  seconds(4.9);
   assert.equal(fsm.state, "petit");
   seconds(0.1);
   assert.equal(fsm.state, "hidden");
-});
-
-test("coming back before the 1.5 s are up cancels the hide", () => {
+  fsm.petitLeaveDelay = 2;
   fsm.mouseEntered();
   fsm.mouseLeft();
-  seconds(1.4);
+  seconds(2);
+  assert.equal(fsm.state, "hidden");
+});
+
+test("coming back before the 5 s are up cancels the hide", () => {
+  fsm.mouseEntered();
+  fsm.mouseLeft();
+  seconds(4.9);
   fsm.mouseEntered();
   seconds(600);
   assert.equal(fsm.state, "petit");

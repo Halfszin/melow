@@ -431,3 +431,168 @@ html[dir="rtl"] :is(.diff, .path, .keycap, input[type="password"], input[type="t
 /* Settings → Android phone: the pairing QR code (an SVG from Rust, black on white). */
 .qr { width: 220px; max-width: 100%; background: #fff; border-radius: 8px; padding: 4px; }
 .qr svg { display: block; width: 100%; height: auto; }
+
+/* ── Notch pages, the Kohako window's look ─────────────────────────────────────
+   settings/polish.ts puts each label and its hint in .row-text; these rules give
+   the rows the layout of the Flow pages (hub/ui.ts row): text on the left,
+   controls on the right, a hairline between items, readable contrast. */
+
+#settings-root {
+  --dim: #b0b5bd;
+  --dim-2: #868b94;
+  gap: 16px;
+  padding: 20px 0 32px;
+}
+
+#settings-root section {
+  padding: 6px 20px 8px;
+  gap: 0;
+  border-radius: 16px;
+}
+
+/* Each item of a card sits on its own band, divided by a hairline. */
+#settings-root section > * {
+  padding: 12px 0;
+}
+
+#settings-root section > * + * {
+  border-top: 1px solid var(--hairline);
+}
+
+#settings-root section > h2 {
+  font: 650 15px var(--font);
+  letter-spacing: -0.005em;
+  padding: 14px 0 12px;
+}
+
+/* A heading's own description reads as its subtitle, not as a new band. */
+#settings-root section > h2 + .hint {
+  border-top: 0;
+  padding-top: 0;
+  margin-top: -6px;
+}
+
+#settings-root .hint {
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--dim);
+}
+
+#settings-root .row {
+  gap: 10px 14px;
+  min-height: 34px;
+}
+
+#settings-root .row > label {
+  color: var(--ink);
+  font: 550 13.5px var(--font);
+}
+
+#settings-root .row.labelled {
+  flex-wrap: nowrap;
+  justify-content: flex-end;
+}
+
+#settings-root .row-text {
+  flex: 1 1 200px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-right: auto;
+}
+
+#settings-root .row-text > label {
+  color: var(--ink);
+  font: 600 13.5px var(--font);
+  min-width: 0;
+}
+
+#settings-root .row-text > .hint {
+  font-size: 12px;
+}
+
+#settings-root .row.labelled > :not(.row-text) {
+  flex: 0 0 auto;
+}
+
+/* A text field next to its label takes the room the row has left. */
+#settings-root .row.labelled > input[type="text"],
+#settings-root .row.labelled > input[type="password"],
+#settings-root .row.labelled > input[type="url"] {
+  flex: 1 1 180px;
+  max-width: 320px;
+}
+
+#settings-root input[type="number"],
+#settings-root input[type="text"],
+#settings-root input[type="password"],
+#settings-root input[type="url"],
+#settings-root select {
+  font-size: 13px;
+  min-height: 32px;
+  padding: 6px 10px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+#settings-root button:not(.switch) {
+  min-height: 30px;
+}
+
+/* A hint under a row of buttons belongs to them: same band. */
+#settings-root .row:not(.labelled) + .hint {
+  border-top: 0;
+  padding-top: 0;
+}
+
+#settings-root .notice {
+  font-size: 12.5px;
+  line-height: 1.5;
+  margin: 4px 0;
+  border-top: 0;
+}
+
+#settings-root .notice + * {
+  border-top: 0;
+}
+
+/* Narrow window: the controls drop under their text instead of squeezing it. */
+@media (max-width: 620px) {
+  #settings-root .row.labelled {
+    flex-wrap: wrap;
+  }
+  #settings-root .row-text {
+    flex-basis: 100%;
+  }
+}
+
+/* Rows that only continue the item above (an empty label indents them). */
+#settings-root .row.continues {
+  border-top: 0;
+  padding-top: 0;
+  justify-content: flex-start;
+}
+
+#settings-root .row.continues > label:empty {
+  display: none;
+}
+
+/* A placeholder a section fills later (a list, a notice) takes no band while empty. */
+#settings-root section > :empty {
+  display: none;
+}
+
+/* Integrations: one band per service, like the cards' items. */
+#settings-root .service-list {
+  gap: 0 !important;
+}
+
+#settings-root .service-list > * {
+  padding: 12px 0;
+}
+
+#settings-root .service-list > * + * {
+  border-top: 1px solid var(--hairline);
+}

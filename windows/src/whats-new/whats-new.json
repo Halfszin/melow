@@ -2,6 +2,81 @@
   "about": "What's new, shown once in the island after Kohako updates itself (src/whats-new/). Every Windows and Linux release adds its entry here, in the 14 languages: 1 to 4 items, a short title and one line each, an icon from scripts/test-whats-new.py. python3 scripts/test-whats-new.py checks it.",
   "releases": [
     {
+      "version": "0.6.5",
+      "items": [
+        {
+          "icon": "clock",
+          "title": {
+            "en": "Choose when the island folds",
+            "zh-Hans": "自己决定岛何时收起",
+            "hi": "चुनें कि आइलैंड कब सिमटे",
+            "es": "Elige cuándo se recoge la isla",
+            "ar": "اختر متى تنطوي الجزيرة",
+            "fr": "Choisis quand l'île se replie",
+            "bn": "আইল্যান্ড কখন গুটাবে তা বেছে নিন",
+            "pt-BR": "Escolha quando a ilha recolhe",
+            "ru": "Выберите, когда остров сворачивается",
+            "id": "Pilih kapan pulau menutup",
+            "de": "Wähle, wann die Insel zuklappt",
+            "tr": "Adanın ne zaman kapanacağını seçin",
+            "ko": "아일랜드가 접히는 시점 선택",
+            "ja": "アイランドを閉じるタイミングを選べる"
+          },
+          "detail": {
+            "en": "Settings → General → Compact island folds: 5 s by default, 1 to 60.",
+            "zh-Hans": "设置 → 通用 → 紧凑岛收起：默认 5 秒，可选 1 到 60。",
+            "hi": "सेटिंग्स → सामान्य → कॉम्पैक्ट आइलैंड सिमटता है: डिफ़ॉल्ट 5 सेकंड, 1 से 60।",
+            "es": "Ajustes → General → La isla compacta se recoge: 5 s por defecto, de 1 a 60.",
+            "ar": "الإعدادات ← عام ← تنطوي الجزيرة المصغّرة: 5 ثوانٍ افتراضيًا، من 1 إلى 60.",
+            "fr": "Réglages → Général → L'île compacte se replie : 5 s par défaut, de 1 à 60.",
+            "bn": "সেটিংস → সাধারণ → কমপ্যাক্ট আইল্যান্ড গুটিয়ে যায়: ডিফল্ট ৫ সেকেন্ড, ১ থেকে ৬০।",
+            "pt-BR": "Ajustes → Geral → Ilha compacta recolhe: 5 s por padrão, de 1 a 60.",
+            "ru": "Настройки → Общие → Компактный остров сворачивается: 5 с, от 1 до 60.",
+            "id": "Pengaturan → Umum → Pulau ringkas menutup: bawaan 5 dtk, 1 sampai 60.",
+            "de": "Einstellungen → Allgemein → Kompakte Insel klappt zu: 5 s, von 1 bis 60.",
+            "tr": "Ayarlar → Genel → Kompakt ada kapanır: varsayılan 5 sn, 1 ile 60 arası.",
+            "ko": "설정 → 일반 → 작은 아일랜드 접기: 기본 5초, 1~60초.",
+            "ja": "設定 → 一般 → コンパクトなアイランドを閉じる：標準 5 秒、1〜60 秒。"
+          }
+        },
+        {
+          "icon": "eye",
+          "title": {
+            "en": "Easier to read Settings",
+            "zh-Hans": "更易读的设置",
+            "hi": "पढ़ने में आसान सेटिंग्स",
+            "es": "Ajustes más fáciles de leer",
+            "ar": "إعدادات أسهل في القراءة",
+            "fr": "Des réglages plus lisibles",
+            "bn": "পড়তে সহজ সেটিংস",
+            "pt-BR": "Ajustes mais fáceis de ler",
+            "ru": "Настройки читаются легче",
+            "id": "Pengaturan lebih mudah dibaca",
+            "de": "Einstellungen, die sich leichter lesen",
+            "tr": "Okuması daha kolay ayarlar",
+            "ko": "더 읽기 쉬운 설정",
+            "ja": "読みやすくなった設定"
+          },
+          "detail": {
+            "en": "The Notch pages put each setting's text on the left and its control on the right.",
+            "zh-Hans": "Notch 页面把每项设置的说明放在左边，控件放在右边。",
+            "hi": "Notch पेज हर सेटिंग का टेक्स्ट बाईं ओर और उसका कंट्रोल दाईं ओर रखते हैं।",
+            "es": "Las páginas del Notch ponen el texto de cada ajuste a la izquierda y su control a la derecha.",
+            "ar": "تضع صفحات Notch نص كل إعداد على اليسار وعنصر التحكم على اليمين.",
+            "fr": "Les pages Notch mettent le texte de chaque réglage à gauche et son contrôle à droite.",
+            "bn": "Notch পেজগুলো প্রতিটি সেটিংয়ের লেখা বাঁয়ে আর কন্ট্রোল ডানে রাখে।",
+            "pt-BR": "As páginas do Notch trazem o texto de cada ajuste à esquerda e o controle à direita.",
+            "ru": "На страницах Notch текст настройки слева, а её переключатель справа.",
+            "id": "Halaman Notch menaruh teks tiap pengaturan di kiri dan kontrolnya di kanan.",
+            "de": "Die Notch-Seiten zeigen den Text links und das Bedienelement rechts.",
+            "tr": "Notch sayfaları her ayarın metnini solda, denetimini sağda gösterir.",
+            "ko": "Notch 페이지에서 각 설정의 설명은 왼쪽, 조작은 오른쪽에 있어요.",
+            "ja": "Notch のページで、各設定の説明は左、操作は右に並びます。"
+          }
+        }
+      ]
+    },
+    {
       "version": "0.6.4",
       "items": [
         {

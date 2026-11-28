@@ -23,8 +23,8 @@ export class IslandStateMachine {
   }
   /** petit → hidden delay when an agent's work revealed the island, seconds. */
   petitToHiddenDelay = 60;
-  /** petit → hidden delay once the pointer leaves the compact island, seconds. */
-  petitLeaveDelay = 1.5;
+  /** petit → hidden delay once the pointer leaves the compact island, seconds (Settings → General). */
+  petitLeaveDelay = 5;
   /** kohako → petit once the greeting animation ends (no hover). */
   greetAutoCollapseDelay = 0.6;
   /** kohako → petit while the mouse hovers the greeting. */

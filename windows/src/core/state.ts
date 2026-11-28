@@ -111,6 +111,8 @@ export interface Settings {
   closedIsland: string;
   /** Windows only: the toasts Windows shows also appear on the island (toasts.rs). */
   windowsNotifications: boolean;
+  /** Seconds the compact island stays once the pointer leaves it. */
+  compactHideDelay: number;
   absenceInterval: number;
   /** Declared pills next to the main one (at most 4), in the order they were added. */
   activeIntegrations: string[];
@@ -185,6 +187,7 @@ export const DEFAULT_SETTINGS: Settings = {
   showClock: false,
   closedIsland: "maru",
   windowsNotifications: false,
+  compactHideDelay: 5,
   absenceInterval: 180,
   activeIntegrations: [
     "integration_resend", "integration_n8n", "integration_vercel", "integration_github",

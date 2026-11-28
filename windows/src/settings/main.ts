@@ -28,6 +28,7 @@ import { whatsappSection } from "./whatsapp";
 import { WHATSAPP_ID } from "../core/whatsapp";
 import { updateRows, updatesListener } from "./updates";
 import { colorDot } from "./colors";
+import { keepPolished } from "./polish";
 import { renderDiff, statusDot } from "./parts";
 import {
   LANGUAGES, N_, isRtl, onLanguageChange, resolveLanguage, setLanguage, systemLanguages, t, tn,
@@ -911,7 +912,7 @@ function declaredChanged() {
 
 function integrationsSection(present: Record<string, boolean>): HTMLElement {
   const note = h("div", { class: "hint" });
-  const list = h("div", { style: "display:flex;flex-direction:column;gap:14px" });
+  const list = h("div", { class: "service-list", style: "display:flex;flex-direction:column;gap:14px" });
 
   function updateNote() {
     const used = settings.activeIntegrations.length;
@@ -1056,6 +1057,17 @@ function generalSection(): HTMLElement {
     void save();
   });
 
+  const compactHide = h("input", {
+    type: "number", min: "1", max: "60", step: "0.5",
+    value: String(settings.compactHideDelay),
+    style: "width:72px",
+  }) as HTMLInputElement;
+  compactHide.addEventListener("change", () => {
+    settings.compactHideDelay = Math.max(1, Math.min(60, Number(compactHide.value) || 5));
+    compactHide.value = String(settings.compactHideDelay);
+    void save();
+  });
+
   // The closed island (core/closed.ts): what stays at the top of the screen.
   const closed = h("select", {}) as HTMLSelectElement;
   closed.append(
@@ -1111,9 +1123,11 @@ function generalSection(): HTMLElement {
     if (document.activeElement !== autoClose) {
       autoClose.value = String(Math.round(settings.autoCloseInterval));
     }
+    if (document.activeElement !== compactHide) compactHide.value = String(settings.compactHideDelay);
   };
   volume.addEventListener("blur", () => generalSync?.());
   autoClose.addEventListener("blur", () => generalSync?.());
+  compactHide.addEventListener("blur", () => generalSync?.());
 
   return h(
     "section",
@@ -1157,6 +1171,11 @@ function generalSection(): HTMLElement {
       h("label", { text: t("Auto-close") }),
       autoClose,
       h("span", { class: "hint", text: t("seconds after you leave the island") }),
+    ),
+    h("div", { class: "row" },
+      h("label", { text: t("Compact island folds") }),
+      compactHide,
+      h("span", { class: "hint", text: t("seconds after the pointer leaves it") }),
     ),
     h("div", { class: "row" },
       h("label", { text: t("Island lives on") }),
@@ -1570,6 +1589,7 @@ async function render() {
       text: t("No telemetry. Network requests only go to the services you configure yourself."),
     }));
   }
+  keepPolished(root);
 }
 
 void main();
