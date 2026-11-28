@@ -1010,7 +1010,7 @@ export class Island {
     this.closedDot.style.display = content?.dot ? "" : "none";
     if (content?.dot) this.closedDot.style.background = content.dot;
     // Measured as drawn: the font and the language decide the width.
-    const extras = (content?.dot ? 12 : 0) + (content?.note ? 16 : 0) + (withBot ? CLOSED_BOT_D + 6 : 0);
+    const extras = (content?.dot ? 12 : 0) + (content?.note ? 16 : 0) + (withBot ? CLOSED_BOT_D + 6 + 10 : 0);
     const w = closedWidth(content ? this.closedText.scrollWidth : 0, extras);
     if (w !== this.closedW) {
       this.closedW = w;

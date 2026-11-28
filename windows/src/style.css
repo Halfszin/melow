@@ -264,6 +264,12 @@ body {
   justify-content: flex-start;
 }
 
+/* "⚡25%" is short and must read whole: never cut into "25…". */
+#island-closed.with-bot .text {
+  overflow: visible;
+  text-overflow: clip;
+}
+
 #island-closed .text {
   overflow: hidden;
   text-overflow: ellipsis;

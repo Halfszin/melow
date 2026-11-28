@@ -2,6 +2,46 @@
   "about": "What's new, shown once in the island after Kohako updates itself (src/whats-new/). Every Windows and Linux release adds its entry here, in the 14 languages: 1 to 4 items, a short title and one line each, an icon from scripts/test-whats-new.py. python3 scripts/test-whats-new.py checks it.",
   "releases": [
     {
+      "version": "0.6.12",
+      "items": [
+        {
+          "icon": "bolt",
+          "title": {
+            "en": "The whole battery level",
+            "zh-Hans": "完整显示电量",
+            "hi": "पूरा बैटरी स्तर",
+            "es": "El nivel de batería completo",
+            "ar": "مستوى البطارية كاملًا",
+            "fr": "Le niveau de batterie en entier",
+            "bn": "পুরো ব্যাটারির মাত্রা",
+            "pt-BR": "Bateria sem cortes",
+            "ru": "Заряд целиком",
+            "id": "Level baterai utuh",
+            "de": "Der ganze Akkustand",
+            "tr": "Pil seviyesi tam",
+            "ko": "배터리 잔량이 온전히",
+            "ja": "バッテリー残量を省略せず表示"
+          },
+          "detail": {
+            "en": "Beside Maru the island shows ⚡ and the number in full, never \"25…\".",
+            "zh-Hans": "在 Maru 旁边完整显示 ⚡ 和数字，不再是“25…”。",
+            "hi": "Maru के पास ⚡ और पूरा अंक दिखता है, \"25…\" नहीं।",
+            "es": "Junto a Maru se ven el ⚡ y el número completos, nunca \"25…\".",
+            "ar": "بجانب Maru يظهر ⚡ والرقم كاملًا، لا \"25…\".",
+            "fr": "À côté de Maru, ⚡ et le nombre en entier, jamais « 25… ».",
+            "bn": "Maru-র পাশে ⚡ আর পুরো সংখ্যা দেখায়, \"25…\" নয়।",
+            "pt-BR": "Ao lado do Maru aparecem o ⚡ e o número inteiro, nunca \"25…\".",
+            "ru": "Рядом с Мару видны ⚡ и число целиком, без «25…».",
+            "id": "Di samping Maru tampil ⚡ dan angka utuh, bukan \"25…\".",
+            "de": "Neben Maru stehen ⚡ und die ganze Zahl, nie „25…“.",
+            "tr": "Maru'nun yanında ⚡ ve sayı tam görünür, \"25…\" değil.",
+            "ko": "Maru 옆에 ⚡와 숫자가 \"25…\"가 아니라 온전히 보여요.",
+            "ja": "Maru の横に ⚡ と数字を「25…」ではなく全部表示。"
+          }
+        }
+      ]
+    },
+    {
       "version": "0.6.11",
       "items": [
         {
