@@ -113,6 +113,8 @@ export interface Settings {
   windowsNotifications: boolean;
   /** Seconds the compact island stays once the pointer leaves it. */
   compactHideDelay: number;
+  /** Windows only: the island hides while a full-screen app (a game, a video) has the screen. */
+  gameMode: boolean;
   absenceInterval: number;
   /** Declared pills next to the main one (at most 4), in the order they were added. */
   activeIntegrations: string[];
@@ -188,6 +190,7 @@ export const DEFAULT_SETTINGS: Settings = {
   closedIsland: "maru",
   windowsNotifications: false,
   compactHideDelay: 5,
+  gameMode: true,
   absenceInterval: 180,
   activeIntegrations: [
     "integration_resend", "integration_n8n", "integration_vercel", "integration_github",

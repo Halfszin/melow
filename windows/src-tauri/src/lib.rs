@@ -1142,6 +1142,7 @@ pub fn run() {
             whatsapp::start(&handle, &loaded.active_integrations);
             // Windows notifications on the island: the poll idles unless its switch is on.
             toasts::start(handle.clone());
+            island::spawn_game_mode(handle.clone());
             shortcuts::apply(&handle, &loaded.shortcuts);
             // New versions: nothing goes to GitHub until the user agrees (update.rs).
             update::start(handle.clone());

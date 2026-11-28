@@ -7533,6 +7533,36 @@
       "tr": "imleç ayrıldıktan sonra saniye",
       "ko": "포인터가 떠난 뒤 초",
       "ja": "ポインターが離れてからの秒数"
+    },
+    "Game mode": {
+      "zh-Hans": "游戏模式",
+      "hi": "गेम मोड",
+      "es": "Modo juego",
+      "ar": "وضع الألعاب",
+      "fr": "Mode jeu",
+      "bn": "গেম মোড",
+      "pt-BR": "Modo jogo",
+      "ru": "Игровой режим",
+      "id": "Mode game",
+      "de": "Spielmodus",
+      "tr": "Oyun modu",
+      "ko": "게임 모드",
+      "ja": "ゲームモード"
+    },
+    "While a game, a video or another app is full screen, the island hides and the pointer never opens it. It comes back when you leave full screen.": {
+      "zh-Hans": "游戏、视频或其他应用全屏时，岛会隐藏，指针不会把它打开。退出全屏后它会回来。",
+      "hi": "जब कोई गेम, वीडियो या दूसरा ऐप फ़ुल स्क्रीन हो, आइलैंड छिप जाता है और पॉइंटर उसे नहीं खोलता। फ़ुल स्क्रीन छोड़ने पर वह लौट आता है।",
+      "es": "Mientras un juego, un vídeo u otra app está a pantalla completa, la isla se oculta y el puntero no la abre. Vuelve al salir de la pantalla completa.",
+      "ar": "أثناء عرض لعبة أو فيديو أو تطبيق آخر بملء الشاشة، تختفي الجزيرة ولا يفتحها المؤشر. تعود عند الخروج من ملء الشاشة.",
+      "fr": "Quand un jeu, une vidéo ou une autre app est en plein écran, l'île se cache et le pointeur ne l'ouvre pas. Elle revient quand tu quittes le plein écran.",
+      "bn": "কোনো গেম, ভিডিও বা অন্য অ্যাপ ফুল স্ক্রিনে থাকলে আইল্যান্ড লুকিয়ে যায় আর পয়েন্টার সেটা খোলে না। ফুল স্ক্রিন ছাড়লে ফিরে আসে।",
+      "pt-BR": "Enquanto um jogo, um vídeo ou outro app está em tela cheia, a ilha se esconde e o mouse não a abre. Ela volta quando você sai da tela cheia.",
+      "ru": "Пока игра, видео или другое приложение во весь экран, остров скрыт и курсор его не открывает. Он вернётся, когда вы выйдете из полноэкранного режима.",
+      "id": "Saat game, video, atau aplikasi lain layar penuh, pulau disembunyikan dan penunjuk tidak membukanya. Pulau kembali saat keluar dari layar penuh.",
+      "de": "Solange ein Spiel, ein Video oder eine andere App im Vollbild läuft, versteckt sich die Insel und der Zeiger öffnet sie nicht. Sie kommt zurück, wenn du das Vollbild verlässt.",
+      "tr": "Bir oyun, video veya başka bir uygulama tam ekranken ada gizlenir ve imleç onu açmaz. Tam ekrandan çıkınca geri gelir.",
+      "ko": "게임, 동영상 등 다른 앱이 전체 화면일 때 아일랜드가 숨고 포인터로 열리지 않아요. 전체 화면을 나가면 돌아와요.",
+      "ja": "ゲームや動画などのアプリが全画面のあいだ、アイランドは隠れ、ポインターでも開きません。全画面を終えると戻ります。"
     }
   }
 }

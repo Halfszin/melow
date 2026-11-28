@@ -46,7 +46,7 @@ use ::windows::Win32::UI::WindowsAndMessaging::{
     BringWindowToTop, EnumChildWindows, EnumWindows, GetClassNameW, GetCursorPos,
     GetForegroundWindow, GetWindow, GetWindowLongPtrW, GetWindowTextW, GetWindowThreadProcessId,
     IsIconic, IsWindow, IsWindowVisible, SetForegroundWindow, SetWindowLongPtrW, SetWindowPos, ShowWindow,
-    GWL_EXSTYLE, SWP_NOACTIVATE, SWP_NOZORDER, GW_OWNER, SW_RESTORE, SW_SHOW, SW_SHOWNORMAL, WS_EX_APPWINDOW, WS_EX_NOACTIVATE,
+    GWL_EXSTYLE, SWP_NOACTIVATE, SWP_NOZORDER, GW_OWNER, SW_HIDE, SW_RESTORE, SW_SHOW, SW_SHOWNOACTIVATE, SW_SHOWNORMAL, WS_EX_APPWINDOW, WS_EX_NOACTIVATE,
     WS_EX_TOOLWINDOW,
 };
 
@@ -455,6 +455,24 @@ pub fn set_pointer_watch(_active: bool) {}
 
 /// `set_position` already places a Win32 window on the right display.
 pub fn pin_to_monitor(_win: &WebviewWindow, _x: i32, _y: i32) {}
+
+/// A full-screen app has the screen: a game (exclusive or borderless), a
+/// full-screen video, a presentation. Game mode hides the island meanwhile.
+pub fn fullscreen_app() -> bool {
+    use ::windows::Win32::UI::Shell::{
+        SHQueryUserNotificationState, QUNS_BUSY, QUNS_PRESENTATION_MODE, QUNS_RUNNING_D3D_FULL_SCREEN,
+    };
+    matches!(unsafe { SHQueryUserNotificationState() },
+        Ok(s) if s == QUNS_BUSY || s == QUNS_RUNNING_D3D_FULL_SCREEN || s == QUNS_PRESENTATION_MODE)
+}
+
+/// Hides or shows the island for game mode; coming back never takes the focus from the game.
+pub fn set_game_hidden(win: &WebviewWindow, hidden: bool) {
+    let Some(hwnd) = hwnd_of(win) else { return };
+    unsafe {
+        let _ = ShowWindow(hwnd, if hidden { SW_HIDE } else { SW_SHOWNOACTIVATE });
+    }
+}
 
 /// Moves and resizes the island in one SetWindowPos. Two calls (size, then
 /// position) show one frame of the grown window at the old spot: the island

@@ -128,6 +128,9 @@ pub struct Settings {
     /// Seconds the compact island stays after the pointer leaves it, before it
     /// folds to the closed island (Settings → General). 5 by default.
     pub compact_hide_delay: f64,
+    /// Game mode (Settings → General): the island hides while a full-screen app
+    /// (a game, a video) has the screen, so the pointer never wakes it. On by default.
+    pub game_mode: bool,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -203,6 +206,7 @@ impl Default for Settings {
             agy_approvals_enabled: false,
             windows_notifications: false,
             compact_hide_delay: 5.0,
+            game_mode: true,
         }
     }
 }
@@ -508,7 +512,8 @@ mod tests {
   "closedIsland": "music",
   "agyApprovalsEnabled": true,
   "windowsNotifications": true,
-  "compactHideDelay": 12.0
+  "compactHideDelay": 12.0,
+  "gameMode": false
 }"##;
 
     fn custom() -> Value {
@@ -1044,6 +1049,7 @@ mod tests {
                 "agyApprovalsEnabled",
                 "windowsNotifications",
                 "compactHideDelay",
+                "gameMode",
             ]
         );
         let _ = std::fs::remove_dir_all(&dir);

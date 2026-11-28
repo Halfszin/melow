@@ -614,9 +614,37 @@ pub fn spawn_cursor_poll(app: AppHandle, gate: Arc<PollGate>) {
     });
 }
 
+/// Game mode (Settings → General) has hidden the island: a full-screen app has the screen.
+pub static GAME_HIDDEN: AtomicBool = AtomicBool::new(false);
+
+/// Game mode: once a second, hides the island while a full-screen app (a game,
+/// a video) has the screen, and brings it back after. Hidden, it takes no mouse.
+pub fn spawn_game_mode(app: AppHandle) {
+    if !cfg!(windows) {
+        return;
+    }
+    std::thread::spawn(move || loop {
+        std::thread::sleep(Duration::from_secs(1));
+        let on = app
+            .try_state::<crate::Shared>()
+            .is_some_and(|s| s.settings.lock().is_ok_and(|s| s.game_mode));
+        let hide = on && platform::fullscreen_app();
+        if hide == GAME_HIDDEN.load(Ordering::Relaxed) {
+            continue;
+        }
+        let Some(win) = window(&app) else { continue };
+        GAME_HIDDEN.store(hide, Ordering::Relaxed);
+        crate::log::line(format!("game mode: island {}", if hide { "hidden" } else { "back" }));
+        let _ = app.run_on_main_thread(move || platform::set_game_hidden(&win, hide));
+    });
+}
+
 /// The cursor is on the folded window: it takes the mouse, and the page hears
 /// `closed-hover` (it opens the compact island).
 fn wake_if_hovered(app: &AppHandle, gate: &PollGate) {
+    if GAME_HIDDEN.load(Ordering::Relaxed) {
+        return;
+    }
     let Some(win) = window(app) else { return };
     let (Ok(origin), Ok(size), Some((cx, cy))) = (win.outer_position(), win.inner_size(), cursor_physical()) else { return };
     let x = cx - origin.x as f64;

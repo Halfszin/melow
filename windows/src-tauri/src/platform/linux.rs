@@ -651,6 +651,13 @@ fn start_pointer_watch() {
 /// multi-monitor Hyprland or Sway desktop the island wandered from one screen
 /// to the other every time it was remapped. A no-op for a regular window, which
 /// `set_position` already places.
+/// Game mode is Windows-only for now: no full-screen query here.
+pub fn fullscreen_app() -> bool {
+    false
+}
+
+pub fn set_game_hidden(_win: &WebviewWindow, _hidden: bool) {}
+
 /// No single call moves and resizes a GTK window: the caller sets both.
 pub fn set_bounds(_win: &WebviewWindow, _x: i32, _y: i32, _w: u32, _h: u32) -> bool {
     false

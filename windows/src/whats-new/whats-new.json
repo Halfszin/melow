@@ -2,6 +2,46 @@
   "about": "What's new, shown once in the island after Kohako updates itself (src/whats-new/). Every Windows and Linux release adds its entry here, in the 14 languages: 1 to 4 items, a short title and one line each, an icon from scripts/test-whats-new.py. python3 scripts/test-whats-new.py checks it.",
   "releases": [
     {
+      "version": "0.6.6",
+      "items": [
+        {
+          "icon": "keyboard",
+          "title": {
+            "en": "Game mode",
+            "zh-Hans": "游戏模式",
+            "hi": "गेम मोड",
+            "es": "Modo juego",
+            "ar": "وضع الألعاب",
+            "fr": "Mode jeu",
+            "bn": "গেম মোড",
+            "pt-BR": "Modo jogo",
+            "ru": "Игровой режим",
+            "id": "Mode game",
+            "de": "Spielmodus",
+            "tr": "Oyun modu",
+            "ko": "게임 모드",
+            "ja": "ゲームモード"
+          },
+          "detail": {
+            "en": "In full-screen games and videos the island hides, so the pointer never opens it.",
+            "zh-Hans": "全屏游戏和视频时岛会隐藏，指针不会再把它打开。",
+            "hi": "फ़ुल स्क्रीन गेम और वीडियो में आइलैंड छिप जाता है, पॉइंटर उसे नहीं खोलता।",
+            "es": "En juegos y vídeos a pantalla completa la isla se oculta y el puntero no la abre.",
+            "ar": "في الألعاب والفيديوهات بملء الشاشة تختفي الجزيرة فلا يفتحها المؤشر.",
+            "fr": "Dans les jeux et vidéos en plein écran, l'île se cache : le pointeur ne l'ouvre plus.",
+            "bn": "ফুল স্ক্রিন গেম আর ভিডিওতে আইল্যান্ড লুকিয়ে যায়, পয়েন্টার আর খোলে না।",
+            "pt-BR": "Em jogos e vídeos em tela cheia a ilha se esconde, e o mouse não a abre.",
+            "ru": "В полноэкранных играх и видео остров скрыт, и курсор его не открывает.",
+            "id": "Di game dan video layar penuh pulau disembunyikan, penunjuk tak membukanya.",
+            "de": "Bei Vollbild-Spielen und -Videos versteckt sich die Insel, der Zeiger öffnet sie nicht.",
+            "tr": "Tam ekran oyun ve videolarda ada gizlenir, imleç onu açmaz.",
+            "ko": "전체 화면 게임과 동영상에서는 아일랜드가 숨어 포인터로 열리지 않아요.",
+            "ja": "全画面のゲームや動画ではアイランドが隠れ、ポインターで開きません。"
+          }
+        }
+      ]
+    },
+    {
       "version": "0.6.5",
       "items": [
         {
