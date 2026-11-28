@@ -4,7 +4,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
-  BATTERY_W, CLOSED_ISLANDS, CLOSED_MAX_W, CLOSED_MIN_W, CLOSED_PAD, batterySvg, closedContent, closedIsland, closedWidth,
+  BATTERY_W, CLOSED_ISLANDS, heat, CLOSED_MAX_W, CLOSED_MIN_W, CLOSED_PAD, batterySvg, closedContent, closedIsland, closedWidth,
 } from "../src/core/closed.ts";
 
 const NOW = new Date(2026, 10, 2, 20, 28);
@@ -81,4 +81,16 @@ test("the battery's two looks: a dot ringed while charging, a ring that empties 
   assert.match(batterySvg("ring", "#f5a524", 50, false), new RegExp(`stroke-dasharray="${(full / 2).toFixed(2)} `));
   assert.doesNotMatch(batterySvg("ring", "#f5a524", 50, false), /<path/);
   assert.match(batterySvg("ring", "#34d399", 50, true), /<path/);
+});
+
+test("the closed island warns when the CPU reaches 90 °C or the GPU 85 °C", () => {
+  assert.equal(heat(89, 84), null);
+  assert.equal(heat(90.4, null), 90);
+  assert.equal(heat(70, 86), 86);
+  assert.equal(heat(95, 88), 95);
+  assert.equal(heat(null, undefined), null);
+  assert.deepEqual(closedContent("maru", input({ heat: 92 })), { text: "🌡 92°C", dot: null, note: false, alert: true });
+  const withBattery = closedContent("time", input({ heat: 92, battery: { pct: 60, charging: false } }));
+  assert.equal(withBattery.text, "🌡 92°C");
+  assert.equal(withBattery.battery, "#34d399");
 });

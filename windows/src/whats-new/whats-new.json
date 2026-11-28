@@ -2,6 +2,81 @@
   "about": "What's new, shown once in the island after Kohako updates itself (src/whats-new/). Every Windows and Linux release adds its entry here, in the 14 languages: 1 to 4 items, a short title and one line each, an icon from scripts/test-whats-new.py. python3 scripts/test-whats-new.py checks it.",
   "releases": [
     {
+      "version": "0.7.0",
+      "items": [
+        {
+          "icon": "bell",
+          "title": {
+            "en": "Notifications with the app's icon",
+            "zh-Hans": "带应用图标的通知",
+            "hi": "ऐप आइकन वाली सूचनाएँ",
+            "es": "Notificaciones con el icono de la app",
+            "ar": "إشعارات بأيقونة التطبيق",
+            "fr": "Des notifications avec l'icône de l'app",
+            "bn": "অ্যাপের আইকনসহ বিজ্ঞপ্তি",
+            "pt-BR": "Notificações com o ícone do app",
+            "ru": "Уведомления со значком приложения",
+            "id": "Notifikasi dengan ikon aplikasi",
+            "de": "Benachrichtigungen mit App-Symbol",
+            "tr": "Uygulama simgeli bildirimler",
+            "ko": "앱 아이콘이 있는 알림",
+            "ja": "アプリのアイコン付き通知"
+          },
+          "detail": {
+            "en": "The closed island shows Maru with WhatsApp's, Discord's, Outlook's or Gmail's icon and the message.",
+            "zh-Hans": "关闭的岛显示 Maru、WhatsApp/Discord/Outlook/Gmail 图标和消息。",
+            "hi": "बंद आइलैंड Maru, WhatsApp/Discord/Outlook/Gmail आइकन और संदेश दिखाता है।",
+            "es": "La isla cerrada muestra a Maru con el icono de WhatsApp, Discord, Outlook o Gmail y el mensaje.",
+            "ar": "تعرض الجزيرة المغلقة Maru مع أيقونة WhatsApp أو Discord أو Outlook أو Gmail والرسالة.",
+            "fr": "L'île fermée montre Maru avec l'icône de WhatsApp, Discord, Outlook ou Gmail et le message.",
+            "bn": "বন্ধ আইল্যান্ডে Maru, WhatsApp/Discord/Outlook/Gmail আইকন আর বার্তা দেখায়।",
+            "pt-BR": "A ilha fechada mostra o Maru com o ícone do WhatsApp, Discord, Outlook ou Gmail e a mensagem.",
+            "ru": "Закрытый остров показывает Мару со значком WhatsApp, Discord, Outlook или Gmail и сообщение.",
+            "id": "Pulau tertutup menampilkan Maru dengan ikon WhatsApp, Discord, Outlook, atau Gmail dan pesannya.",
+            "de": "Die geschlossene Insel zeigt Maru mit dem Symbol von WhatsApp, Discord, Outlook oder Gmail.",
+            "tr": "Kapalı ada Maru'yu WhatsApp, Discord, Outlook veya Gmail simgesi ve mesajla gösterir.",
+            "ko": "닫힌 아일랜드에 Maru와 WhatsApp·Discord·Outlook·Gmail 아이콘, 메시지가 나와요.",
+            "ja": "閉じたアイランドに Maru と WhatsApp・Discord・Outlook・Gmail のアイコン、メッセージ。"
+          }
+        },
+        {
+          "icon": "bolt",
+          "title": {
+            "en": "A Performance tab",
+            "zh-Hans": "性能标签页",
+            "hi": "प्रदर्शन टैब",
+            "es": "Una pestaña de rendimiento",
+            "ar": "علامة تبويب الأداء",
+            "fr": "Un onglet Performances",
+            "bn": "পারফরম্যান্স ট্যাব",
+            "pt-BR": "Aba Desempenho",
+            "ru": "Вкладка «Производительность»",
+            "id": "Tab Kinerja",
+            "de": "Ein Leistungs-Tab",
+            "tr": "Performans sekmesi",
+            "ko": "성능 탭",
+            "ja": "パフォーマンスタブ"
+          },
+          "detail": {
+            "en": "CPU, GPU, RAM and temperature at a glance; the closed island warns when the PC runs hot.",
+            "zh-Hans": "一眼看到 CPU、GPU、内存和温度；电脑过热时关闭的岛会提醒。",
+            "hi": "CPU, GPU, RAM और तापमान एक नज़र में; PC गरम होने पर बंद आइलैंड चेताता है।",
+            "es": "CPU, GPU, RAM y temperatura de un vistazo; la isla cerrada avisa si el PC se calienta.",
+            "ar": "المعالج والرسوميات والذاكرة والحرارة بنظرة؛ تنبّه الجزيرة المغلقة عند سخونة الجهاز.",
+            "fr": "CPU, GPU, RAM et température d'un coup d'œil ; l'île fermée prévient si le PC chauffe.",
+            "bn": "এক নজরে CPU, GPU, RAM আর তাপমাত্রা; PC গরম হলে বন্ধ আইল্যান্ড সতর্ক করে।",
+            "pt-BR": "CPU, GPU, RAM e temperatura num relance; a ilha fechada avisa quando o PC esquenta.",
+            "ru": "CPU, GPU, RAM и температура с одного взгляда; закрытый остров предупредит о перегреве.",
+            "id": "CPU, GPU, RAM, dan suhu sekilas; pulau tertutup memberi tahu saat PC panas.",
+            "de": "CPU, GPU, RAM und Temperatur auf einen Blick; die Insel warnt, wenn der PC heiß wird.",
+            "tr": "CPU, GPU, RAM ve sıcaklık bir bakışta; PC ısınınca kapalı ada uyarır.",
+            "ko": "CPU·GPU·RAM·온도를 한눈에, PC가 뜨거워지면 닫힌 아일랜드가 알려요.",
+            "ja": "CPU・GPU・RAM・温度がひと目で。PC が熱くなると閉じたアイランドが警告。"
+          }
+        }
+      ]
+    },
+    {
       "version": "0.6.14",
       "items": [
         {

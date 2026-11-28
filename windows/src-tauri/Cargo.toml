@@ -58,6 +58,9 @@ miniz_oxide = "0.8"
 # Rust, default features (clock, rayon) off.
 lopdf = { version = "0.46", default-features = false }
 
+# CPU, RAM and temperatures for the island's Performance tab (sysmon.rs).
+sysinfo = { version = "0.33", default-features = false, features = ["system", "component"] }
+
 [target.'cfg(windows)'.dependencies]
 # Reads the toasts Windows keeps in wpndatabase.db (toasts.rs); bundled: no system SQLite on Windows.
 rusqlite = { version = "0.32", features = ["bundled"] }

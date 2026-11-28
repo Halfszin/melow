@@ -26,7 +26,8 @@ export type IslandViewName =
   | "wardrobe"
   | "update"
   | "whatsNew"
-  | "launch";
+  | "launch"
+  | "performance";
 
 export type BotStateName =
   | "idle"
@@ -103,6 +104,8 @@ export const VIEW_LAYOUTS: Record<IslandViewName, ViewLayout> = {
   whatsNew: { height: 248, botX: 62, botY: null, botDiameter: 58, agentMode: "none" },
   // A new Claude Code session: Maru on the left, the project and the prompt (Mac: .launch).
   launch: { height: 160, botX: 58, botY: null, botDiameter: 52, agentMode: "none" },
+  // CPU, GPU, RAM and temperature: Maru on the left, four rings.
+  performance: { height: 160, botX: 58, botY: null, botDiameter: 52, agentMode: "none" },
 };
 
 // The upload views above are only the fallback geometry. Once a file is actually

@@ -41,6 +41,7 @@ mod shortcuts;
 mod sounds;
 mod speech;
 mod spotify;
+mod sysmon;
 mod tray;
 mod update;
 mod voice;
@@ -1143,6 +1144,8 @@ pub fn run() {
             // Windows notifications on the island: the poll idles unless its switch is on.
             toasts::start(handle.clone());
             island::spawn_game_mode(handle.clone());
+            // CPU, GPU, RAM and temperatures for the Performance tab and the heat warning.
+            sysmon::start(handle.clone());
             shortcuts::apply(&handle, &loaded.shortcuts);
             // New versions: nothing goes to GitHub until the user agrees (update.rs).
             update::start(handle.clone());

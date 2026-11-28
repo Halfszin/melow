@@ -8,6 +8,7 @@ import { availablePills } from "../core/pills";
 import { Sound } from "../core/sound";
 import { State } from "../core/state";
 import type { Island } from "./island";
+import type { SystemStats } from "../views/performance";
 
 const GITHUB = "integration_github";
 
@@ -18,6 +19,10 @@ export function registerIntegrationHandlers(island: Island) {
   void onEvent<GitHubEvent[]>("github-alerts", handleGitHubAlerts);
   void onEvent<string>("secrets-changed", () => void refreshConfigured());
   void onEvent<WindowsToast>("windows-notification", (n) => handleWindowsNotification(island, n));
+  void onEvent<SystemStats>("system-stats", (s) => {
+    State.system = s;
+    State.notify();
+  });
   void refreshConfigured();
   State.subscribe(refreshGitHubWhenShown);
 }
@@ -55,7 +60,10 @@ let toastTimer: number | undefined;
 
 /** A Windows notification shows on the island for 5 s, unless something else is open there. */
 function handleWindowsNotification(island: Island, n: WindowsToast) {
-  if (State.paused || (State.mode === "expanded" && State.view !== "note")) return;
+  if (State.paused) return;
+  // Folded: the closed island shows it (Maru + the app's icon). Open: the note, if nothing else is up.
+  if (island.showToast(n)) return;
+  if (State.mode === "expanded" && State.view !== "note") return;
   State.noteMessage = toastLine(n);
   island.alert("note");
   window.clearTimeout(toastTimer);

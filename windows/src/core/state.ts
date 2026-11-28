@@ -1,5 +1,6 @@
 // App state — mirror of AppState.swift (the parts the island needs).
 
+import type { SystemStats } from "../views/performance";
 import type { BotEmoteName, BotStateName, IslandMode, IslandViewName } from "./layout";
 import type { EyeShape } from "../maru/engine";
 import {
@@ -269,6 +270,8 @@ class AppState {
   planUsage: PlanUsage | null = null;
   /** The battery, from the webview (navigator.getBattery); null where there is none to read. */
   battery: { pct: number; charging: boolean } | null = null;
+  /** CPU, GPU, RAM and temperatures (src-tauri/src/sysmon.rs), every 3 s. */
+  system: SystemStats | null = null;
   /** Codex's limits, from `codex app-server` (null until it has answered). */
   codexPlanUsage: CodexPlanUsage | null = null;
   /** A plan card is open in place of the overview's left card. */

@@ -4,7 +4,7 @@
 import { Tracked, Spring, clamp } from "../core/anim";
 import { Bridge, IS_TAURI, onDragDrop, type DragDropPayload } from "../core/bridge";
 import {
-  BATTERY_W, CLOSED_BOT_D, CLOSED_H, CLOSED_PAD, batterySvg, closedContent, closedIsland, closedWidth, type ClosedContent,
+  BATTERY_W, CLOSED_BOT_D, CLOSED_H, CLOSED_PAD, batterySvg, closedContent, heat, closedIsland, closedWidth, type ClosedContent,
 } from "../core/closed";
 import {
   EXPANDED_CORNER, EXPANDED_W, NOTCH_W, PANEL_H, PANEL_W,
@@ -14,6 +14,26 @@ import {
   type BotEmoteName, type IslandMode, type IslandViewName,
 } from "../core/layout";
 import { Sound } from "../core/sound";
+import whatsappIcon from "../assets/apps/whatsapp.svg";
+import discordIcon from "../assets/apps/discord.svg";
+import outlookIcon from "../assets/apps/outlook.svg";
+import gmailIcon from "../assets/apps/gmail.svg";
+import type { WindowsToast } from "./integrations";
+
+/** A Windows notification's app → its icon on Maru's corner; the others get a bell. */
+const APP_ICONS: Record<string, string> = {
+  whatsapp: whatsappIcon, discord: discordIcon, outlook: outlookIcon, gmail: gmailIcon,
+};
+const BELL_ICON = "data:image/svg+xml," + encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect width="24" height="24" rx="7" fill="#3b3e45"/>'
+  + '<path d="M8 10a4 4 0 1 1 8 0c0 4.5 2 6 2 6H6s2-1.5 2-6M10.6 18.5a1.5 1.5 0 0 0 2.8 0" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+);
+/** A notification in the closed island: a taller strip, a bigger Maru, room for the message. */
+const TOAST_H = 36;
+const TOAST_BOT_D = 24;
+const TOAST_MAX_W = 520;
+const TOAST_MS = 5000;
+const CLOSED_MIN_W_TOAST = 120;
 import { State } from "../core/state";
 import { SPOTIFY_ID, Spotify, islandDances } from "../core/spotify";
 import { BotEngine, hexToRGB } from "../maru/engine";
@@ -78,6 +98,12 @@ export class Island {
   private closedDot!: HTMLElement;
   private closedText!: HTMLElement;
   private closedBattery!: HTMLElement;
+  private closedBadge!: HTMLImageElement;
+  /** A Windows notification shown in the closed island for a few seconds (style B: Maru + the app's icon). */
+  private toast: { who: string; msg: string; icon: string } | null = null;
+  private toastTimer: number | undefined;
+  /** The closed island's height: taller while a notification shows. */
+  private closedH = CLOSED_H;
   private closedKey = "";
   /** Width of the closed island for what it shows now. */
   private closedW = 120;
@@ -330,7 +356,8 @@ export class Island {
     this.closedDot = h("span", { class: "dot" });
     this.closedText = h("span", { class: "text" });
     this.closedBattery = h("span", { class: "battery" });
-    this.closedEl = h("div", { id: "island-closed" }, this.closedDot, this.closedText, this.closedBattery);
+    this.closedBadge = h("img", { class: "app-badge", alt: "" }) as HTMLImageElement;
+    this.closedEl = h("div", { id: "island-closed" }, this.closedDot, this.closedText, this.closedBattery, this.closedBadge);
     this.botGlow = h("div", { id: "bot-glow" });
     this.botCanvas = h("canvas", { id: "bot-canvas" });
     this.greetingCanvas = h("canvas", { id: "greeting-canvas" });
@@ -860,7 +887,7 @@ export class Island {
 
   private targetSize(): { w: number; h: number; r: number } {
     if (State.mode === "hidden" && this.closedShows) {
-      return { w: this.closedW, h: CLOSED_H, r: 10 };
+      return { w: this.closedW, h: this.closedH, r: this.toast ? 14 : 10 };
     }
     let { w, h } = islandSize(State.mode, State.view, State.chatHistory.length);
     if (State.mode === "expanded" && State.view === "question" && State.pendingApproval?.questions) {
@@ -977,7 +1004,7 @@ export class Island {
 
   /** Tells Rust the folded window's size: the closed island's, or none (the strip). */
   private sendCollapsedSize(force = false) {
-    const size = this.closedShows ? { w: this.closedW, h: CLOSED_H } : { w: 0, h: 0 };
+    const size = this.closedShows ? { w: this.closedW, h: this.closedH } : { w: 0, h: 0 };
     if (!force && size.w === this.collapsedTo.w && size.h === this.collapsedTo.h) return;
     this.collapsedTo = size;
     if (size.w > 0) void Bridge.setCollapsed(true, size.w, size.h);
@@ -992,26 +1019,40 @@ export class Island {
   private updateClosed() {
     const style = closedIsland(State.settings.closedIsland);
     const track = Spotify.state.track;
-    const content: ClosedContent | null = State.mode === "hidden" || this.collapsed
+    let content: ClosedContent | null = State.mode === "hidden" || this.collapsed
       ? closedContent(style, {
         now: new Date(),
         locale: language(),
         planUsage: State.planUsage,
         music: State.spotifyPlaying && track ? { title: track.title, artist: track.artist } : null,
         battery: State.settings.showBattery ? State.battery : null,
+        heat: heat(State.system?.cpuTemp, State.system?.gpuTemp),
       })
       : null;
-    // Maru keeps his place on the left when the battery shares his island.
-    const withBot = style === "maru" && content != null;
+    const toast = State.mode === "hidden" || this.collapsed ? this.toast : null;
+    if (toast) content = { text: toast.msg ? `${toast.who}: ${toast.msg}` : toast.who, dot: null, note: false };
+    // Maru keeps his place on the left when the battery or a notification shares his island.
+    const withBot = toast != null || (style === "maru" && content != null);
     const batteryStyle = State.settings.batteryStyle === "ring" ? "ring" : "dot";
     const key = content
-      ? `${style}|${content.text}|${content.dot ?? ""}|${content.note}|${content.battery ?? ""}|${content.level}|${content.charging}|${batteryStyle}`
+      ? `${style}|${content.text}|${content.dot ?? ""}|${content.note}|${content.battery ?? ""}|${content.level}|${content.charging}|${batteryStyle}|${toast?.icon ?? ""}|${content.alert === true}`
       : style;
     const shown = State.mode === "hidden" && this.closedShows;
     this.closedEl.classList.toggle("on", shown && content != null);
     if (key === this.closedKey) return;
     this.closedKey = key;
-    this.closedText.textContent = content?.text ?? "";
+    if (toast) {
+      // The sender in bold, the message after it.
+      this.closedText.replaceChildren(h("b", { text: toast.msg ? `${toast.who}:` : toast.who }), toast.msg ? ` ${toast.msg}` : "");
+    } else {
+      this.closedText.textContent = content?.text ?? "";
+    }
+    this.closedEl.classList.toggle("toast", toast != null);
+    this.closedEl.classList.toggle("alert", content?.alert === true);
+    this.closedBadge.style.display = toast ? "" : "none";
+    if (toast && this.closedBadge.src !== toast.icon) this.closedBadge.src = toast.icon;
+    const prevH = this.closedH;
+    this.closedH = toast ? TOAST_H : CLOSED_H;
     this.closedEl.classList.toggle("note", content?.note === true);
     this.closedEl.classList.toggle("with-bot", withBot);
     this.closedDot.style.display = content?.dot ? "" : "none";
@@ -1027,11 +1068,20 @@ export class Island {
     const textW = content?.text ? this.closedText.scrollWidth + 1 : 0;
     let w: number;
     if (withBot) {
-      // Maru, a 6 px gap, the battery: one group, centred, 14 px each side.
-      const group = CLOSED_BOT_D + 6 + batteryW;
-      w = closedWidth(group, 28 - 2 * CLOSED_PAD);
-      this.closedBotLeft = Math.round((w - group) / 2);
-      this.closedEl.style.paddingLeft = `${this.closedBotLeft + CLOSED_BOT_D + 6}px`;
+      // Maru, a gap, the text (a notification), the battery: one group, centred, 14 px each side.
+      const botD = toast ? TOAST_BOT_D : CLOSED_BOT_D;
+      const gap = toast ? 10 : 6;
+      const group = botD + gap + textW + (textW && batteryW ? 6 : 0) + batteryW;
+      w = toast
+        ? Math.min(TOAST_MAX_W, Math.max(CLOSED_MIN_W_TOAST, Math.ceil(group + 28)))
+        : closedWidth(group, 28 - 2 * CLOSED_PAD);
+      this.closedBotLeft = Math.round((w - Math.min(group, w - 28)) / 2);
+      this.closedEl.style.paddingLeft = `${this.closedBotLeft + botD + gap}px`;
+      if (toast) {
+        // The app's icon on Maru's lower right corner.
+        this.closedBadge.style.left = `${this.closedBotLeft + botD - 9}px`;
+        this.closedBadge.style.top = `${TOAST_H / 2 + botD / 2 - 12}px`;
+      }
     } else {
       const battery = batteryW ? batteryW + (textW ? 6 : 0) : 0;
       w = textW || !batteryW
@@ -1039,13 +1089,36 @@ export class Island {
         : closedWidth(batteryW, 0);
       this.closedEl.style.paddingLeft = "";
     }
-    if (w !== this.closedW) {
+    if (w !== this.closedW || prevH !== this.closedH) {
       this.closedW = w;
       if (State.mode === "hidden") {
         this.animateGeometry(w < this.width.value);
         if (this.collapsed) this.sendCollapsedSize();
       }
     }
+  }
+
+  /**
+   * A Windows notification (style B): for a few seconds the closed island grows
+   * into a strip with Maru, the app's icon on his corner, and "who: message".
+   * False when the island is open: the caller shows its note instead.
+   */
+  showToast(n: WindowsToast): boolean {
+    if (State.mode !== "hidden" || !this.closedShows) return false;
+    this.toast = { who: n.title, msg: n.body, icon: APP_ICONS[n.app.toLowerCase()] ?? BELL_ICON };
+    this.closedKey = "";
+    this.updateClosed();
+    this.updateBotTargets();
+    this.ensureRunning();
+    window.clearTimeout(this.toastTimer);
+    this.toastTimer = window.setTimeout(() => {
+      this.toast = null;
+      this.closedKey = "";
+      this.updateClosed();
+      this.updateBotTargets();
+      this.ensureRunning();
+    }, TOAST_MS);
+    return true;
   }
 
   // ── Input ───────────────────────────────────────────────────────────────────
@@ -1344,7 +1417,7 @@ export class Island {
     const botMoving = !this.botCx.settled || !this.botCy.settled || !this.botSize.settled;
     // Closed, only the folding — and Maru reaching his place in the closed island.
     const busy = State.mode === "hidden"
-      ? settling || (closedIsland(State.settings.closedIsland) === "maru" &&
+      ? settling || ((closedIsland(State.settings.closedIsland) === "maru" || this.toast != null) &&
         (botMoving || nowMs < this.closedAwakeUntil))
       : settling ||
         !this.botCx.settled || !this.botCy.settled || !this.botSize.settled ||
@@ -1361,10 +1434,11 @@ export class Island {
   private updateBotTargets() {
     let p = botPosition(State.mode, State.view, this.height.value, State.uploadProgress);
     // The closed island with Maru in it, as on a Mac without a notch.
-    if (State.mode === "hidden" && closedIsland(State.settings.closedIsland) === "maru") {
-      // On the left when the battery is beside him, else centred.
-      const cx = this.closedEl.classList.contains("with-bot") ? this.closedBotLeft + CLOSED_BOT_D / 2 : this.width.value / 2;
-      p = { cx, cy: this.height.value / 2, diameter: CLOSED_BOT_D, opacity: 1 };
+    if (State.mode === "hidden" && (closedIsland(State.settings.closedIsland) === "maru" || this.toast)) {
+      // On the left when the battery or a notification is beside him, else centred.
+      const d = this.toast ? TOAST_BOT_D : CLOSED_BOT_D;
+      const cx = this.closedEl.classList.contains("with-bot") ? this.closedBotLeft + d / 2 : this.width.value / 2;
+      p = { cx, cy: this.height.value / 2, diameter: d, opacity: 1 };
     }
     this.botCx.target = p.cx;
     this.botCy.target = p.cy;

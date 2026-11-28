@@ -271,6 +271,77 @@ body {
   text-overflow: clip;
 }
 
+/* A Windows notification in the closed island: Maru, the app's icon on his corner, "who: message". */
+#island-closed.toast {
+  font-size: 13px;
+  font-weight: 500;
+  color: #e8e9ec;
+}
+
+#island-closed.toast b {
+  font-weight: 700;
+  color: #fff;
+}
+
+#island-closed .app-badge {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  padding: 1px;
+  border-radius: 5px;
+  background: #000;
+  object-fit: contain;
+}
+
+#island-closed.alert .text {
+  color: #f4505e;
+}
+
+/* The Performance tab: four rings, a value, its name, a detail line. */
+.perf-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.perf-gauge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.perf-ring svg {
+  display: block;
+}
+
+.perf-text {
+  min-width: 0;
+}
+
+.perf-value {
+  white-space: nowrap;
+  font-size: 15px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.perf-label {
+  font-size: 11.5px;
+  color: var(--dim);
+}
+
+/* Up to two lines: a chip's name, or why there is no reading. */
+.perf-sub {
+  font-size: 10.5px;
+  line-height: 1.25;
+  color: var(--dim-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
 #island-closed .battery {
   flex: 0 0 auto;
   width: 14px;

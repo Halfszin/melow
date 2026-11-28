@@ -35,6 +35,8 @@ export interface ClosedContent {
   dot: string | null;
   /** A note before the text (what plays). */
   note: boolean;
+  /** A warning (the PC runs hot): the text turns red. */
+  alert?: boolean;
   /** The battery after the text: its colour, its level (0–100) and whether it charges. */
   battery?: string;
   level?: number;
@@ -82,6 +84,19 @@ export interface ClosedInputs {
   music: { title: string; artist: string } | null;
   /** The battery, shown in every closed island but "hidden" (null: none, or turned off). */
   battery?: { pct: number; charging: boolean } | null;
+  /** The hottest of the CPU and the GPU, °C, when one runs hot (see `heat`): it takes the line. */
+  heat?: number | null;
+}
+
+/** The CPU at 90 °C or the GPU at 85 °C: the closed island warns. */
+export const CPU_HOT = 90;
+export const GPU_HOT = 85;
+
+/** The temperature to warn about, or null while nothing runs hot. */
+export function heat(cpuTemp: number | null | undefined, gpuTemp: number | null | undefined): number | null {
+  const hot = [cpuTemp != null && cpuTemp >= CPU_HOT ? cpuTemp : null, gpuTemp != null && gpuTemp >= GPU_HOT ? gpuTemp : null]
+    .filter((t): t is number => t != null);
+  return hot.length ? Math.round(Math.max(...hot)) : null;
 }
 
 /** The battery's dot: green above half or while charging, amber down to 20 %, red below. */
@@ -104,10 +119,11 @@ function time(now: Date, locale?: string): string {
 export function closedContent(style: ClosedIsland, input: ClosedInputs): ClosedContent | null {
   if (style === "hidden") return null;
   const b = input.battery;
-  if (!b) return content(style, input);
+  const hot = input.heat != null ? { text: `🌡 ${input.heat}°C`, dot: null, note: false, alert: true } : null;
+  if (!b) return hot ?? content(style, input);
   // A dot, not a number: the colour says enough at a glance.
   const level = Math.max(0, Math.min(100, Math.round(b.pct)));
-  const c = content(style, input) ?? { text: "", dot: null, note: false };
+  const c = hot ?? content(style, input) ?? { text: "", dot: null, note: false };
   return { ...c, battery: batteryColor(level, b.charging), level, charging: b.charging };
 }
 
