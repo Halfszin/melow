@@ -1159,7 +1159,11 @@ function generalSection(): HTMLElement {
       h("label", { text: t("Show battery in the island") }),
       toggle(settings.showBattery, (v) => { settings.showBattery = v; void save(); }),
     ),
-    h("div", { class: "hint", text: t("The battery level stays in the closed island at the top of the screen, with ⚡ while charging.") }),
+    h("div", { class: "hint", text: t("The battery stays in the closed island at the top of the screen: green above half, amber down to 20 %, red below; ringed or with a bolt while charging.") }),
+    h("div", { class: "row" },
+      h("label", { text: t("Battery style") }),
+      batteryStyleSelect(),
+    ),
     ...(navigator.userAgent.includes("Windows") ? [
       h("div", { class: "row" },
         h("label", { text: t("Windows notifications in the island") }),
@@ -1432,6 +1436,20 @@ function shortcutsSection(initial: ShortcutsReport | null): HTMLElement {
     h("div", { class: "subhead", text: SHORTCUTS_UI.island }),
     islandList,
   );
+}
+
+/** Settings → General → Battery style: the dot or the ring. */
+function batteryStyleSelect(): HTMLSelectElement {
+  const select = h("select", {}) as HTMLSelectElement;
+  for (const [value, label] of [["dot", t("Dot")], ["ring", t("Ring")]] as const) {
+    select.append(h("option", { value, text: label }));
+  }
+  select.value = settings.batteryStyle === "ring" ? "ring" : "dot";
+  select.addEventListener("change", () => {
+    settings.batteryStyle = select.value;
+    void save();
+  });
+  return select;
 }
 
 /** Settings → General → Weekly recap. The prefs live with the history in Rust. */

@@ -271,6 +271,16 @@ body {
   text-overflow: clip;
 }
 
+#island-closed .battery {
+  flex: 0 0 auto;
+  width: 14px;
+  height: 14px;
+}
+
+#island-closed .battery svg {
+  display: block;
+}
+
 #island-closed .text {
   overflow: hidden;
   text-overflow: ellipsis;

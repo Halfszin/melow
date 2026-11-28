@@ -4,7 +4,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
-  CLOSED_ISLANDS, CLOSED_MAX_W, CLOSED_MIN_W, CLOSED_PAD, closedContent, closedIsland, closedWidth,
+  BATTERY_W, CLOSED_ISLANDS, CLOSED_MAX_W, CLOSED_MIN_W, CLOSED_PAD, batterySvg, closedContent, closedIsland, closedWidth,
 } from "../src/core/closed.ts";
 
 const NOW = new Date(2026, 10, 2, 20, 28);
@@ -54,16 +54,31 @@ test("the island is as wide as its line, within bounds", () => {
   assert.equal(closedWidth(5000), CLOSED_MAX_W);
 });
 
-test("the battery shows in every closed island but the hidden one", () => {
+test("the battery is a coloured dot in every closed island but the hidden one", () => {
   const battery = { pct: 82.4, charging: false };
-  assert.deepEqual(closedContent("maru", input({ battery })), { text: "82%", dot: null, note: false });
-  assert.deepEqual(closedContent("empty", input({ battery })), { text: "82%", dot: null, note: false });
-  assert.deepEqual(closedContent("time", input({ battery })), { text: "20:28  82%", dot: null, note: false });
+  assert.deepEqual(closedContent("maru", input({ battery })), { text: "", dot: null, note: false, battery: "#34d399", level: 82, charging: false });
+  assert.deepEqual(closedContent("time", input({ battery })), { text: "20:28", dot: null, note: false, battery: "#34d399", level: 82, charging: false });
   assert.equal(closedContent("hidden", input({ battery })), null);
-  assert.equal(closedContent("maru", input({ battery: { pct: 100, charging: true } })).text, "⚡100%");
+  assert.equal(closedContent("maru", input()), null, "no battery to read: Maru alone, as before");
 });
 
-test("a low battery that is not charging gets a red dot, unless the plan's colour is there", () => {
-  assert.equal(closedContent("maru", input({ battery: { pct: 15, charging: false } })).dot, "#f4505e");
-  assert.equal(closedContent("maru", input({ battery: { pct: 15, charging: true } })).dot, null);
+test("green above half or charging, amber down to 20 %, red below", () => {
+  const dot = (pct, charging = false) => closedContent("empty", input({ battery: { pct, charging } })).battery;
+  assert.equal(dot(51), "#34d399");
+  assert.equal(dot(45), "#f5a524");
+  assert.equal(dot(21), "#f5a524");
+  assert.equal(dot(20), "#f4505e");
+  assert.equal(dot(10, true), "#34d399");
+  assert.equal(closedContent("empty", input({ battery: { pct: 10, charging: true } })).charging, true);
+});
+
+test("the battery's two looks: a dot ringed while charging, a ring that empties with a bolt", () => {
+  const dot = batterySvg("dot", "#34d399", 80, false);
+  assert.match(dot, new RegExp(`width="${BATTERY_W}"`));
+  assert.equal((dot.match(/<circle/g) ?? []).length, 1);
+  assert.equal((batterySvg("dot", "#34d399", 80, true).match(/<circle/g) ?? []).length, 2);
+  const full = 2 * Math.PI * 5.4;
+  assert.match(batterySvg("ring", "#f5a524", 50, false), new RegExp(`stroke-dasharray="${(full / 2).toFixed(2)} `));
+  assert.doesNotMatch(batterySvg("ring", "#f5a524", 50, false), /<path/);
+  assert.match(batterySvg("ring", "#34d399", 50, true), /<path/);
 });

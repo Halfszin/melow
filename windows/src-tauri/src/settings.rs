@@ -133,6 +133,9 @@ pub struct Settings {
     pub game_mode: bool,
     /// The battery level in the closed island (Settings → General). On by default.
     pub show_battery: bool,
+    /// How the battery shows: "dot" or "ring". Kept as it comes, like `closed_island`:
+    /// the island reads what it doesn't know as "dot".
+    pub battery_style: String,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -210,6 +213,7 @@ impl Default for Settings {
             compact_hide_delay: 5.0,
             game_mode: true,
             show_battery: true,
+            battery_style: "dot".into(),
         }
     }
 }
@@ -517,7 +521,8 @@ mod tests {
   "windowsNotifications": true,
   "compactHideDelay": 12.0,
   "gameMode": false,
-  "showBattery": false
+  "showBattery": false,
+  "batteryStyle": "ring"
 }"##;
 
     fn custom() -> Value {
@@ -1055,6 +1060,7 @@ mod tests {
                 "compactHideDelay",
                 "gameMode",
                 "showBattery",
+                "batteryStyle",
             ]
         );
         let _ = std::fs::remove_dir_all(&dir);

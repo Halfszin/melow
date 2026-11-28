@@ -4,7 +4,7 @@
 import { Tracked, Spring, clamp } from "../core/anim";
 import { Bridge, IS_TAURI, onDragDrop, type DragDropPayload } from "../core/bridge";
 import {
-  CLOSED_BOT_D, CLOSED_H, CLOSED_PAD, closedContent, closedIsland, closedWidth, type ClosedContent,
+  BATTERY_W, CLOSED_BOT_D, CLOSED_H, CLOSED_PAD, batterySvg, closedContent, closedIsland, closedWidth, type ClosedContent,
 } from "../core/closed";
 import {
   EXPANDED_CORNER, EXPANDED_W, NOTCH_W, PANEL_H, PANEL_W,
@@ -77,6 +77,7 @@ export class Island {
   private closedEl!: HTMLElement;
   private closedDot!: HTMLElement;
   private closedText!: HTMLElement;
+  private closedBattery!: HTMLElement;
   private closedKey = "";
   /** Width of the closed island for what it shows now. */
   private closedW = 120;
@@ -328,7 +329,8 @@ export class Island {
     this.wakeStrip = h("div", { id: "wake-strip" });
     this.closedDot = h("span", { class: "dot" });
     this.closedText = h("span", { class: "text" });
-    this.closedEl = h("div", { id: "island-closed" }, this.closedDot, this.closedText);
+    this.closedBattery = h("span", { class: "battery" });
+    this.closedEl = h("div", { id: "island-closed" }, this.closedDot, this.closedText, this.closedBattery);
     this.botGlow = h("div", { id: "bot-glow" });
     this.botCanvas = h("canvas", { id: "bot-canvas" });
     this.greetingCanvas = h("canvas", { id: "greeting-canvas" });
@@ -1001,7 +1003,10 @@ export class Island {
       : null;
     // Maru keeps his place on the left when the battery shares his island.
     const withBot = style === "maru" && content != null;
-    const key = content ? `${style}|${content.text}|${content.dot ?? ""}|${content.note}` : style;
+    const batteryStyle = State.settings.batteryStyle === "ring" ? "ring" : "dot";
+    const key = content
+      ? `${style}|${content.text}|${content.dot ?? ""}|${content.note}|${content.battery ?? ""}|${content.level}|${content.charging}|${batteryStyle}`
+      : style;
     const shown = State.mode === "hidden" && this.closedShows;
     this.closedEl.classList.toggle("on", shown && content != null);
     if (key === this.closedKey) return;
@@ -1011,18 +1016,27 @@ export class Island {
     this.closedEl.classList.toggle("with-bot", withBot);
     this.closedDot.style.display = content?.dot ? "" : "none";
     if (content?.dot) this.closedDot.style.background = content.dot;
+    this.closedText.style.display = content?.text ? "" : "none";
+    this.closedBattery.style.display = content?.battery ? "" : "none";
+    if (content?.battery) {
+      this.closedBattery.innerHTML = batterySvg(batteryStyle, content.battery, content.level ?? 0, content.charging === true);
+    }
+    const batteryW = content?.battery ? BATTERY_W : 0;
     // Measured as drawn: the font and the language decide the width.
     // scrollWidth rounds: one more pixel, or the text can be cut by a hair.
-    const textW = content ? this.closedText.scrollWidth + 1 : 0;
+    const textW = content?.text ? this.closedText.scrollWidth + 1 : 0;
     let w: number;
     if (withBot) {
-      // Maru, a 6 px gap, (the dot,) the battery: one group, centred, 14 px each side.
-      const group = CLOSED_BOT_D + 6 + (content?.dot ? 12 : 0) + textW;
+      // Maru, a 6 px gap, the battery: one group, centred, 14 px each side.
+      const group = CLOSED_BOT_D + 6 + batteryW;
       w = closedWidth(group, 28 - 2 * CLOSED_PAD);
       this.closedBotLeft = Math.round((w - group) / 2);
       this.closedEl.style.paddingLeft = `${this.closedBotLeft + CLOSED_BOT_D + 6}px`;
     } else {
-      w = closedWidth(textW, (content?.dot ? 12 : 0) + (content?.note ? 16 : 0));
+      const battery = batteryW ? batteryW + (textW ? 6 : 0) : 0;
+      w = textW || !batteryW
+        ? closedWidth(textW, (content?.dot ? 12 : 0) + (content?.note ? 16 : 0) + battery)
+        : closedWidth(batteryW, 0);
       this.closedEl.style.paddingLeft = "";
     }
     if (w !== this.closedW) {

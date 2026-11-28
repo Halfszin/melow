@@ -35,6 +35,42 @@ export interface ClosedContent {
   dot: string | null;
   /** A note before the text (what plays). */
   note: boolean;
+  /** The battery after the text: its colour, its level (0–100) and whether it charges. */
+  battery?: string;
+  level?: number;
+  charging?: boolean;
+}
+
+/** How the battery shows: a coloured dot, or a ring that empties (Settings → General). */
+export type BatteryStyle = "dot" | "ring";
+
+/** The battery's square, in CSS px: the same for both styles, so switching never resizes the island. */
+export const BATTERY_W = 14;
+
+/**
+ * The battery as an SVG, BATTERY_W square. "dot": a coloured dot, ringed while
+ * charging. "ring": an arc that empties as the charge goes down, a bolt inside
+ * while charging.
+ */
+export function batterySvg(style: BatteryStyle, color: string, level: number, charging: boolean): string {
+  const s = BATTERY_W;
+  const c = s / 2;
+  const bolt = (k: number, fill: string) =>
+    `<path fill="${fill}" d="M${c + 0.6 * k} ${c - 3.6 * k}L${c - 2.2 * k} ${c + 0.6 * k}H${c - 0.1 * k}L${c - 0.7 * k} ${c + 3.6 * k}L${c + 2.2 * k} ${c - 0.7 * k}H${c + 0.1 * k}Z"/>`;
+  let body: string;
+  if (style === "ring") {
+    const r = 5.4;
+    const len = 2 * Math.PI * r;
+    const on = (len * Math.max(0, Math.min(100, level))) / 100;
+    body = `<circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="2.2"/>`
+      + `<circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="${color}" stroke-width="2.2" stroke-linecap="round"`
+      + ` stroke-dasharray="${on.toFixed(2)} ${len.toFixed(2)}" transform="rotate(-90 ${c} ${c})"/>`
+      + (charging ? bolt(1.15, color) : "");
+  } else {
+    body = `<circle cx="${c}" cy="${c}" r="3.4" fill="${color}"/>`
+      + (charging ? `<circle cx="${c}" cy="${c}" r="5.9" fill="none" stroke="${color}" stroke-opacity="0.45" stroke-width="1.2"/>` : "");
+  }
+  return `<svg width="${s}" height="${s}" viewBox="0 0 ${s} ${s}" aria-hidden="true">${body}</svg>`;
 }
 
 export interface ClosedInputs {
@@ -48,9 +84,12 @@ export interface ClosedInputs {
   battery?: { pct: number; charging: boolean } | null;
 }
 
-/** Low battery, not charging: a red dot. */
+/** The battery's dot: green above half or while charging, amber down to 20 %, red below. */
 export const BATTERY_LOW = 20;
-const BATTERY_RED = "#f4505e";
+export function batteryColor(pct: number, charging: boolean): string {
+  if (charging || pct > 50) return "#34d399";
+  return pct > BATTERY_LOW ? "#f5a524" : "#f4505e";
+}
 
 function time(now: Date, locale?: string): string {
   return now.toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit" });
@@ -66,12 +105,10 @@ export function closedContent(style: ClosedIsland, input: ClosedInputs): ClosedC
   if (style === "hidden") return null;
   const b = input.battery;
   if (!b) return content(style, input);
-  const pct = Math.max(0, Math.min(100, Math.round(b.pct)));
-  const battery = `${b.charging ? "⚡" : ""}${pct}%`;
-  const red = !b.charging && pct <= BATTERY_LOW ? BATTERY_RED : null;
-  const c = content(style, input);
-  if (!c) return { text: battery, dot: red, note: false };
-  return { ...c, text: `${c.text}  ${battery}`, dot: c.dot ?? red };
+  // A dot, not a number: the colour says enough at a glance.
+  const level = Math.max(0, Math.min(100, Math.round(b.pct)));
+  const c = content(style, input) ?? { text: "", dot: null, note: false };
+  return { ...c, battery: batteryColor(level, b.charging), level, charging: b.charging };
 }
 
 function content(style: ClosedIsland, input: ClosedInputs): ClosedContent | null {

@@ -117,6 +117,8 @@ export interface Settings {
   gameMode: boolean;
   /** The battery level in the closed island (every style but "hidden"). */
   showBattery: boolean;
+  /** How the battery shows: "dot" (a coloured dot) or "ring" (an arc that empties). */
+  batteryStyle: string;
   absenceInterval: number;
   /** Declared pills next to the main one (at most 4), in the order they were added. */
   activeIntegrations: string[];
@@ -194,6 +196,7 @@ export const DEFAULT_SETTINGS: Settings = {
   compactHideDelay: 5,
   gameMode: true,
   showBattery: true,
+  batteryStyle: "dot",
   absenceInterval: 180,
   activeIntegrations: [
     "integration_resend", "integration_n8n", "integration_vercel", "integration_github",

@@ -2,6 +2,46 @@
   "about": "What's new, shown once in the island after Kohako updates itself (src/whats-new/). Every Windows and Linux release adds its entry here, in the 14 languages: 1 to 4 items, a short title and one line each, an icon from scripts/test-whats-new.py. python3 scripts/test-whats-new.py checks it.",
   "releases": [
     {
+      "version": "0.6.14",
+      "items": [
+        {
+          "icon": "bolt",
+          "title": {
+            "en": "Battery at a glance",
+            "zh-Hans": "一眼看懂电量",
+            "hi": "एक नज़र में बैटरी",
+            "es": "La batería de un vistazo",
+            "ar": "البطارية بنظرة",
+            "fr": "La batterie en un coup d'œil",
+            "bn": "এক নজরে ব্যাটারি",
+            "pt-BR": "Bateria num relance",
+            "ru": "Батарея с одного взгляда",
+            "id": "Baterai sekilas pandang",
+            "de": "Der Akku auf einen Blick",
+            "tr": "Bir bakışta pil",
+            "ko": "한눈에 보는 배터리",
+            "ja": "ひと目でわかるバッテリー"
+          },
+          "detail": {
+            "en": "A coloured dot or a ring that empties, no number. Pick one in Settings → General.",
+            "zh-Hans": "彩色圆点或逐渐变空的圆环，不显示数字。在设置 → 通用中选择。",
+            "hi": "रंगीन बिंदु या खाली होता घेरा, कोई अंक नहीं। सेटिंग्स → सामान्य में चुनें।",
+            "es": "Un punto de color o un anillo que se vacía, sin número. Elige en Ajustes → General.",
+            "ar": "نقطة ملونة أو حلقة تفرغ، بلا أرقام. اختر من الإعدادات ← عام.",
+            "fr": "Un point coloré ou un anneau qui se vide, sans chiffre. Au choix dans Réglages → Général.",
+            "bn": "রঙিন বিন্দু বা খালি হতে থাকা বৃত্ত, কোনো সংখ্যা নেই। সেটিংস → সাধারণে বেছে নিন।",
+            "pt-BR": "Um ponto colorido ou um anel que se esvazia, sem número. Escolha em Ajustes → Geral.",
+            "ru": "Цветная точка или пустеющее кольцо, без цифр. Выберите в Настройках → Общие.",
+            "id": "Titik berwarna atau cincin yang mengosong, tanpa angka. Pilih di Pengaturan → Umum.",
+            "de": "Ein farbiger Punkt oder ein Ring, der sich leert, ohne Zahl. Wahl unter Einstellungen → Allgemein.",
+            "tr": "Renkli bir nokta ya da boşalan bir halka, sayı yok. Ayarlar → Genel'den seçin.",
+            "ko": "숫자 없이 색 점이나 비어 가는 고리로. 설정 → 일반에서 고르세요.",
+            "ja": "数字なしで、色の点か減っていくリング。設定 → 一般で選べます。"
+          }
+        }
+      ]
+    },
+    {
       "version": "0.6.13",
       "items": [
         {
