@@ -4,7 +4,7 @@
 import { Tracked, Spring, clamp } from "../core/anim";
 import { Bridge, IS_TAURI, onDragDrop, type DragDropPayload } from "../core/bridge";
 import {
-  CLOSED_BOT_D, CLOSED_H, closedContent, closedIsland, closedWidth, type ClosedContent,
+  CLOSED_BOT_D, CLOSED_H, CLOSED_PAD, closedContent, closedIsland, closedWidth, type ClosedContent,
 } from "../core/closed";
 import {
   EXPANDED_CORNER, EXPANDED_W, NOTCH_W, PANEL_H, PANEL_W,
@@ -80,6 +80,8 @@ export class Island {
   private closedKey = "";
   /** Width of the closed island for what it shows now. */
   private closedW = 120;
+  /** Where Maru starts when the battery shares his closed island (the pair is centred). */
+  private closedBotLeft = 14;
   /** Maru's little life in the closed island: where he looks, and until when
    *  the loop runs for what he is doing (a blink, a glance). */
   private closedLook = { x: 0, y: 0 };
@@ -1010,8 +1012,19 @@ export class Island {
     this.closedDot.style.display = content?.dot ? "" : "none";
     if (content?.dot) this.closedDot.style.background = content.dot;
     // Measured as drawn: the font and the language decide the width.
-    const extras = (content?.dot ? 12 : 0) + (content?.note ? 16 : 0) + (withBot ? CLOSED_BOT_D + 6 + 10 : 0);
-    const w = closedWidth(content ? this.closedText.scrollWidth : 0, extras);
+    // scrollWidth rounds: one more pixel, or the text can be cut by a hair.
+    const textW = content ? this.closedText.scrollWidth + 1 : 0;
+    let w: number;
+    if (withBot) {
+      // Maru, a 6 px gap, (the dot,) the battery: one group, centred, 14 px each side.
+      const group = CLOSED_BOT_D + 6 + (content?.dot ? 12 : 0) + textW;
+      w = closedWidth(group, 28 - 2 * CLOSED_PAD);
+      this.closedBotLeft = Math.round((w - group) / 2);
+      this.closedEl.style.paddingLeft = `${this.closedBotLeft + CLOSED_BOT_D + 6}px`;
+    } else {
+      w = closedWidth(textW, (content?.dot ? 12 : 0) + (content?.note ? 16 : 0));
+      this.closedEl.style.paddingLeft = "";
+    }
     if (w !== this.closedW) {
       this.closedW = w;
       if (State.mode === "hidden") {
@@ -1336,7 +1349,7 @@ export class Island {
     // The closed island with Maru in it, as on a Mac without a notch.
     if (State.mode === "hidden" && closedIsland(State.settings.closedIsland) === "maru") {
       // On the left when the battery is beside him, else centred.
-      const cx = this.closedEl.classList.contains("with-bot") ? 14 + CLOSED_BOT_D / 2 : this.width.value / 2;
+      const cx = this.closedEl.classList.contains("with-bot") ? this.closedBotLeft + CLOSED_BOT_D / 2 : this.width.value / 2;
       p = { cx, cy: this.height.value / 2, diameter: CLOSED_BOT_D, opacity: 1 };
     }
     this.botCx.target = p.cx;

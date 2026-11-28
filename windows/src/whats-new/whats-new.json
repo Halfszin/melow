@@ -2,6 +2,46 @@
   "about": "What's new, shown once in the island after Kohako updates itself (src/whats-new/). Every Windows and Linux release adds its entry here, in the 14 languages: 1 to 4 items, a short title and one line each, an icon from scripts/test-whats-new.py. python3 scripts/test-whats-new.py checks it.",
   "releases": [
     {
+      "version": "0.6.13",
+      "items": [
+        {
+          "icon": "paint",
+          "title": {
+            "en": "Maru and the battery, centred",
+            "zh-Hans": "Maru 和电量居中",
+            "hi": "Maru और बैटरी बीच में",
+            "es": "Maru y la batería, centrados",
+            "ar": "Maru والبطارية في المنتصف",
+            "fr": "Maru et la batterie, centrés",
+            "bn": "Maru আর ব্যাটারি মাঝখানে",
+            "pt-BR": "Maru e bateria centralizados",
+            "ru": "Мару и батарея по центру",
+            "id": "Maru dan baterai di tengah",
+            "de": "Maru und der Akku, mittig",
+            "tr": "Maru ve pil ortada",
+            "ko": "Maru와 배터리를 가운데로",
+            "ja": "Maru とバッテリーを中央に"
+          },
+          "detail": {
+            "en": "The closed island keeps the same margin on both sides of the pair.",
+            "zh-Hans": "关闭的岛在两者两侧留出相同的边距。",
+            "hi": "बंद आइलैंड दोनों के दोनों तरफ़ बराबर जगह रखता है।",
+            "es": "La isla cerrada deja el mismo margen a ambos lados de la pareja.",
+            "ar": "تترك الجزيرة المغلقة الهامش نفسه على جانبي الثنائي.",
+            "fr": "L'île fermée garde la même marge des deux côtés du duo.",
+            "bn": "বন্ধ আইল্যান্ড জোড়ার দুই পাশে সমান জায়গা রাখে।",
+            "pt-BR": "A ilha fechada deixa a mesma margem dos dois lados da dupla.",
+            "ru": "Закрытый остров оставляет одинаковые поля с обеих сторон.",
+            "id": "Pulau tertutup memberi margin sama di kedua sisi pasangan itu.",
+            "de": "Die geschlossene Insel lässt links und rechts gleich viel Rand.",
+            "tr": "Kapalı ada ikilinin iki yanında aynı boşluğu bırakır.",
+            "ko": "닫힌 아일랜드가 둘의 양쪽에 같은 여백을 둬요.",
+            "ja": "閉じたアイランドが二つの両側に同じ余白を取ります。"
+          }
+        }
+      ]
+    },
+    {
       "version": "0.6.12",
       "items": [
         {

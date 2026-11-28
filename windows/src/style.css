@@ -259,8 +259,9 @@ body {
 }
 
 /* Maru on the left, the battery beside him. */
+/* Maru beside the battery: island.ts sets the left padding so the pair is centred. */
 #island-closed.with-bot {
-  padding-left: 40px;
+  padding-right: 0;
   justify-content: flex-start;
 }
 
