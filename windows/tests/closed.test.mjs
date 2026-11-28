@@ -53,3 +53,17 @@ test("the island is as wide as its line, within bounds", () => {
   assert.equal(closedWidth(100, 12), 112 + CLOSED_PAD * 2);
   assert.equal(closedWidth(5000), CLOSED_MAX_W);
 });
+
+test("the battery shows in every closed island but the hidden one", () => {
+  const battery = { pct: 82.4, charging: false };
+  assert.deepEqual(closedContent("maru", input({ battery })), { text: "82%", dot: null, note: false });
+  assert.deepEqual(closedContent("empty", input({ battery })), { text: "82%", dot: null, note: false });
+  assert.deepEqual(closedContent("time", input({ battery })), { text: "20:28  82%", dot: null, note: false });
+  assert.equal(closedContent("hidden", input({ battery })), null);
+  assert.equal(closedContent("maru", input({ battery: { pct: 100, charging: true } })).text, "⚡100%");
+});
+
+test("a low battery that is not charging gets a red dot, unless the plan's colour is there", () => {
+  assert.equal(closedContent("maru", input({ battery: { pct: 15, charging: false } })).dot, "#f4505e");
+  assert.equal(closedContent("maru", input({ battery: { pct: 15, charging: true } })).dot, null);
+});

@@ -75,6 +75,18 @@ pub fn site_name(host: &str) -> String {
     c.next().map(|f| f.to_uppercase().chain(c).collect()).unwrap_or_default()
 }
 
+/// The host of the first URL in the toast's `launch` attribute
+/// (`launch="1|0|Default|0|https://web.whatsapp.com/|…"`).
+fn launch_host(xml: &str) -> Option<String> {
+    let open = &xml[xml.find("<toast")?..];
+    let open = &open[..open.find('>')?];
+    let launch = &open[open.find("launch=\"")? + 8..];
+    let launch = &launch[..launch.find('"')?];
+    let url = &launch[launch.find("http")?..];
+    let host = url.split("://").nth(1)?.split(['/', '|', '?', '&', ':']).next()?;
+    Some(host.to_string()).filter(|h| looks_like_host(h))
+}
+
 /// A host on its own, like a browser's last line ("web.whatsapp.com").
 fn looks_like_host(s: &str) -> bool {
     s.contains('.') && !s.contains(' ') && s.chars().all(|c| c.is_ascii_alphanumeric() || ".-:/".contains(c))
@@ -137,12 +149,15 @@ pub fn app_name(id: &str) -> String {
         .split('.')
         .rev()
         .find(|p| {
-            // Skip "App", "EXE", version numbers and publisher hashes like "5319275A".
+            // Skip "App", "EXE", Edge's channel ("Microsoft.MicrosoftEdge.Stable"),
+            // version numbers and publisher hashes like "5319275A".
             let hash = p.chars().all(|c| c.is_ascii_hexdigit()) && p.chars().any(|c| c.is_ascii_digit());
-            !p.is_empty() && !p.eq_ignore_ascii_case("app") && !p.eq_ignore_ascii_case("exe") && !hash
+            let skip = ["app", "exe", "stable", "beta", "dev", "canary"].iter().any(|s| p.eq_ignore_ascii_case(s));
+            !p.is_empty() && !skip && !hash
         })
         .unwrap_or(id);
     let part = part.strip_suffix("Desktop").filter(|p| !p.is_empty()).unwrap_or(part);
+    let part = part.strip_prefix("Microsoft").filter(|p| !p.is_empty()).unwrap_or(part);
     // Classic Office files its toasts as "Microsoft.Office.OUTLOOK.EXE.15": "Outlook".
     if part.len() > 3 && part.chars().all(|c| c.is_ascii_uppercase()) {
         let lower = part.to_ascii_lowercase();
@@ -159,8 +174,13 @@ pub fn toast(app_id: &str, payload: &str) -> Option<Toast> {
     }
     let (mut lines, mut site) = parts(payload);
     let app = app_name(app_id);
-    if site.is_none() && BROWSERS.contains(&app.to_ascii_lowercase().as_str()) && lines.len() > 1 {
+    let browser = BROWSERS.contains(&app.to_ascii_lowercase().as_str());
+    if site.is_none() && browser && lines.len() > 1 {
         site = lines.pop_if(|l| looks_like_host(l));
+    }
+    // Edge gives no attribution line: the site is in the URL the toast opens.
+    if site.is_none() && browser {
+        site = launch_host(payload);
     }
     let mut t = lines.into_iter();
     let title = t.next()?;
@@ -352,6 +372,19 @@ mod tests {
         // Another app's last line is left alone.
         let slack = "<toast><text>Ana</text><text>see example.com</text></toast>";
         assert_eq!(toast("com.squirrel.slack.slack", slack).unwrap().body, "see example.com");
+    }
+
+    #[test]
+    fn an_edge_toast_takes_its_site_from_the_url_it_opens() {
+        let edge = r#"<toast launch="1|0|Default|0|https://web.whatsapp.com/|0|0"><visual><binding template="ToastGeneric"><text>+55 11 94170-6514</text><text>Rafael</text></binding></visual></toast>"#;
+        assert_eq!(
+            toast("Microsoft.MicrosoftEdge.Stable_8wekyb3d8bbwe!App", edge),
+            Some(Toast { app: "WhatsApp".into(), title: "+55 11 94170-6514".into(), body: "Rafael".into() })
+        );
+        // No URL to go by: at least "Edge", never "Stable".
+        let bare = "<toast><text>Ana</text><text>oi</text></toast>";
+        assert_eq!(toast("Microsoft.MicrosoftEdge.Stable_8wekyb3d8bbwe!App", bare).unwrap().app, "Edge");
+        assert_eq!(app_name("MSEdge"), "MSEdge");
     }
 
     #[test]

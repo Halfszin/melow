@@ -115,6 +115,8 @@ export interface Settings {
   compactHideDelay: number;
   /** Windows only: the island hides while a full-screen app (a game, a video) has the screen. */
   gameMode: boolean;
+  /** The battery level in the closed island (every style but "hidden"). */
+  showBattery: boolean;
   absenceInterval: number;
   /** Declared pills next to the main one (at most 4), in the order they were added. */
   activeIntegrations: string[];
@@ -191,6 +193,7 @@ export const DEFAULT_SETTINGS: Settings = {
   windowsNotifications: false,
   compactHideDelay: 5,
   gameMode: true,
+  showBattery: true,
   absenceInterval: 180,
   activeIntegrations: [
     "integration_resend", "integration_n8n", "integration_vercel", "integration_github",
@@ -261,6 +264,8 @@ class AppState {
 
   /** Claude's 5 h / weekly limits, from the status line (null until the first call). */
   planUsage: PlanUsage | null = null;
+  /** The battery, from the webview (navigator.getBattery); null where there is none to read. */
+  battery: { pct: number; charging: boolean } | null = null;
   /** Codex's limits, from `codex app-server` (null until it has answered). */
   codexPlanUsage: CodexPlanUsage | null = null;
   /** A plan card is open in place of the overview's left card. */

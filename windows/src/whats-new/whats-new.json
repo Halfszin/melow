@@ -2,6 +2,81 @@
   "about": "What's new, shown once in the island after Kohako updates itself (src/whats-new/). Every Windows and Linux release adds its entry here, in the 14 languages: 1 to 4 items, a short title and one line each, an icon from scripts/test-whats-new.py. python3 scripts/test-whats-new.py checks it.",
   "releases": [
     {
+      "version": "0.6.11",
+      "items": [
+        {
+          "icon": "bolt",
+          "title": {
+            "en": "Battery on the island",
+            "zh-Hans": "岛上显示电池",
+            "hi": "आइलैंड पर बैटरी",
+            "es": "La batería en la isla",
+            "ar": "البطارية على الجزيرة",
+            "fr": "La batterie sur l'île",
+            "bn": "আইল্যান্ডে ব্যাটারি",
+            "pt-BR": "Bateria na ilha",
+            "ru": "Батарея на острове",
+            "id": "Baterai di pulau",
+            "de": "Akku auf der Insel",
+            "tr": "Adada pil",
+            "ko": "아일랜드에 배터리",
+            "ja": "アイランドにバッテリー"
+          },
+          "detail": {
+            "en": "Always in sight at the top of the screen, ⚡ while charging, a red dot when low.",
+            "zh-Hans": "始终显示在屏幕顶部，充电时 ⚡，电量低时红点。",
+            "hi": "स्क्रीन के ऊपर हमेशा दिखती है, चार्जिंग में ⚡, कम होने पर लाल बिंदु।",
+            "es": "Siempre a la vista arriba, ⚡ al cargar y un punto rojo si está baja.",
+            "ar": "ظاهرة دائمًا أعلى الشاشة، ⚡ أثناء الشحن ونقطة حمراء عند الانخفاض.",
+            "fr": "Toujours visible en haut de l'écran, ⚡ en charge, un point rouge si faible.",
+            "bn": "স্ক্রিনের উপরে সবসময় দেখা যায়, চার্জে ⚡, কম হলে লাল বিন্দু।",
+            "pt-BR": "Sempre à vista no topo da tela, com ⚡ ao carregar e ponto vermelho quando baixa.",
+            "ru": "Всегда видна вверху экрана: ⚡ при зарядке, красная точка при низком заряде.",
+            "id": "Selalu terlihat di atas layar, ⚡ saat mengisi, titik merah saat lemah.",
+            "de": "Immer oben sichtbar, ⚡ beim Laden, ein roter Punkt, wenn er schwach ist.",
+            "tr": "Ekranın üstünde hep görünür; şarjda ⚡, düşükse kırmızı nokta.",
+            "ko": "화면 위에 항상 보이고, 충전 중엔 ⚡, 부족하면 빨간 점.",
+            "ja": "画面上部に常に表示。充電中は ⚡、少ないと赤い点。"
+          }
+        },
+        {
+          "icon": "bell",
+          "title": {
+            "en": "Edge notifications named right",
+            "zh-Hans": "Edge 通知名称正确",
+            "hi": "Edge सूचनाओं का सही नाम",
+            "es": "Notificaciones de Edge bien nombradas",
+            "ar": "إشعارات Edge بالاسم الصحيح",
+            "fr": "Notifications d'Edge bien nommées",
+            "bn": "Edge বিজ্ঞপ্তির সঠিক নাম",
+            "pt-BR": "Notificações do Edge com nome certo",
+            "ru": "Уведомления Edge с верным именем",
+            "id": "Notifikasi Edge bernama benar",
+            "de": "Edge-Benachrichtigungen richtig benannt",
+            "tr": "Edge bildirimleri doğru adla",
+            "ko": "Edge 알림 이름 바로잡음",
+            "ja": "Edge の通知名を修正"
+          },
+          "detail": {
+            "en": "\"WhatsApp\", from the site the notification opens, instead of \"Stable\".",
+            "zh-Hans": "根据通知打开的网站显示“WhatsApp”，而不是“Stable”。",
+            "hi": "\"Stable\" की जगह, सूचना जिस साइट को खोलती है उससे \"WhatsApp\"।",
+            "es": "\"WhatsApp\", por el sitio que abre la notificación, en vez de \"Stable\".",
+            "ar": "\"WhatsApp\" من الموقع الذي يفتحه الإشعار بدل \"Stable\".",
+            "fr": "« WhatsApp », d'après le site que la notification ouvre, au lieu de « Stable ».",
+            "bn": "\"Stable\"-এর বদলে, বিজ্ঞপ্তি যে সাইট খোলে তা থেকে \"WhatsApp\"।",
+            "pt-BR": "\"WhatsApp\", pelo site que a notificação abre, em vez de \"Stable\".",
+            "ru": "«WhatsApp» по сайту, который открывает уведомление, а не «Stable».",
+            "id": "\"WhatsApp\" dari situs yang dibuka notifikasi, bukan \"Stable\".",
+            "de": "„WhatsApp“, nach der Seite, die sie öffnet, statt „Stable“.",
+            "tr": "\"Stable\" yerine, bildirimin açtığı siteden \"WhatsApp\".",
+            "ko": "\"Stable\" 대신 알림이 여는 사이트로 \"WhatsApp\".",
+            "ja": "「Stable」ではなく、通知が開くサイトから「WhatsApp」。"
+          }
+        }
+      ]
+    },
+    {
       "version": "0.6.10",
       "items": [
         {

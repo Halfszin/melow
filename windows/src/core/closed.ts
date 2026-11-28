@@ -44,7 +44,13 @@ export interface ClosedInputs {
   planUsage: PlanUsage | null;
   /** The song playing, if one plays on a declared music pill. */
   music: { title: string; artist: string } | null;
+  /** The battery, shown in every closed island but "hidden" (null: none, or turned off). */
+  battery?: { pct: number; charging: boolean } | null;
 }
+
+/** Low battery, not charging: a red dot. */
+export const BATTERY_LOW = 20;
+const BATTERY_RED = "#f4505e";
 
 function time(now: Date, locale?: string): string {
   return now.toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit" });
@@ -57,6 +63,18 @@ function time(now: Date, locale?: string): string {
  * surprise.
  */
 export function closedContent(style: ClosedIsland, input: ClosedInputs): ClosedContent | null {
+  if (style === "hidden") return null;
+  const b = input.battery;
+  if (!b) return content(style, input);
+  const pct = Math.max(0, Math.min(100, Math.round(b.pct)));
+  const battery = `${b.charging ? "⚡" : ""}${pct}%`;
+  const red = !b.charging && pct <= BATTERY_LOW ? BATTERY_RED : null;
+  const c = content(style, input);
+  if (!c) return { text: battery, dot: red, note: false };
+  return { ...c, text: `${c.text}  ${battery}`, dot: c.dot ?? red };
+}
+
+function content(style: ClosedIsland, input: ClosedInputs): ClosedContent | null {
   const plain = (text: string): ClosedContent => ({ text, dot: null, note: false });
   switch (style) {
     case "hidden":

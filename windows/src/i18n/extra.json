@@ -7563,6 +7563,36 @@
       "tr": "Bir oyun, video veya başka bir uygulama tam ekranken ada gizlenir ve imleç onu açmaz. Tam ekrandan çıkınca geri gelir.",
       "ko": "게임, 동영상 등 다른 앱이 전체 화면일 때 아일랜드가 숨고 포인터로 열리지 않아요. 전체 화면을 나가면 돌아와요.",
       "ja": "ゲームや動画などのアプリが全画面のあいだ、アイランドは隠れ、ポインターでも開きません。全画面を終えると戻ります。"
+    },
+    "Show battery in the island": {
+      "zh-Hans": "在岛上显示电池",
+      "hi": "आइलैंड में बैटरी दिखाएँ",
+      "es": "Mostrar la batería en la isla",
+      "ar": "إظهار البطارية في الجزيرة",
+      "fr": "Afficher la batterie sur l'île",
+      "bn": "আইল্যান্ডে ব্যাটারি দেখান",
+      "pt-BR": "Mostrar bateria na ilha",
+      "ru": "Показывать батарею на острове",
+      "id": "Tampilkan baterai di pulau",
+      "de": "Akku auf der Insel anzeigen",
+      "tr": "Adada pili göster",
+      "ko": "아일랜드에 배터리 표시",
+      "ja": "アイランドにバッテリーを表示"
+    },
+    "The battery level stays in the closed island at the top of the screen, with ⚡ while charging.": {
+      "zh-Hans": "电量一直显示在屏幕顶部关闭的岛中，充电时带 ⚡。",
+      "hi": "बैटरी का स्तर स्क्रीन के ऊपर बंद आइलैंड में रहता है, चार्जिंग के समय ⚡ के साथ।",
+      "es": "El nivel de batería queda en la isla cerrada arriba de la pantalla, con ⚡ al cargar.",
+      "ar": "يبقى مستوى البطارية في الجزيرة المغلقة أعلى الشاشة، مع ⚡ أثناء الشحن.",
+      "fr": "Le niveau de batterie reste dans l'île fermée en haut de l'écran, avec ⚡ pendant la charge.",
+      "bn": "ব্যাটারির মাত্রা স্ক্রিনের উপরে বন্ধ আইল্যান্ডে থাকে, চার্জ হওয়ার সময় ⚡ সহ।",
+      "pt-BR": "O nível da bateria fica na ilha fechada no topo da tela, com ⚡ enquanto carrega.",
+      "ru": "Уровень заряда остаётся в закрытом острове вверху экрана, с ⚡ во время зарядки.",
+      "id": "Level baterai tetap di pulau tertutup di atas layar, dengan ⚡ saat mengisi daya.",
+      "de": "Der Akkustand bleibt in der geschlossenen Insel oben am Bildschirm, mit ⚡ beim Laden.",
+      "tr": "Pil seviyesi ekranın üstündeki kapalı adada kalır, şarj olurken ⚡ ile.",
+      "ko": "배터리 잔량이 화면 위 닫힌 아일랜드에 계속 표시되고, 충전 중엔 ⚡가 붙어요.",
+      "ja": "バッテリー残量が画面上部の閉じたアイランドに常に表示され、充電中は ⚡ が付きます。"
     }
   }
 }

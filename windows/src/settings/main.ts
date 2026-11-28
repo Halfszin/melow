@@ -1155,6 +1155,11 @@ function generalSection(): HTMLElement {
       toggle(settings.showClock, (v) => { settings.showClock = v; void save(); }),
     ),
     h("div", { class: "hint", text: t("The date and the time in the middle of the island when it is compact.") }),
+    h("div", { class: "row" },
+      h("label", { text: t("Show battery in the island") }),
+      toggle(settings.showBattery, (v) => { settings.showBattery = v; void save(); }),
+    ),
+    h("div", { class: "hint", text: t("The battery level stays in the closed island at the top of the screen, with ⚡ while charging.") }),
     ...(navigator.userAgent.includes("Windows") ? [
       h("div", { class: "row" },
         h("label", { text: t("Windows notifications in the island") }),

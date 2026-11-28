@@ -131,6 +131,8 @@ pub struct Settings {
     /// Game mode (Settings → General): the island hides while a full-screen app
     /// (a game, a video) has the screen, so the pointer never wakes it. On by default.
     pub game_mode: bool,
+    /// The battery level in the closed island (Settings → General). On by default.
+    pub show_battery: bool,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -207,6 +209,7 @@ impl Default for Settings {
             windows_notifications: false,
             compact_hide_delay: 5.0,
             game_mode: true,
+            show_battery: true,
         }
     }
 }
@@ -513,7 +516,8 @@ mod tests {
   "agyApprovalsEnabled": true,
   "windowsNotifications": true,
   "compactHideDelay": 12.0,
-  "gameMode": false
+  "gameMode": false,
+  "showBattery": false
 }"##;
 
     fn custom() -> Value {
@@ -1050,6 +1054,7 @@ mod tests {
                 "windowsNotifications",
                 "compactHideDelay",
                 "gameMode",
+                "showBattery",
             ]
         );
         let _ = std::fs::remove_dir_all(&dir);

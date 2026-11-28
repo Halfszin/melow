@@ -994,8 +994,11 @@ export class Island {
         locale: language(),
         planUsage: State.planUsage,
         music: State.spotifyPlaying && track ? { title: track.title, artist: track.artist } : null,
+        battery: State.settings.showBattery ? State.battery : null,
       })
       : null;
+    // Maru keeps his place on the left when the battery shares his island.
+    const withBot = style === "maru" && content != null;
     const key = content ? `${style}|${content.text}|${content.dot ?? ""}|${content.note}` : style;
     const shown = State.mode === "hidden" && this.closedShows;
     this.closedEl.classList.toggle("on", shown && content != null);
@@ -1003,10 +1006,11 @@ export class Island {
     this.closedKey = key;
     this.closedText.textContent = content?.text ?? "";
     this.closedEl.classList.toggle("note", content?.note === true);
+    this.closedEl.classList.toggle("with-bot", withBot);
     this.closedDot.style.display = content?.dot ? "" : "none";
     if (content?.dot) this.closedDot.style.background = content.dot;
     // Measured as drawn: the font and the language decide the width.
-    const extras = (content?.dot ? 12 : 0) + (content?.note ? 16 : 0);
+    const extras = (content?.dot ? 12 : 0) + (content?.note ? 16 : 0) + (withBot ? CLOSED_BOT_D + 6 : 0);
     const w = closedWidth(content ? this.closedText.scrollWidth : 0, extras);
     if (w !== this.closedW) {
       this.closedW = w;
@@ -1331,7 +1335,9 @@ export class Island {
     let p = botPosition(State.mode, State.view, this.height.value, State.uploadProgress);
     // The closed island with Maru in it, as on a Mac without a notch.
     if (State.mode === "hidden" && closedIsland(State.settings.closedIsland) === "maru") {
-      p = { cx: this.width.value / 2, cy: this.height.value / 2, diameter: CLOSED_BOT_D, opacity: 1 };
+      // On the left when the battery is beside him, else centred.
+      const cx = this.closedEl.classList.contains("with-bot") ? 14 + CLOSED_BOT_D / 2 : this.width.value / 2;
+      p = { cx, cy: this.height.value / 2, diameter: CLOSED_BOT_D, opacity: 1 };
     }
     this.botCx.target = p.cx;
     this.botCy.target = p.cy;
@@ -1543,6 +1549,24 @@ export class Island {
     this.engine.setState(State.effectiveState);
   }
 
+  private batteryWatched = false;
+
+  /** The battery, from the webview: read once, then on every change it reports. */
+  private watchBattery() {
+    if (this.batteryWatched) return;
+    this.batteryWatched = true;
+    const nav = navigator as Navigator & { getBattery?: () => Promise<{ level: number; charging: boolean; addEventListener(t: string, f: () => void): void }> };
+    void nav.getBattery?.().then((b) => {
+      const read = () => {
+        State.battery = { pct: b.level * 100, charging: b.charging };
+        this.updateClosed();
+      };
+      read();
+      b.addEventListener("levelchange", read);
+      b.addEventListener("chargingchange", read);
+    }).catch(() => {});
+  }
+
   /** The clock sits in the middle of the compact island, where the notch is on a Mac. */
   private updateClock() {
     this.updateClosed();
@@ -1574,6 +1598,7 @@ export class Island {
     State.notify();
     // ponytail: one timer for the life of the window; a minute is the clock's finest tick.
     this.clockTimer ??= window.setInterval(() => this.updateClock(), 10_000);
+    this.watchBattery();
   }
 
   get panelSize() {

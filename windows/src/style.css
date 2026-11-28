@@ -258,6 +258,12 @@ body {
   transition: opacity 0.3s ease-out 0.12s;
 }
 
+/* Maru on the left, the battery beside him. */
+#island-closed.with-bot {
+  padding-left: 40px;
+  justify-content: flex-start;
+}
+
 #island-closed .text {
   overflow: hidden;
   text-overflow: ellipsis;
