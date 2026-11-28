@@ -2,6 +2,46 @@
   "about": "What's new, shown once in the island after Kohako updates itself (src/whats-new/). Every Windows and Linux release adds its entry here, in the 14 languages: 1 to 4 items, a short title and one line each, an icon from scripts/test-whats-new.py. python3 scripts/test-whats-new.py checks it.",
   "releases": [
     {
+      "version": "0.6.7",
+      "items": [
+        {
+          "icon": "bug",
+          "title": {
+            "en": "The island opens without a flash",
+            "zh-Hans": "岛打开时不再闪烁",
+            "hi": "आइलैंड अब बिना झलक के खुलता है",
+            "es": "La isla se abre sin destellos",
+            "ar": "تُفتح الجزيرة دون وميض",
+            "fr": "L'île s'ouvre sans clignoter",
+            "bn": "আইল্যান্ড এখন ঝলক ছাড়াই খোলে",
+            "pt-BR": "A ilha abre sem piscar",
+            "ru": "Остров открывается без вспышки",
+            "id": "Pulau terbuka tanpa kedip",
+            "de": "Die Insel öffnet ohne Aufblitzen",
+            "tr": "Ada titremeden açılıyor",
+            "ko": "아일랜드가 깜빡임 없이 열려요",
+            "ja": "アイランドがちらつかずに開く"
+          },
+          "detail": {
+            "en": "Hovering it no longer shows the closed island for a moment at the top-left.",
+            "zh-Hans": "悬停时不再在左上角短暂显示关闭的岛。",
+            "hi": "होवर करने पर अब बंद आइलैंड पल भर के लिए ऊपर बाईं ओर नहीं दिखता।",
+            "es": "Al pasar el ratón ya no aparece un instante la isla cerrada arriba a la izquierda.",
+            "ar": "عند التمرير لم تعد الجزيرة المغلقة تظهر للحظة أعلى اليسار.",
+            "fr": "Au survol, l'île fermée ne s'affiche plus un instant en haut à gauche.",
+            "bn": "হোভার করলে বন্ধ আইল্যান্ড আর এক ঝলক উপরে বাঁয়ে দেখা যায় না।",
+            "pt-BR": "Ao passar o mouse, a ilha fechada não aparece mais por um instante no canto esquerdo.",
+            "ru": "При наведении закрытый остров больше не мелькает слева вверху.",
+            "id": "Saat diarahkan, pulau tertutup tak lagi muncul sesaat di kiri atas.",
+            "de": "Beim Überfahren blitzt die geschlossene Insel nicht mehr oben links auf.",
+            "tr": "Üzerine gelince kapalı ada artık bir an sol üstte görünmüyor.",
+            "ko": "마우스를 올려도 닫힌 아일랜드가 왼쪽 위에 잠깐 보이지 않아요.",
+            "ja": "ホバーしても、閉じたアイランドが左上に一瞬出なくなりました。"
+          }
+        }
+      ]
+    },
+    {
       "version": "0.6.6",
       "items": [
         {

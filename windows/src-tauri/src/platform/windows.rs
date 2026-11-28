@@ -477,9 +477,36 @@ pub fn set_game_hidden(win: &WebviewWindow, hidden: bool) {
 /// Moves and resizes the island in one SetWindowPos. Two calls (size, then
 /// position) show one frame of the grown window at the old spot: the island
 /// flickered off to the side when the pointer arrived.
+///
+/// A new size is also cloaked for ~60 ms: the page lays itself out again a frame
+/// or two after the window changes, and until then the old layout (the closed
+/// island at the top-left) showed in the bigger window.
 pub fn set_bounds(win: &WebviewWindow, x: i32, y: i32, w: u32, h: u32) -> bool {
+    use ::windows::Win32::Graphics::Dwm::{DwmSetWindowAttribute, DWMWA_CLOAK};
+    use std::sync::atomic::{AtomicU64, Ordering};
+    static RESIZES: AtomicU64 = AtomicU64::new(0);
+
     let Some(hwnd) = hwnd_of(win) else { return false };
-    unsafe { SetWindowPos(hwnd, None, x, y, w as i32, h as i32, SWP_NOZORDER | SWP_NOACTIVATE).is_ok() }
+    let resized = win.outer_size().map_or(true, |s| s.width != w || s.height != h);
+    let cloak = |hwnd: HWND, on: i32| unsafe {
+        let _ = DwmSetWindowAttribute(hwnd, DWMWA_CLOAK, &on as *const i32 as *const _, 4);
+    };
+    if resized {
+        cloak(hwnd, 1);
+    }
+    let ok = unsafe { SetWindowPos(hwnd, None, x, y, w as i32, h as i32, SWP_NOZORDER | SWP_NOACTIVATE).is_ok() };
+    if resized {
+        let n = RESIZES.fetch_add(1, Ordering::Relaxed) + 1;
+        let raw = hwnd.0 as isize;
+        std::thread::spawn(move || {
+            std::thread::sleep(std::time::Duration::from_millis(60));
+            // Only the last resize of a burst shows the window again.
+            if RESIZES.load(Ordering::Relaxed) == n {
+                cloak(HWND(raw as *mut _), 0);
+            }
+        });
+    }
+    ok
 }
 
 // ── Session windows ("Open terminal") ─────────────────────────────────────────
