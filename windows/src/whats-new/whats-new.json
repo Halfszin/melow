@@ -2,6 +2,46 @@
   "about": "What's new, shown once in the island after Kohako updates itself (src/whats-new/). Every Windows and Linux release adds its entry here, in the 14 languages: 1 to 4 items, a short title and one line each, an icon from scripts/test-whats-new.py. python3 scripts/test-whats-new.py checks it.",
   "releases": [
     {
+      "version": "0.6.8",
+      "items": [
+        {
+          "icon": "bell",
+          "title": {
+            "en": "Windows notifications arrive",
+            "zh-Hans": "Windows 通知能收到了",
+            "hi": "Windows सूचनाएँ अब आती हैं",
+            "es": "Llegan las notificaciones de Windows",
+            "ar": "إشعارات Windows تصل الآن",
+            "fr": "Les notifications Windows arrivent",
+            "bn": "Windows বিজ্ঞপ্তি এখন আসে",
+            "pt-BR": "As notificações do Windows chegam",
+            "ru": "Уведомления Windows приходят",
+            "id": "Notifikasi Windows kini masuk",
+            "de": "Windows-Benachrichtigungen kommen an",
+            "tr": "Windows bildirimleri geliyor",
+            "ko": "Windows 알림이 이제 도착해요",
+            "ja": "Windows の通知が届くように"
+          },
+          "detail": {
+            "en": "New toasts from Discord, WhatsApp and the rest now reach the island.",
+            "zh-Hans": "Discord、WhatsApp 等的新通知现在会出现在岛上。",
+            "hi": "Discord, WhatsApp और बाकी की नई सूचनाएँ अब आइलैंड तक पहुँचती हैं।",
+            "es": "Las notificaciones nuevas de Discord, WhatsApp y demás ya llegan a la isla.",
+            "ar": "تصل الإشعارات الجديدة من Discord وWhatsApp وغيرها إلى الجزيرة الآن.",
+            "fr": "Les nouvelles notifications de Discord, WhatsApp et les autres arrivent sur l'île.",
+            "bn": "Discord, WhatsApp আর অন্যদের নতুন বিজ্ঞপ্তি এখন আইল্যান্ডে পৌঁছায়।",
+            "pt-BR": "As notificações novas do Discord, do WhatsApp e dos outros agora chegam à ilha.",
+            "ru": "Новые уведомления Discord, WhatsApp и других теперь доходят до острова.",
+            "id": "Notifikasi baru dari Discord, WhatsApp, dan lainnya kini sampai ke pulau.",
+            "de": "Neue Benachrichtigungen von Discord, WhatsApp und Co. erreichen jetzt die Insel.",
+            "tr": "Discord, WhatsApp ve diğerlerinin yeni bildirimleri artık adaya ulaşıyor.",
+            "ko": "Discord, WhatsApp 등의 새 알림이 이제 아일랜드에 나타나요.",
+            "ja": "Discord や WhatsApp などの新しい通知がアイランドに届きます。"
+          }
+        }
+      ]
+    },
+    {
       "version": "0.6.7",
       "items": [
         {
