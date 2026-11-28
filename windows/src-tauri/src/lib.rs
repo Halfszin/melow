@@ -47,6 +47,8 @@ mod voice;
 #[cfg(windows)]
 mod webview_drop;
 mod webview_memory;
+#[cfg_attr(not(windows), allow(dead_code))]
+mod toasts;
 mod whatsapp;
 
 use std::process::Command;
@@ -1138,6 +1140,8 @@ pub fn run() {
             spotify::sync(&handle, &loaded.active_integrations);
             // WhatsApp (experimental): nothing runs unless it is turned on and its pill is active.
             whatsapp::start(&handle, &loaded.active_integrations);
+            // Windows notifications on the island: the poll idles unless its switch is on.
+            toasts::start(handle.clone());
             shortcuts::apply(&handle, &loaded.shortcuts);
             // New versions: nothing goes to GitHub until the user agrees (update.rs).
             update::start(handle.clone());

@@ -1141,6 +1141,13 @@ function generalSection(): HTMLElement {
       toggle(settings.showClock, (v) => { settings.showClock = v; void save(); }),
     ),
     h("div", { class: "hint", text: t("The date and the time in the middle of the island when it is compact.") }),
+    ...(navigator.userAgent.includes("Windows") ? [
+      h("div", { class: "row" },
+        h("label", { text: t("Windows notifications in the island") }),
+        toggle(settings.windowsNotifications, (v) => { settings.windowsNotifications = v; void save(); }),
+      ),
+      h("div", { class: "hint", text: t("Notifications from Discord, WhatsApp and other apps also show on the island for a moment. Read on this computer only.") }),
+    ] : []),
     h("div", { class: "row" },
       h("label", { text: t("Closed island shows") }),
       closed,

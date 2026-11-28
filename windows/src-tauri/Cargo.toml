@@ -59,6 +59,8 @@ miniz_oxide = "0.8"
 lopdf = { version = "0.46", default-features = false }
 
 [target.'cfg(windows)'.dependencies]
+# Reads the toasts Windows keeps in wpndatabase.db (toasts.rs); bundled: no system SQLite on Windows.
+rusqlite = { version = "0.32", features = ["bundled"] }
 keyring = { version = "3", features = ["windows-native"] }
 # The island's file drop reads paths straight from WebView2 (webview_drop.rs).
 # Same versions as wry, so nothing new is compiled.

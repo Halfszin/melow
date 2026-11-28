@@ -17,6 +17,7 @@ export function registerIntegrationHandlers(island: Island) {
   void onEvent<IntegrationUpdate>("integration", (update) => handleIntegrationUpdate(island, update));
   void onEvent<GitHubEvent[]>("github-alerts", handleGitHubAlerts);
   void onEvent<string>("secrets-changed", () => void refreshConfigured());
+  void onEvent<WindowsToast>("windows-notification", (n) => handleWindowsNotification(island, n));
   void refreshConfigured();
   State.subscribe(refreshGitHubWhenShown);
 }
@@ -36,6 +37,31 @@ export function handleGitHubAlerts(events: GitHubEvent[]) {
   if (State.focusId !== GITHUB) task.pillBadge = alert.badge;
   Sound.play(alert.sound);
   State.notify();
+}
+
+/** A toast Windows showed (src-tauri/src/toasts.rs). */
+export interface WindowsToast {
+  app: string;
+  title: string;
+  body: string;
+}
+
+/** "Discord · Ana: oi" — what the note on the island says. */
+export function toastLine(n: WindowsToast): string {
+  return n.body ? `${n.app} · ${n.title}: ${n.body}` : `${n.app} · ${n.title}`;
+}
+
+let toastTimer: number | undefined;
+
+/** A Windows notification shows on the island for 5 s, unless something else is open there. */
+function handleWindowsNotification(island: Island, n: WindowsToast) {
+  if (State.paused || (State.mode === "expanded" && State.view !== "note")) return;
+  State.noteMessage = toastLine(n);
+  island.alert("note");
+  window.clearTimeout(toastTimer);
+  toastTimer = window.setTimeout(() => {
+    if (State.mode === "expanded" && State.view === "note") island.collapse();
+  }, 5000);
 }
 
 let gitHubShown = false;

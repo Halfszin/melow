@@ -2,6 +2,81 @@
   "about": "What's new, shown once in the island after Kohako updates itself (src/whats-new/). Every Windows and Linux release adds its entry here, in the 14 languages: 1 to 4 items, a short title and one line each, an icon from scripts/test-whats-new.py. python3 scripts/test-whats-new.py checks it.",
   "releases": [
     {
+      "version": "0.6.4",
+      "items": [
+        {
+          "icon": "bell",
+          "title": {
+            "en": "Windows notifications on the island",
+            "zh-Hans": "岛上显示 Windows 通知",
+            "hi": "आइलैंड पर Windows सूचनाएँ",
+            "es": "Notificaciones de Windows en la isla",
+            "ar": "إشعارات Windows على الجزيرة",
+            "fr": "Les notifications Windows sur l'île",
+            "bn": "আইল্যান্ডে Windows বিজ্ঞপ্তি",
+            "pt-BR": "Notificações do Windows na ilha",
+            "ru": "Уведомления Windows на острове",
+            "id": "Notifikasi Windows di pulau",
+            "de": "Windows-Benachrichtigungen auf der Insel",
+            "tr": "Adada Windows bildirimleri",
+            "ko": "아일랜드에 Windows 알림",
+            "ja": "Windows の通知をアイランドに"
+          },
+          "detail": {
+            "en": "Discord, WhatsApp and more, for a moment. Turn it on in Settings → General.",
+            "zh-Hans": "Discord、WhatsApp 等，短暂显示。在设置 → 通用中开启。",
+            "hi": "Discord, WhatsApp और भी, कुछ पल के लिए। सेटिंग्स → सामान्य में चालू करें।",
+            "es": "Discord, WhatsApp y más, un momento. Actívalo en Ajustes → General.",
+            "ar": "Discord وWhatsApp والمزيد، للحظة. فعّلها من الإعدادات ← عام.",
+            "fr": "Discord, WhatsApp et d'autres, un instant. À activer dans Réglages → Général.",
+            "bn": "Discord, WhatsApp আরও অনেক, কিছুক্ষণের জন্য। সেটিংস → সাধারণ থেকে চালু করুন।",
+            "pt-BR": "Discord, WhatsApp e outros, por um instante. Ative em Ajustes → Geral.",
+            "ru": "Discord, WhatsApp и другие — ненадолго. Включите в Настройках → Общие.",
+            "id": "Discord, WhatsApp, dan lainnya, sebentar. Nyalakan di Pengaturan → Umum.",
+            "de": "Discord, WhatsApp und mehr, für einen Moment. In Einstellungen → Allgemein einschalten.",
+            "tr": "Discord, WhatsApp ve dahası, kısa süreliğine. Ayarlar → Genel'den açın.",
+            "ko": "Discord, WhatsApp 등을 잠깐. 설정 → 일반에서 켜세요.",
+            "ja": "Discord や WhatsApp などを少しのあいだ。設定 → 一般でオンに。"
+          }
+        },
+        {
+          "icon": "paint",
+          "title": {
+            "en": "Still a cat in any outfit",
+            "zh-Hans": "穿什么都还是猫",
+            "hi": "हर पोशाक में अब भी बिल्ली",
+            "es": "Sigue siendo gata con cualquier ropa",
+            "ar": "تبقى قطة بأي زي",
+            "fr": "Toujours un chat, quelle que soit la tenue",
+            "bn": "যেকোনো পোশাকে এখনও বিড়াল",
+            "pt-BR": "Continua gatinho com qualquer roupa",
+            "ru": "Котик в любом наряде",
+            "id": "Tetap kucing dengan pakaian apa pun",
+            "de": "In jedem Outfit eine Katze",
+            "tr": "Her kıyafette hâlâ bir kedi",
+            "ko": "어떤 옷을 입어도 고양이",
+            "ja": "どんな服でも猫のまま"
+          },
+          "detail": {
+            "en": "Maru keeps the cat ears under hats, glasses and the scarf.",
+            "zh-Hans": "戴帽子、眼镜或围巾时，Maru 依然保留猫耳朵。",
+            "hi": "टोपी, चश्मे और मफ़लर के साथ भी Maru के बिल्ली वाले कान रहते हैं।",
+            "es": "Maru conserva las orejas de gata con sombreros, gafas y bufanda.",
+            "ar": "تحتفظ Maru بأذني القطة مع القبعات والنظارات والوشاح.",
+            "fr": "Maru garde ses oreilles de chat sous les chapeaux, lunettes et l'écharpe.",
+            "bn": "টুপি, চশমা আর স্কার্ফেও Maru-র বিড়ালের কান থাকে।",
+            "pt-BR": "O Maru mantém as orelhas de gato com chapéus, óculos e cachecol.",
+            "ru": "Мару сохраняет кошачьи ушки под шляпами, очками и шарфом.",
+            "id": "Maru tetap punya telinga kucing dengan topi, kacamata, dan syal.",
+            "de": "Maru behält die Katzenohren unter Hüten, Brillen und dem Schal.",
+            "tr": "Maru şapka, gözlük ve atkıyla da kedi kulaklarını korur.",
+            "ko": "모자, 안경, 목도리를 해도 Maru의 고양이 귀는 그대로예요.",
+            "ja": "帽子やメガネ、マフラーでも Maru の猫耳はそのまま。"
+          }
+        }
+      ]
+    },
+    {
       "version": "0.6.3",
       "items": [
         {

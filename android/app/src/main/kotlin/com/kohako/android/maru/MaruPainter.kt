@@ -196,9 +196,9 @@ object MaruPainter {
         c.drawPath(body, hl)
     }
 
-    /** Pointed ears behind the body; they fold away under a hat or into the mailbox box. */
+    /** Pointed ears behind the body, kept under every outfit (bunny ears replace them); they fold into the mailbox box. */
     private fun drawEars(c: Canvas, e: MaruEngine, r: Double, rx: Double, ry: Double) {
-        val k = (1 - e.morph) * (if (e.outfit == Outfit.NONE) 1.0 else 1 - e.outfitPresence)
+        val k = (1 - e.morph) * (if (e.outfit == Outfit.BUNNY_EARS) 1 - e.outfitPresence else 1.0)
         if (k < 0.01) return
         val shift = sin(e.yaw) * rx * 0.35
         val lift = -sin(e.pitch) * ry * 0.2

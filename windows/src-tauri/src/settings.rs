@@ -122,6 +122,9 @@ pub struct Settings {
     /// (agy_approvals.rs). Off by default; owned by the Rust side like `phone_link`, so
     /// what a webview sends back is ignored. The Mac's key is the same.
     pub agy_approvals_enabled: bool,
+    /// Settings → General → Windows notifications in the island: the toasts Windows
+    /// shows (Discord, WhatsApp Desktop…) appear on the island too (toasts.rs). Off by default.
+    pub windows_notifications: bool,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -195,6 +198,7 @@ impl Default for Settings {
             show_clock: false,
             closed_island: "maru".into(),
             agy_approvals_enabled: false,
+            windows_notifications: false,
         }
     }
 }
@@ -498,7 +502,8 @@ mod tests {
   "phoneRelayUrl": "wss://relay.example.workers.dev",
   "showClock": true,
   "closedIsland": "music",
-  "agyApprovalsEnabled": true
+  "agyApprovalsEnabled": true,
+  "windowsNotifications": true
 }"##;
 
     fn custom() -> Value {
@@ -1032,6 +1037,7 @@ mod tests {
                 "showClock",
                 "closedIsland",
                 "agyApprovalsEnabled",
+                "windowsNotifications",
             ]
         );
         let _ = std::fs::remove_dir_all(&dir);

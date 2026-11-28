@@ -948,9 +948,9 @@ export class BotEngine {
     x.restore();
   }
 
-  /** Pointed ears behind the body; they fold away under a hat or into the mailbox box. */
+  /** Pointed ears behind the body, kept under every outfit (bunny ears replace them); they fold into the mailbox box. */
   private drawEars(x: CanvasRenderingContext2D, R: number, rx: number, ry: number) {
-    const k = (1 - this.morph) * (this.outfit === "none" ? 1 : 1 - this.outfitPresence);
+    const k = (1 - this.morph) * (this.outfit === "bunnyEars" ? 1 - this.outfitPresence : 1);
     if (k < 0.01) return;
     const shift = Math.sin(this.yaw) * rx * 0.35;
     const lift = -Math.sin(this.pitch) * ry * 0.2;
