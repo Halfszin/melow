@@ -116,17 +116,26 @@ pub fn toast(app_id: &str, payload: &str) -> Option<Toast> {
     Some(Toast { app: app_name(app_id), title, body })
 }
 
+/// A row of the database, newest first: a key for (row, content) and the toast it shows.
+pub type Row = (u64, Option<Toast>);
+
+/// The toasts among `rows` whose key `seen` lacks, oldest first. A new row has a new
+/// key, and so does a row Windows updated in place (Chrome replaces a site's toast).
+pub fn fresh(seen: &std::collections::HashSet<u64>, rows: &[Row]) -> Vec<Toast> {
+    rows.iter().rev().filter(|(k, _)| !seen.contains(k)).filter_map(|(_, t)| t.clone()).collect()
+}
+
 #[cfg(windows)]
 pub fn start(app: tauri::AppHandle) {
     use std::time::Duration;
     use tauri::{Emitter, Manager};
 
     std::thread::spawn(move || {
-        // The highest toast row seen; None until the first read since the switch went on.
-        let mut last: Option<i64> = None;
+        // The keys of the latest rows; None until the first read since the switch went on.
+        let mut known: Option<std::collections::HashSet<u64>> = None;
         let mut failed = false;
         // The database files as last read: nothing changed, nothing to read.
-        let mut seen: Option<read::Stamp> = None;
+        let mut stamped: Option<read::Stamp> = None;
         loop {
             std::thread::sleep(Duration::from_secs(2));
             let on = app
@@ -136,27 +145,31 @@ pub fn start(app: tauri::AppHandle) {
                 .map(|s| s.windows_notifications)
                 .unwrap_or(false);
             if !on {
-                last = None;
-                seen = None;
+                known = None;
+                stamped = None;
                 continue;
             }
             let stamp = read::stamp();
-            if last.is_some() && stamp.is_some() && stamp == seen {
+            if known.is_some() && stamp.is_some() && stamp == stamped {
                 continue;
             }
-            match read::since(last) {
-                Ok((max, toasts)) => {
+            match read::latest() {
+                Ok(rows) => {
                     failed = false;
-                    seen = stamp;
-                    if last.is_none() {
-                        crate::log::line("windows notifications: watching");
-                    } else if !toasts.is_empty() {
-                        crate::log::line(format!("windows notifications: +{}", toasts.len()));
-                        for t in toasts {
-                            let _ = app.emit("windows-notification", t);
+                    stamped = stamp;
+                    match &known {
+                        None => crate::log::line("windows notifications: watching"),
+                        Some(seen) => {
+                            let toasts = fresh(seen, &rows);
+                            if !toasts.is_empty() {
+                                crate::log::line(format!("windows notifications: +{}", toasts.len()));
+                            }
+                            for t in toasts {
+                                let _ = app.emit("windows-notification", t);
+                            }
                         }
                     }
-                    last = Some(max.max(last.unwrap_or(0)));
+                    known = Some(rows.iter().map(|(k, _)| *k).collect());
                 }
                 Err(err) => {
                     if !failed {
@@ -174,7 +187,7 @@ pub fn start(_app: tauri::AppHandle) {}
 
 #[cfg(windows)]
 mod read {
-    use super::{toast, Toast};
+    use super::{toast, Row};
     use rusqlite::{Connection, OpenFlags};
     use std::path::PathBuf;
 
@@ -193,11 +206,11 @@ mod read {
         Some([meta(db.clone()), meta(PathBuf::from(format!("{}-wal", db.display())))])
     }
 
-    /// (highest row, the toasts after row `after`). With `after` None only the highest row.
+    /// The latest toast rows, newest first (see `fresh`).
     ///
     /// Reads a copy: new toasts sit in the -wal until Windows checkpoints, and a
     /// read-only open of the live file can miss them (or be refused while it is held).
-    pub fn since(after: Option<i64>) -> Result<(i64, Vec<Toast>), String> {
+    pub fn latest() -> Result<Vec<Row>, String> {
         let db = database().ok_or("no LOCALAPPDATA")?;
         let dir = std::env::temp_dir().join(format!("kohako-wpn-{}", std::process::id()));
         std::fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
@@ -209,37 +222,37 @@ mod read {
                     std::fs::copy(&src, PathBuf::from(format!("{}{ext}", copy.display()))).map_err(|e| format!("copy{ext}: {e}"))?;
                 }
             }
-            query(&copy, after).map_err(|e| e.to_string())
+            query(&copy).map_err(|e| e.to_string())
         })();
         let _ = std::fs::remove_dir_all(&dir);
         result
     }
 
-    fn query(db: &std::path::Path, after: Option<i64>) -> rusqlite::Result<(i64, Vec<Toast>)> {
+    fn query(db: &std::path::Path) -> rusqlite::Result<Vec<Row>> {
         // A plain open, so SQLite replays the copied -wal into the copy.
         let conn = Connection::open_with_flags(db, OpenFlags::SQLITE_OPEN_READ_WRITE | OpenFlags::SQLITE_OPEN_NO_MUTEX)?;
-        // rowid only grows; Id is the app's own number and can repeat or go down.
-        let max: i64 = conn.query_row("SELECT COALESCE(MAX(rowid), 0) FROM Notification", [], |r| r.get(0))?;
-        let Some(after) = after else { return Ok((max, Vec::new())) };
-        let mut stmt = conn.prepare(
-            "SELECT h.PrimaryId, n.Payload FROM Notification n \
-             JOIN NotificationHandler h ON h.RecordId = n.HandlerId \
-             WHERE n.rowid > ?1 AND n.Type = 'toast' ORDER BY n.rowid LIMIT 20",
-        )?;
-        let rows = stmt.query_map([after], |r| {
-            let app: String = r.get(0)?;
+        const SQL: &str = "SELECT n.rowid, h.PrimaryId, n.Payload FROM Notification n \
+             JOIN NotificationHandler h ON h.RecordId = n.HandlerId WHERE n.Type = 'toast' ";
+        // Latest by arrival, so an old toast Windows just replaced counts; by row if a
+        // Windows build names the column otherwise.
+        let mut stmt = conn
+            .prepare(&format!("{SQL} ORDER BY n.ArrivalTime DESC, n.rowid DESC LIMIT 100"))
+            .or_else(|_| conn.prepare(&format!("{SQL} ORDER BY n.rowid DESC LIMIT 100")))?;
+        let rows = stmt.query_map([], |r| {
+            let row: i64 = r.get(0)?;
+            let app: String = r.get(1)?;
             // Stored as a BLOB, but a TEXT one reads the same.
-            let payload = r.get_ref(1)?.as_bytes().map(<[u8]>::to_vec).unwrap_or_default();
-            Ok((app, payload))
+            let payload = r.get_ref(2)?.as_bytes().map(<[u8]>::to_vec).unwrap_or_default();
+            Ok((row, app, payload))
         })?;
         let mut out = Vec::new();
-        for row in rows {
-            let (app, payload) = row?;
-            if let Some(t) = toast(&app, &String::from_utf8_lossy(&payload)) {
-                out.push(t);
-            }
+        for r in rows {
+            let (row, app, payload) = r?;
+            let mut h = std::collections::hash_map::DefaultHasher::new();
+            std::hash::Hash::hash(&(row, &payload), &mut h);
+            out.push((std::hash::Hasher::finish(&h), toast(&app, &String::from_utf8_lossy(&payload))));
         }
-        Ok((max, out))
+        Ok(out)
     }
 }
 
@@ -262,6 +275,16 @@ mod tests {
         assert_eq!(app_name("Microsoft.Office.OUTLOOK.EXE.15"), "OUTLOOK");
         assert_eq!(app_name("Chrome"), "Chrome");
         assert_eq!(app_name(r"C:\Program Files\Slack\slack.exe"), "slack");
+    }
+
+    #[test]
+    fn new_and_updated_rows_are_fresh_oldest_first() {
+        let t = |s: &str| Some(Toast { app: "Chrome".into(), title: s.into(), body: String::new() });
+        let seen: std::collections::HashSet<u64> = [1, 2].into_iter().collect();
+        // Newest first: 4 is new, 3 is row 1 updated in place (a new key), 2 unchanged, 9 not a toast.
+        let rows = vec![(4, t("d")), (9, None), (3, t("a again")), (2, t("b"))];
+        assert_eq!(fresh(&seen, &rows), vec![t("a again").unwrap(), t("d").unwrap()]);
+        assert!(fresh(&rows.iter().map(|r| r.0).collect(), &rows).is_empty());
     }
 
     #[test]

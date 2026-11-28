@@ -2,6 +2,46 @@
   "about": "What's new, shown once in the island after Kohako updates itself (src/whats-new/). Every Windows and Linux release adds its entry here, in the 14 languages: 1 to 4 items, a short title and one line each, an icon from scripts/test-whats-new.py. python3 scripts/test-whats-new.py checks it.",
   "releases": [
     {
+      "version": "0.6.9",
+      "items": [
+        {
+          "icon": "bell",
+          "title": {
+            "en": "Every Chrome notification shows",
+            "zh-Hans": "每条 Chrome 通知都会显示",
+            "hi": "Chrome की हर सूचना दिखती है",
+            "es": "Se ven todas las notificaciones de Chrome",
+            "ar": "تظهر كل إشعارات Chrome",
+            "fr": "Chaque notification de Chrome s'affiche",
+            "bn": "Chrome-এর প্রতিটি বিজ্ঞপ্তি দেখায়",
+            "pt-BR": "Toda notificação do Chrome aparece",
+            "ru": "Видны все уведомления Chrome",
+            "id": "Setiap notifikasi Chrome tampil",
+            "de": "Jede Chrome-Benachrichtigung erscheint",
+            "tr": "Her Chrome bildirimi görünüyor",
+            "ko": "Chrome 알림이 모두 표시돼요",
+            "ja": "Chrome の通知がすべて表示される"
+          },
+          "detail": {
+            "en": "Not only the first: a site that replaces its notification shows each new one too.",
+            "zh-Hans": "不只第一条：网站替换旧通知时，每条新通知也会显示。",
+            "hi": "सिर्फ़ पहली नहीं: जो साइट अपनी सूचना बदलती है, उसकी हर नई सूचना भी दिखती है।",
+            "es": "No solo la primera: un sitio que reemplaza su notificación también muestra cada nueva.",
+            "ar": "ليس الأول فقط: الموقع الذي يستبدل إشعاره يظهر كل إشعار جديد أيضًا.",
+            "fr": "Pas seulement la première : un site qui remplace sa notification affiche aussi chaque nouvelle.",
+            "bn": "শুধু প্রথমটা নয়: যে সাইট নিজের বিজ্ঞপ্তি বদলায়, তার প্রতিটি নতুনটাও দেখায়।",
+            "pt-BR": "Não só a primeira: um site que troca a notificação anterior mostra cada nova também.",
+            "ru": "Не только первое: сайт, заменяющий своё уведомление, показывает и каждое новое.",
+            "id": "Bukan hanya yang pertama: situs yang mengganti notifikasinya juga menampilkan tiap yang baru.",
+            "de": "Nicht nur die erste: Eine Seite, die ihre Benachrichtigung ersetzt, zeigt auch jede neue.",
+            "tr": "Sadece ilki değil: bildirimini değiştiren bir site her yenisini de gösterir.",
+            "ko": "첫 알림만이 아니에요. 알림을 바꿔치기하는 사이트도 새 알림마다 표시돼요.",
+            "ja": "最初だけでなく、通知を置き換えるサイトの新しい通知も毎回表示されます。"
+          }
+        }
+      ]
+    },
+    {
       "version": "0.6.8",
       "items": [
         {
