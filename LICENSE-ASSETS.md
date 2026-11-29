@@ -22,7 +22,7 @@ Coucou for Android (`android/`) is part of Coucou and uses the name, Mochi, the 
 
 ## What you can't do without written permission
 
-- Publish or distribute an app, a fork or a derivative work under the name “Coucou” or “Mochi”, or with the Coucou icon, the Mochi character or the Coucou sounds — on the App Store, on GitHub releases, or anywhere else.
+- Publish or distribute an app, a fork or a derivative work under the name “Coucou” or “Mochi”, or with the Coucou icon, the Mochi character — on the App Store, on GitHub releases, or anywhere else.
 - Use any of these assets commercially, or in a way that suggests your project is Coucou or is made or endorsed by its author.
 
 If you fork Coucou to ship your own app, that's welcome under the MIT License: just give it **your own name, icon, character and sounds**.
