@@ -7,7 +7,6 @@ The [MIT License](LICENSE) covers the **source code** of Coucou. It does **not**
 - the names **“Coucou”** and **“Mochi”**;
 - the **Mochi character** — its design, look, expressions and animations as a character;
 - the **app icon** and **menu bar icon** (`windows/src-tauri/icons/`);
-- the **sounds** (`sounds/`);
 - the **images, GIFs and videos** in `docs/media/` and `design/`.
 - the copies of these assets anywhere else in this repository, such as the icon and the sounds in `android/app/src/main/res/` and `windows/`.
 
