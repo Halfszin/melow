@@ -2,6 +2,46 @@
   "about": "What's new, shown once in the island after Kohako updates itself (src/whats-new/). Every Windows and Linux release adds its entry here, in the 14 languages: 1 to 4 items, a short title and one line each, an icon from scripts/test-whats-new.py. python3 scripts/test-whats-new.py checks it.",
   "releases": [
     {
+      "version": "0.7.2",
+      "items": [
+        {
+          "icon": "bolt",
+          "title": {
+            "en": "Battery in the Performance tab",
+            "zh-Hans": "性能页显示电池",
+            "hi": "प्रदर्शन टैब में बैटरी",
+            "es": "La batería en Rendimiento",
+            "ar": "البطارية في تبويب الأداء",
+            "fr": "La batterie dans Performances",
+            "bn": "পারফরম্যান্স ট্যাবে ব্যাটারি",
+            "pt-BR": "Bateria na aba Desempenho",
+            "ru": "Батарея во вкладке",
+            "id": "Baterai di tab Kinerja",
+            "de": "Akku im Leistungs-Tab",
+            "tr": "Performans sekmesinde pil",
+            "ko": "성능 탭에 배터리",
+            "ja": "パフォーマンスにバッテリー"
+          },
+          "detail": {
+            "en": "Its percentage on a ring, and whether it is charging, on computers with a battery.",
+            "zh-Hans": "在有电池的电脑上，以圆环显示电量百分比和是否在充电。",
+            "hi": "बैटरी वाले कंप्यूटर पर घेरे में प्रतिशत और चार्ज हो रही है या नहीं।",
+            "es": "Su porcentaje en un anillo y si está cargando, en equipos con batería.",
+            "ar": "نسبتها على حلقة وهل تُشحن، في الأجهزة ذات البطارية.",
+            "fr": "Son pourcentage sur un anneau, et si elle charge, sur les ordinateurs à batterie.",
+            "bn": "ব্যাটারি থাকা কম্পিউটারে বৃত্তে শতাংশ আর চার্জ হচ্ছে কিনা।",
+            "pt-BR": "A porcentagem num anel e se está carregando, em computadores com bateria.",
+            "ru": "Процент на кольце и идёт ли зарядка — на компьютерах с батареей.",
+            "id": "Persentase di cincin dan status pengisian, di komputer berbaterai.",
+            "de": "Der Prozentwert als Ring und ob er lädt, an Geräten mit Akku.",
+            "tr": "Pilli bilgisayarlarda halka üzerinde yüzde ve şarj durumu.",
+            "ko": "배터리가 있는 컴퓨터에서 잔량 %와 충전 여부를 고리로.",
+            "ja": "バッテリー搭載機で、残量 % と充電中かをリングで表示。"
+          }
+        }
+      ]
+    },
+    {
       "version": "0.7.1",
       "items": [
         {

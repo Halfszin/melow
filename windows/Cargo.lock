@@ -2620,7 +2620,7 @@ dependencies = [
 
 [[package]]
 name = "kohako"
-version = "0.7.1"
+version = "0.7.2"
 dependencies = [
  "arboard",
  "cpal",
@@ -2659,7 +2659,7 @@ dependencies = [
 
 [[package]]
 name = "kohako-hook"
-version = "0.7.1"
+version = "0.7.2"
 dependencies = [
  "libc",
  "serde_json",

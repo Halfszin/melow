@@ -5,7 +5,7 @@
 import { h } from "./dom";
 import { washRGBA } from "../core/layout";
 import { State } from "../core/state";
-import { CPU_HOT } from "../core/closed";
+import { CPU_HOT, batteryColor } from "../core/closed";
 import type { ViewHost } from "./views";
 import { language, t } from "../i18n/i18n";
 
@@ -36,11 +36,11 @@ export function shortChipName(name: string): string {
 const color = (f: number) => (f < 0.6 ? "#34d399" : f < 0.85 ? "#f5a524" : "#f4505e");
 const GB = 1024 ** 3;
 
-function ring(f: number | null): string {
+function ring(f: number | null, stroke?: string): string {
   const r = 16, w = 3.6, s = (r + w) * 2, c = s / 2, len = 2 * Math.PI * r;
   const on = f == null ? 0 : len * Math.max(0, Math.min(1, f));
   return `<svg width="${s}" height="${s}" aria-hidden="true"><circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="${w}"/>`
-    + (f == null ? "" : `<circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="${color(f)}" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${on.toFixed(1)} ${len.toFixed(1)}" transform="rotate(-90 ${c} ${c})"/>`)
+    + (f == null ? "" : `<circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="${stroke ?? color(f)}" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${on.toFixed(1)} ${len.toFixed(1)}" transform="rotate(-90 ${c} ${c})"/>`)
     + "</svg>";
 }
 
@@ -53,11 +53,12 @@ function gauge() {
   let drawn = "";
   return {
     el,
-    set(f: number | null, v: string, l: string, s: string) {
-      const key = `${f?.toFixed(2)}|${v}|${l}|${s}`;
+    /** `stroke` overrides the usage colours (the battery: full is good, not bad). */
+    set(f: number | null, v: string, l: string, s: string, stroke?: string) {
+      const key = `${f?.toFixed(2)}|${v}|${l}|${s}|${stroke}`;
       if (key === drawn) return;
       drawn = key;
-      svg.innerHTML = ring(f);
+      svg.innerHTML = ring(f, stroke);
       value.textContent = v;
       label.textContent = l;
       sub.textContent = s;
@@ -67,8 +68,8 @@ function gauge() {
 }
 
 export function buildPerformance(): ViewHost {
-  const cpu = gauge(), gpu = gauge(), ram = gauge(), temp = gauge();
-  const grid = h("div", { class: "perf-grid" }, cpu.el, gpu.el, ram.el, temp.el);
+  const cpu = gauge(), gpu = gauge(), ram = gauge(), temp = gauge(), battery = gauge();
+  const grid = h("div", { class: "perf-grid" }, cpu.el, gpu.el, ram.el, temp.el, battery.el);
   const stack = h("div", { class: "stack" }, grid);
   stack.style.padding = "4px 14px 4px 104px";
   const card = h("div", { class: "card wash" }, stack);
@@ -84,10 +85,17 @@ export function buildPerformance(): ViewHost {
         for (const g of [cpu, gpu, ram, temp]) g.set(null, dash, "", t("Reading…"));
         return;
       }
-      // GPU and temperature only when this computer gives them; the rest share the room.
+      // GPU, temperature and battery only when this computer has them; the rest share the room.
+      const b = State.battery;
       gpu.el.style.display = s.gpu == null ? "none" : "";
       temp.el.style.display = s.cpuTemp == null ? "none" : "";
-      grid.style.gridTemplateColumns = `repeat(${2 + (s.gpu == null ? 0 : 1) + (s.cpuTemp == null ? 0 : 1)}, minmax(0, 1fr))`;
+      battery.el.style.display = b ? "" : "none";
+      const shown = 2 + (s.gpu == null ? 0 : 1) + (s.cpuTemp == null ? 0 : 1) + (b ? 1 : 0);
+      grid.style.gridTemplateColumns = `repeat(${shown}, minmax(0, 1fr))`;
+      if (b) {
+        const pct = Math.round(Math.max(0, Math.min(100, b.pct)));
+        battery.set(pct / 100, `${pct}%`, t("Battery"), b.charging ? t("Charging") : "", batteryColor(pct, b.charging));
+      }
       cpu.set(s.cpu / 100, `${Math.round(s.cpu)}%`, "CPU", shortChipName(s.cpuName));
       gpu.set(
         s.gpu == null ? null : s.gpu / 100,

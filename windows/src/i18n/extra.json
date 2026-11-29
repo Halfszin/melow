@@ -7698,6 +7698,36 @@
       "tr": "{total} GB'tan",
       "ko": "{total}GB 중",
       "ja": "{total} GB 中"
+    },
+    "Battery": {
+      "zh-Hans": "电池",
+      "hi": "बैटरी",
+      "es": "Batería",
+      "ar": "البطارية",
+      "fr": "Batterie",
+      "bn": "ব্যাটারি",
+      "pt-BR": "Bateria",
+      "ru": "Батарея",
+      "id": "Baterai",
+      "de": "Akku",
+      "tr": "Pil",
+      "ko": "배터리",
+      "ja": "バッテリー"
+    },
+    "Charging": {
+      "zh-Hans": "充电中",
+      "hi": "चार्ज हो रही है",
+      "es": "Cargando",
+      "ar": "قيد الشحن",
+      "fr": "En charge",
+      "bn": "চার্জ হচ্ছে",
+      "pt-BR": "Carregando",
+      "ru": "Заряжается",
+      "id": "Mengisi daya",
+      "de": "Lädt",
+      "tr": "Şarj oluyor",
+      "ko": "충전 중",
+      "ja": "充電中"
     }
   }
 }

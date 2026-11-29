@@ -1664,6 +1664,8 @@ export class Island {
       const read = () => {
         State.battery = { pct: b.level * 100, charging: b.charging };
         this.updateClosed();
+        // The Performance tab shows it too.
+        State.notify();
       };
       read();
       b.addEventListener("levelchange", read);
