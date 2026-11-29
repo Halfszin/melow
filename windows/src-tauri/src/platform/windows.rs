@@ -456,6 +456,14 @@ pub fn set_pointer_watch(_active: bool) {}
 /// `set_position` already places a Win32 window on the right display.
 pub fn pin_to_monitor(_win: &WebviewWindow, _x: i32, _y: i32) {}
 
+/// Whether the computer has a battery: a desktop PC has none, so the island
+/// shows no battery there (BatteryFlag 128 = no system battery, 255 = unknown).
+pub fn has_battery() -> bool {
+    use ::windows::Win32::System::Power::{GetSystemPowerStatus, SYSTEM_POWER_STATUS};
+    let mut s = SYSTEM_POWER_STATUS::default();
+    unsafe { GetSystemPowerStatus(&mut s) }.is_ok() && s.BatteryFlag != 128 && s.BatteryFlag != 255
+}
+
 /// A full-screen app has the screen: a game (exclusive or borderless), a
 /// full-screen video, a presentation. Game mode hides the island meanwhile.
 pub fn fullscreen_app() -> bool {

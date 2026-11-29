@@ -40,6 +40,8 @@ const KEY_STORE = navigator.userAgent.includes("Windows")
   : "Secret Service (GNOME Keyring, KWallet)";
 
 let settings: Settings = { ...DEFAULT_SETTINGS };
+/** False on a computer without a battery (a desktop PC): no battery options then. */
+let batteryPresent: boolean | null = null;
 let version = "";
 
 const windowRoot = document.getElementById("hub")!;
@@ -1155,15 +1157,17 @@ function generalSection(): HTMLElement {
       toggle(settings.showClock, (v) => { settings.showClock = v; void save(); }),
     ),
     h("div", { class: "hint", text: t("The date and the time in the middle of the island when it is compact.") }),
-    h("div", { class: "row" },
-      h("label", { text: t("Show battery in the island") }),
-      toggle(settings.showBattery, (v) => { settings.showBattery = v; void save(); }),
-    ),
-    h("div", { class: "hint", text: t("The battery stays in the closed island at the top of the screen: green above half, amber down to 20 %, red below; ringed or with a bolt while charging.") }),
-    h("div", { class: "row" },
-      h("label", { text: t("Battery style") }),
-      batteryStyleSelect(),
-    ),
+    ...(batteryPresent === false ? [] : [
+      h("div", { class: "row" },
+        h("label", { text: t("Show battery in the island") }),
+        toggle(settings.showBattery, (v) => { settings.showBattery = v; void save(); }),
+      ),
+      h("div", { class: "hint", text: t("The battery stays in the closed island at the top of the screen: green above half, amber down to 20 %, red below; ringed or with a bolt while charging.") }),
+      h("div", { class: "row" },
+        h("label", { text: t("Battery style") }),
+        batteryStyleSelect(),
+      ),
+    ]),
     ...(navigator.userAgent.includes("Windows") ? [
       h("div", { class: "row" },
         h("label", { text: t("Windows notifications in the island") }),
@@ -1566,6 +1570,7 @@ async function render() {
   const hasKey = (await Bridge.secretPresent("anthropic-api-key")) ?? false;
   const claudeRelay = !hasKey && ((await Bridge.claudeReady()) ?? false);
   const shortcutReport = await Bridge.shortcutsStatus();
+  batteryPresent = await Bridge.hasBattery();
 
   const keys = [
     "stripe-api-key", "github-token", "gitlab-url", "gitlab-token", "gitea-url", "gitea-token", "vercel-token",

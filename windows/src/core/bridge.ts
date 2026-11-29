@@ -416,6 +416,8 @@ export const Bridge = {
   ingestFile: (path: string) => callOrThrow<DroppedFile>("ingest_file", { path }),
   /** Only ever tells you whether a key exists — never its value. */
   secretPresent: (key: string) => call<boolean>("secret_present", { key }),
+  /** Whether the computer has a battery (a desktop PC has none). */
+  hasBattery: () => call<boolean>("has_battery"),
   /** Whether Claude can answer: the API key, or else the user's own Claude Code. */
   claudeReady: () => call<boolean>("claude_ready"),
   /** Settings → Chat → Your AI subscriptions: each switch and whether its tool is installed. */

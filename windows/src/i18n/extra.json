@@ -7684,21 +7684,6 @@
       "ko": "읽는 중…",
       "ja": "読み取り中…"
     },
-    "NVIDIA cards only": {
-      "zh-Hans": "仅限 NVIDIA 显卡",
-      "hi": "सिर्फ़ NVIDIA कार्ड",
-      "es": "Solo tarjetas NVIDIA",
-      "ar": "بطاقات NVIDIA فقط",
-      "fr": "Cartes NVIDIA seulement",
-      "bn": "শুধু NVIDIA কার্ড",
-      "pt-BR": "Só placas NVIDIA",
-      "ru": "Только карты NVIDIA",
-      "id": "Hanya kartu NVIDIA",
-      "de": "Nur NVIDIA-Karten",
-      "tr": "Yalnızca NVIDIA kartları",
-      "ko": "NVIDIA 카드만",
-      "ja": "NVIDIA カードのみ"
-    },
     "of {total} GB": {
       "zh-Hans": "共 {total} GB",
       "hi": "{total} GB में से",
@@ -7713,21 +7698,6 @@
       "tr": "{total} GB'tan",
       "ko": "{total}GB 중",
       "ja": "{total} GB 中"
-    },
-    "No readable sensor": {
-      "zh-Hans": "无可读传感器",
-      "hi": "पढ़ने योग्य सेंसर नहीं",
-      "es": "Sin sensor legible",
-      "ar": "لا مستشعر مقروء",
-      "fr": "Aucun capteur lisible",
-      "bn": "পড়ার মতো সেন্সর নেই",
-      "pt-BR": "Sem sensor legível",
-      "ru": "Нет доступного датчика",
-      "id": "Tak ada sensor terbaca",
-      "de": "Kein lesbarer Sensor",
-      "tr": "Okunabilir sensör yok",
-      "ko": "읽을 수 있는 센서 없음",
-      "ja": "読めるセンサーなし"
     }
   }
 }

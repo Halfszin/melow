@@ -1653,9 +1653,12 @@ export class Island {
   private batteryWatched = false;
 
   /** The battery, from the webview: read once, then on every change it reports. */
-  private watchBattery() {
+  private async watchBattery() {
     if (this.batteryWatched) return;
     this.batteryWatched = true;
+    // A desktop PC has no battery: nothing to show (null outside the app: ask the webview anyway).
+    const present = await Bridge.hasBattery();
+    if (present === false) return;
     const nav = navigator as Navigator & { getBattery?: () => Promise<{ level: number; charging: boolean; addEventListener(t: string, f: () => void): void }> };
     void nav.getBattery?.().then((b) => {
       const read = () => {
@@ -1699,7 +1702,7 @@ export class Island {
     State.notify();
     // ponytail: one timer for the life of the window; a minute is the clock's finest tick.
     this.clockTimer ??= window.setInterval(() => this.updateClock(), 10_000);
-    this.watchBattery();
+    void this.watchBattery();
   }
 
   get panelSize() {

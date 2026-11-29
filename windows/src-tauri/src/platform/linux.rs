@@ -651,6 +651,13 @@ fn start_pointer_watch() {
 /// multi-monitor Hyprland or Sway desktop the island wandered from one screen
 /// to the other every time it was remapped. A no-op for a regular window, which
 /// `set_position` already places.
+/// Whether the computer has a battery: one power supply of type "Battery".
+pub fn has_battery() -> bool {
+    std::fs::read_dir("/sys/class/power_supply").is_ok_and(|dir| {
+        dir.flatten().any(|e| std::fs::read_to_string(e.path().join("type")).is_ok_and(|t| t.trim() == "Battery"))
+    })
+}
+
 /// Game mode is Windows-only for now: no full-screen query here.
 pub fn fullscreen_app() -> bool {
     false

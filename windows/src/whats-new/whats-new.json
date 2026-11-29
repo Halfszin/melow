@@ -2,6 +2,46 @@
   "about": "What's new, shown once in the island after Kohako updates itself (src/whats-new/). Every Windows and Linux release adds its entry here, in the 14 languages: 1 to 4 items, a short title and one line each, an icon from scripts/test-whats-new.py. python3 scripts/test-whats-new.py checks it.",
   "releases": [
     {
+      "version": "0.7.1",
+      "items": [
+        {
+          "icon": "eye",
+          "title": {
+            "en": "Only what your PC can show",
+            "zh-Hans": "只显示电脑能提供的",
+            "hi": "सिर्फ़ वही जो आपका PC दिखा सके",
+            "es": "Solo lo que tu PC puede mostrar",
+            "ar": "فقط ما يستطيع جهازك عرضه",
+            "fr": "Seulement ce que ton PC peut montrer",
+            "bn": "শুধু যা আপনার PC দেখাতে পারে",
+            "pt-BR": "Só o que o seu PC consegue mostrar",
+            "ru": "Только то, что может показать ваш ПК",
+            "id": "Hanya yang bisa ditampilkan PC Anda",
+            "de": "Nur, was dein PC zeigen kann",
+            "tr": "Yalnızca PC'nizin gösterebildikleri",
+            "ko": "PC가 보여 줄 수 있는 것만",
+            "ja": "PC が表示できるものだけ"
+          },
+          "detail": {
+            "en": "No battery on a desktop PC; GPU and temperature appear only when they can be read.",
+            "zh-Hans": "台式机不显示电池；GPU 和温度只在能读取时显示。",
+            "hi": "डेस्कटॉप PC पर बैटरी नहीं; GPU और तापमान सिर्फ़ पढ़े जा सकने पर दिखते हैं।",
+            "es": "Sin batería en un PC de escritorio; GPU y temperatura solo si se pueden leer.",
+            "ar": "لا بطارية في الحاسوب المكتبي؛ تظهر الرسوميات والحرارة فقط عند إمكان قراءتها.",
+            "fr": "Pas de batterie sur un PC fixe ; GPU et température seulement s'ils sont lisibles.",
+            "bn": "ডেস্কটপ PC-তে ব্যাটারি নেই; GPU আর তাপমাত্রা শুধু পড়া গেলে দেখায়।",
+            "pt-BR": "Sem bateria em PC de mesa; GPU e temperatura só aparecem quando dá para ler.",
+            "ru": "Без батареи на настольном ПК; GPU и температура — только если их можно прочитать.",
+            "id": "Tanpa baterai di PC desktop; GPU dan suhu tampil hanya jika bisa dibaca.",
+            "de": "Kein Akku am Desktop-PC; GPU und Temperatur nur, wenn sie lesbar sind.",
+            "tr": "Masaüstü PC'de pil yok; GPU ve sıcaklık yalnızca okunabildiğinde görünür.",
+            "ko": "데스크톱 PC엔 배터리가 없고, GPU와 온도는 읽을 수 있을 때만 보여요.",
+            "ja": "デスクトップ PC ではバッテリーなし。GPU と温度は読めるときだけ表示。"
+          }
+        }
+      ]
+    },
+    {
       "version": "0.7.0",
       "items": [
         {

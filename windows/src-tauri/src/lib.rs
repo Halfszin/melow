@@ -614,6 +614,12 @@ fn ingest_file(path: String) -> Result<DroppedFile, String> {
     files::ingest(&path)
 }
 
+/// Whether there is a battery to show (a desktop PC has none).
+#[tauri::command]
+fn has_battery() -> bool {
+    platform::has_battery()
+}
+
 /// The island may only ask whether a key exists — never read it.
 #[tauri::command]
 fn secret_present(key: String) -> bool {
@@ -970,6 +976,7 @@ pub fn run() {
             chat_reset,
             ingest_file,
             secret_present,
+            has_battery,
             claude_ready,
             subscription_status,
             subscription_set,

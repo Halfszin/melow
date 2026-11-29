@@ -1,6 +1,6 @@
 // The Performance tab: CPU, GPU, RAM and temperature as four rings, from what
 // src-tauri/src/sysmon.rs sends every 3 s. Green up to 60 %, amber up to 85 %,
-// red above; a reading the computer doesn't give shows "—". Maru on the left.
+// red above. GPU and temperature show only when this computer gives them. Maru on the left.
 
 import { h } from "./dom";
 import { washRGBA } from "../core/layout";
@@ -84,12 +84,16 @@ export function buildPerformance(): ViewHost {
         for (const g of [cpu, gpu, ram, temp]) g.set(null, dash, "", t("Reading…"));
         return;
       }
+      // GPU and temperature only when this computer gives them; the rest share the room.
+      gpu.el.style.display = s.gpu == null ? "none" : "";
+      temp.el.style.display = s.cpuTemp == null ? "none" : "";
+      grid.style.gridTemplateColumns = `repeat(${2 + (s.gpu == null ? 0 : 1) + (s.cpuTemp == null ? 0 : 1)}, minmax(0, 1fr))`;
       cpu.set(s.cpu / 100, `${Math.round(s.cpu)}%`, "CPU", shortChipName(s.cpuName));
       gpu.set(
         s.gpu == null ? null : s.gpu / 100,
         s.gpu == null ? dash : `${Math.round(s.gpu)}%`,
         "GPU",
-        s.gpuName ? `${shortChipName(s.gpuName)}${s.gpuTemp != null ? ` · ${Math.round(s.gpuTemp)}°C` : ""}` : t("NVIDIA cards only"),
+        `${shortChipName(s.gpuName ?? "")}${s.gpuTemp != null ? ` · ${Math.round(s.gpuTemp)}°C` : ""}`,
       );
       const used = s.ramUsed / GB, total = s.ramTotal / GB;
       const gb = used.toLocaleString(language(), { maximumFractionDigits: 1, minimumFractionDigits: 1 });
@@ -98,7 +102,7 @@ export function buildPerformance(): ViewHost {
         s.cpuTemp == null ? null : s.cpuTemp / CPU_HOT,
         s.cpuTemp == null ? dash : `${Math.round(s.cpuTemp)}°C`,
         t("Temperature"),
-        s.cpuTemp == null ? t("No readable sensor") : "CPU",
+        "CPU",
       );
     },
   };
