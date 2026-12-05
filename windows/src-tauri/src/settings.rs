@@ -131,6 +131,8 @@ pub struct Settings {
     /// Game mode (Settings → General): the island hides while a full-screen app
     /// (a game, a video) has the screen, so the pointer never wakes it. On by default.
     pub game_mode: bool,
+    /// Game mode hides the island in every full-screen app (videos, slideshows), not only games. Off by default.
+    pub game_mode_all_fullscreen: bool,
     /// The battery level in the closed island (Settings → General). On by default.
     pub show_battery: bool,
     /// How the battery shows: "dot" or "ring". Kept as it comes, like `closed_island`:
@@ -212,6 +214,7 @@ impl Default for Settings {
             windows_notifications: false,
             compact_hide_delay: 5.0,
             game_mode: true,
+            game_mode_all_fullscreen: false,
             show_battery: true,
             battery_style: "dot".into(),
         }
@@ -521,6 +524,7 @@ mod tests {
   "windowsNotifications": true,
   "compactHideDelay": 12.0,
   "gameMode": false,
+  "gameModeAllFullscreen": true,
   "showBattery": false,
   "batteryStyle": "ring"
 }"##;
@@ -1059,6 +1063,7 @@ mod tests {
                 "windowsNotifications",
                 "compactHideDelay",
                 "gameMode",
+                "gameModeAllFullscreen",
                 "showBattery",
                 "batteryStyle",
             ]
