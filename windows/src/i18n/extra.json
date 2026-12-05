@@ -7549,21 +7549,6 @@
       "ko": "게임 모드",
       "ja": "ゲームモード"
     },
-    "While a game, a video or another app is full screen, the island hides and the pointer never opens it. It comes back when you leave full screen.": {
-      "zh-Hans": "游戏、视频或其他应用全屏时，岛会隐藏，指针不会把它打开。退出全屏后它会回来。",
-      "hi": "जब कोई गेम, वीडियो या दूसरा ऐप फ़ुल स्क्रीन हो, आइलैंड छिप जाता है और पॉइंटर उसे नहीं खोलता। फ़ुल स्क्रीन छोड़ने पर वह लौट आता है।",
-      "es": "Mientras un juego, un vídeo u otra app está a pantalla completa, la isla se oculta y el puntero no la abre. Vuelve al salir de la pantalla completa.",
-      "ar": "أثناء عرض لعبة أو فيديو أو تطبيق آخر بملء الشاشة، تختفي الجزيرة ولا يفتحها المؤشر. تعود عند الخروج من ملء الشاشة.",
-      "fr": "Quand un jeu, une vidéo ou une autre app est en plein écran, l'île se cache et le pointeur ne l'ouvre pas. Elle revient quand tu quittes le plein écran.",
-      "bn": "কোনো গেম, ভিডিও বা অন্য অ্যাপ ফুল স্ক্রিনে থাকলে আইল্যান্ড লুকিয়ে যায় আর পয়েন্টার সেটা খোলে না। ফুল স্ক্রিন ছাড়লে ফিরে আসে।",
-      "pt-BR": "Enquanto um jogo, um vídeo ou outro app está em tela cheia, a ilha se esconde e o mouse não a abre. Ela volta quando você sai da tela cheia.",
-      "ru": "Пока игра, видео или другое приложение во весь экран, остров скрыт и курсор его не открывает. Он вернётся, когда вы выйдете из полноэкранного режима.",
-      "id": "Saat game, video, atau aplikasi lain layar penuh, pulau disembunyikan dan penunjuk tidak membukanya. Pulau kembali saat keluar dari layar penuh.",
-      "de": "Solange ein Spiel, ein Video oder eine andere App im Vollbild läuft, versteckt sich die Insel und der Zeiger öffnet sie nicht. Sie kommt zurück, wenn du das Vollbild verlässt.",
-      "tr": "Bir oyun, video veya başka bir uygulama tam ekranken ada gizlenir ve imleç onu açmaz. Tam ekrandan çıkınca geri gelir.",
-      "ko": "게임, 동영상 등 다른 앱이 전체 화면일 때 아일랜드가 숨고 포인터로 열리지 않아요. 전체 화면을 나가면 돌아와요.",
-      "ja": "ゲームや動画などのアプリが全画面のあいだ、アイランドは隠れ、ポインターでも開きません。全画面を終えると戻ります。"
-    },
     "Show battery in the island": {
       "zh-Hans": "在岛上显示电池",
       "hi": "आइलैंड में बैटरी दिखाएँ",
@@ -7728,6 +7713,51 @@
       "tr": "Şarj oluyor",
       "ko": "충전 중",
       "ja": "充電中"
+    },
+    "While a game is full screen (Steam, Epic, Riot, Xbox and the others, or any exclusive full screen), the island hides and the pointer never opens it.": {
+      "zh-Hans": "游戏全屏时（Steam、Epic、Riot、Xbox 等，或任何独占全屏），岛会隐藏，指针不会打开它。",
+      "hi": "जब कोई गेम फ़ुल स्क्रीन हो (Steam, Epic, Riot, Xbox आदि, या कोई भी एक्सक्लूसिव फ़ुल स्क्रीन), आइलैंड छिप जाता है और पॉइंटर उसे नहीं खोलता।",
+      "es": "Mientras un juego está a pantalla completa (Steam, Epic, Riot, Xbox y los demás, o cualquier pantalla completa exclusiva), la isla se oculta y el puntero no la abre.",
+      "ar": "أثناء تشغيل لعبة بملء الشاشة (Steam وEpic وRiot وXbox وغيرها، أو أي ملء شاشة حصري)، تختفي الجزيرة ولا يفتحها المؤشر.",
+      "fr": "Quand un jeu est en plein écran (Steam, Epic, Riot, Xbox et les autres, ou tout plein écran exclusif), l'île se cache et le pointeur ne l'ouvre pas.",
+      "bn": "কোনো গেম ফুল স্ক্রিনে থাকলে (Steam, Epic, Riot, Xbox ইত্যাদি, বা যেকোনো এক্সক্লুসিভ ফুল স্ক্রিন) আইল্যান্ড লুকিয়ে যায় আর পয়েন্টার সেটা খোলে না।",
+      "pt-BR": "Enquanto um jogo está em tela cheia (Steam, Epic, Riot, Xbox e os outros, ou qualquer tela cheia exclusiva), a ilha se esconde e o mouse não a abre.",
+      "ru": "Пока игра во весь экран (Steam, Epic, Riot, Xbox и другие или любой эксклюзивный полноэкранный режим), остров скрыт и курсор его не открывает.",
+      "id": "Saat game layar penuh (Steam, Epic, Riot, Xbox, dan lainnya, atau layar penuh eksklusif apa pun), pulau disembunyikan dan penunjuk tak membukanya.",
+      "de": "Solange ein Spiel im Vollbild läuft (Steam, Epic, Riot, Xbox und andere oder exklusives Vollbild), versteckt sich die Insel und der Zeiger öffnet sie nicht.",
+      "tr": "Bir oyun tam ekranken (Steam, Epic, Riot, Xbox ve diğerleri ya da herhangi bir özel tam ekran) ada gizlenir ve imleç onu açmaz.",
+      "ko": "게임이 전체 화면일 때(Steam, Epic, Riot, Xbox 등 또는 모든 전용 전체 화면) 아일랜드가 숨고 포인터로 열리지 않아요.",
+      "ja": "ゲームが全画面のあいだ（Steam、Epic、Riot、Xbox など、または排他的全画面）、アイランドは隠れ、ポインターでも開きません。"
+    },
+    "Hide in every full screen": {
+      "zh-Hans": "在任何全屏时隐藏",
+      "hi": "हर फ़ुल स्क्रीन में छिपाएँ",
+      "es": "Ocultar en toda pantalla completa",
+      "ar": "الإخفاء في أي ملء شاشة",
+      "fr": "Cacher dans tout plein écran",
+      "bn": "যেকোনো ফুল স্ক্রিনে লুকান",
+      "pt-BR": "Esconder em qualquer tela cheia",
+      "ru": "Скрывать в любом полноэкранном режиме",
+      "id": "Sembunyikan di semua layar penuh",
+      "de": "In jedem Vollbild verstecken",
+      "tr": "Her tam ekranda gizle",
+      "ko": "모든 전체 화면에서 숨기기",
+      "ja": "すべての全画面で隠す"
+    },
+    "Also videos, slideshows and any other app in full screen, not only games.": {
+      "zh-Hans": "也包括视频、幻灯片和其他全屏应用，不只游戏。",
+      "hi": "सिर्फ़ गेम नहीं, वीडियो, स्लाइडशो और फ़ुल स्क्रीन में कोई भी दूसरा ऐप भी।",
+      "es": "También vídeos, presentaciones y cualquier otra app a pantalla completa, no solo juegos.",
+      "ar": "وأيضًا الفيديوهات والعروض التقديمية وأي تطبيق آخر بملء الشاشة، لا الألعاب فقط.",
+      "fr": "Aussi les vidéos, les diaporamas et toute autre app en plein écran, pas seulement les jeux.",
+      "bn": "শুধু গেম নয়, ভিডিও, স্লাইডশো আর ফুল স্ক্রিনে থাকা যেকোনো অ্যাপও।",
+      "pt-BR": "Também vídeos, apresentações e qualquer outro app em tela cheia, não só jogos.",
+      "ru": "Также видео, презентации и любые другие приложения во весь экран, а не только игры.",
+      "id": "Juga video, slide, dan aplikasi layar penuh lainnya, bukan hanya game.",
+      "de": "Auch Videos, Präsentationen und jede andere App im Vollbild, nicht nur Spiele.",
+      "tr": "Sadece oyunlar değil; videolar, slaytlar ve tam ekrandaki diğer uygulamalar da.",
+      "ko": "게임뿐 아니라 동영상, 슬라이드 등 전체 화면인 모든 앱에서도요.",
+      "ja": "ゲームだけでなく、動画やスライドなど全画面のほかのアプリでも。"
     }
   }
 }

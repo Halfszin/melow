@@ -466,12 +466,34 @@ pub fn has_battery() -> bool {
 
 /// A full-screen app has the screen: a game (exclusive or borderless), a
 /// full-screen video, a presentation. Game mode hides the island meanwhile.
-pub fn fullscreen_app() -> bool {
+/// (a game in exclusive full screen, any app in full screen: borderless, a video, a slideshow).
+pub fn fullscreen_state() -> (bool, bool) {
     use ::windows::Win32::UI::Shell::{
         SHQueryUserNotificationState, QUNS_BUSY, QUNS_PRESENTATION_MODE, QUNS_RUNNING_D3D_FULL_SCREEN,
     };
-    matches!(unsafe { SHQueryUserNotificationState() },
-        Ok(s) if s == QUNS_BUSY || s == QUNS_RUNNING_D3D_FULL_SCREEN || s == QUNS_PRESENTATION_MODE)
+    match unsafe { SHQueryUserNotificationState() } {
+        Ok(s) if s == QUNS_RUNNING_D3D_FULL_SCREEN => (true, true),
+        Ok(s) if s == QUNS_BUSY || s == QUNS_PRESENTATION_MODE => (false, true),
+        _ => (false, false),
+    }
+}
+
+/// The program behind the window in front: game mode tells a game from a video by where it lives.
+pub fn foreground_exe() -> Option<String> {
+    use ::windows::Win32::System::Threading::{QueryFullProcessImageNameW, PROCESS_NAME_WIN32};
+    unsafe {
+        let mut pid = 0u32;
+        GetWindowThreadProcessId(GetForegroundWindow(), Some(&mut pid as *mut u32));
+        if pid == 0 {
+            return None;
+        }
+        let process = OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, false, pid).ok()?;
+        let mut buf = [0u16; 1024];
+        let mut len = buf.len() as u32;
+        let named = QueryFullProcessImageNameW(process, PROCESS_NAME_WIN32, PWSTR(buf.as_mut_ptr()), &mut len);
+        let _ = CloseHandle(process);
+        named.is_ok().then(|| String::from_utf16_lossy(&buf[..len as usize]))
+    }
 }
 
 /// Hides or shows the island for game mode; coming back never takes the focus from the game.

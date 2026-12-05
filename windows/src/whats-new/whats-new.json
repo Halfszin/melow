@@ -2,6 +2,46 @@
   "about": "What's new, shown once in the island after Kohako updates itself (src/whats-new/). Every Windows and Linux release adds its entry here, in the 14 languages: 1 to 4 items, a short title and one line each, an icon from scripts/test-whats-new.py. python3 scripts/test-whats-new.py checks it.",
   "releases": [
     {
+      "version": "0.7.3",
+      "items": [
+        {
+          "icon": "keyboard",
+          "title": {
+            "en": "Game mode, only for games",
+            "zh-Hans": "游戏模式只针对游戏",
+            "hi": "गेम मोड, सिर्फ़ गेम के लिए",
+            "es": "Modo juego, solo para juegos",
+            "ar": "وضع الألعاب للألعاب فقط",
+            "fr": "Le mode jeu, seulement pour les jeux",
+            "bn": "গেম মোড, শুধু গেমের জন্য",
+            "pt-BR": "Modo jogo só em jogos",
+            "ru": "Игровой режим только для игр",
+            "id": "Mode game, hanya untuk game",
+            "de": "Spielmodus nur für Spiele",
+            "tr": "Oyun modu yalnızca oyunlarda",
+            "ko": "게임 모드는 게임에서만",
+            "ja": "ゲームモードはゲームだけ"
+          },
+          "detail": {
+            "en": "Videos and other full-screen apps keep the island; Settings → General can hide it there too.",
+            "zh-Hans": "视频和其他全屏应用会保留岛；也可在设置 → 通用中让它在那里隐藏。",
+            "hi": "वीडियो और दूसरे फ़ुल स्क्रीन ऐप में आइलैंड रहता है; सेटिंग्स → सामान्य से वहाँ भी छिपा सकते हैं।",
+            "es": "Vídeos y otras apps a pantalla completa mantienen la isla; en Ajustes → General también puede ocultarse.",
+            "ar": "تبقى الجزيرة مع الفيديوهات والتطبيقات الأخرى بملء الشاشة؛ ويمكن إخفاؤها من الإعدادات ← عام.",
+            "fr": "Les vidéos et autres apps en plein écran gardent l'île ; Réglages → Général peut la cacher aussi.",
+            "bn": "ভিডিও আর অন্য ফুল স্ক্রিন অ্যাপে আইল্যান্ড থাকে; সেটিংস → সাধারণ থেকে সেখানেও লুকানো যায়।",
+            "pt-BR": "Vídeos e outros apps em tela cheia mantêm a ilha; em Ajustes → Geral dá para esconder neles também.",
+            "ru": "В видео и других полноэкранных приложениях остров остаётся; в Настройках → Общие его можно скрыть.",
+            "id": "Video dan aplikasi layar penuh lain tetap menampilkan pulau; bisa disembunyikan di Pengaturan → Umum.",
+            "de": "Videos und andere Vollbild-Apps behalten die Insel; unter Einstellungen → Allgemein auch dort verstecken.",
+            "tr": "Videolar ve diğer tam ekran uygulamalar adayı korur; Ayarlar → Genel'den orada da gizlenebilir.",
+            "ko": "동영상 등 다른 전체 화면 앱에선 아일랜드가 남아요. 설정 → 일반에서 숨길 수도 있어요.",
+            "ja": "動画などほかの全画面アプリではアイランドを表示。設定 → 一般でそこでも隠せます。"
+          }
+        }
+      ]
+    },
+    {
       "version": "0.7.2",
       "items": [
         {

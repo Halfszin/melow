@@ -659,8 +659,12 @@ pub fn has_battery() -> bool {
 }
 
 /// Game mode is Windows-only for now: no full-screen query here.
-pub fn fullscreen_app() -> bool {
-    false
+pub fn fullscreen_state() -> (bool, bool) {
+    (false, false)
+}
+
+pub fn foreground_exe() -> Option<String> {
+    None
 }
 
 pub fn set_game_hidden(_win: &WebviewWindow, _hidden: bool) {}

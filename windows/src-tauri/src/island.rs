@@ -617,18 +617,33 @@ pub fn spawn_cursor_poll(app: AppHandle, gate: Arc<PollGate>) {
 /// Game mode (Settings → General) has hidden the island: a full-screen app has the screen.
 pub static GAME_HIDDEN: AtomicBool = AtomicBool::new(false);
 
-/// Game mode: once a second, hides the island while a full-screen app (a game,
-/// a video) has the screen, and brings it back after. Hidden, it takes no mouse.
+/// Where games live: the stores' libraries, and folders named "Games".
+pub fn is_game_path(path: &str) -> bool {
+    let p = path.replace('/', "\\").to_ascii_lowercase();
+    const MARKERS: [&str; 13] = [
+        "\\steamapps\\", "\\epic games\\", "\\riot games\\", "\\battle.net\\", "\\blizzard",
+        "\\ea games\\", "\\electronic arts\\", "\\ubisoft", "\\gog galaxy\\games\\", "\\gog games\\",
+        "\\xboxgames\\", "\\rockstar games\\", "\\games\\",
+    ];
+    MARKERS.iter().any(|m| p.contains(m))
+}
+
+/// Game mode: once a second, hides the island while a game has the screen (and,
+/// if the user asks, any full-screen app), and brings it back after.
 pub fn spawn_game_mode(app: AppHandle) {
     if !cfg!(windows) {
         return;
     }
     std::thread::spawn(move || loop {
         std::thread::sleep(Duration::from_secs(1));
-        let on = app
+        let (on, every) = app
             .try_state::<crate::Shared>()
-            .is_some_and(|s| s.settings.lock().is_ok_and(|s| s.game_mode));
-        let hide = on && platform::fullscreen_app();
+            .and_then(|s| s.settings.lock().ok().map(|s| (s.game_mode, s.game_mode_all_fullscreen)))
+            .unwrap_or((false, false));
+        let (exclusive, any) = if on { platform::fullscreen_state() } else { (false, false) };
+        // A game in exclusive full screen always; another full-screen app only when it is a
+        // game by where it lives, or when the user asked for every full screen (videos too).
+        let hide = exclusive || (any && (every || platform::foreground_exe().is_some_and(|p| is_game_path(&p))));
         if hide == GAME_HIDDEN.load(Ordering::Relaxed) {
             continue;
         }
@@ -693,5 +708,22 @@ pub fn refresh_click_through(app: &AppHandle, gate: &PollGate) {
 pub fn set_ignore_cursor(app: &AppHandle, ignore: bool) {
     if let Some(win) = window(app) {
         platform::set_click_through(&win, ignore);
+    }
+}
+
+#[cfg(test)]
+mod game_tests {
+    use super::*;
+
+    #[test]
+    fn games_are_told_from_other_full_screen_apps_by_where_they_live() {
+        assert!(is_game_path(r"C:\Program Files (x86)\Steam\steamapps\common\Hades\Hades.exe"));
+        assert!(is_game_path(r"D:\Epic Games\Fortnite\FortniteClient-Win64-Shipping.exe"));
+        assert!(is_game_path(r"C:\Riot Games\VALORANT\live\VALORANT.exe"));
+        assert!(is_game_path(r"C:\XboxGames\Forza Horizon 5\Content\ForzaHorizon5.exe"));
+        assert!(is_game_path(r"E:\Games\Celeste\Celeste.exe"));
+        assert!(!is_game_path(r"C:\Program Files\Google\Chrome\Application\chrome.exe"));
+        assert!(!is_game_path(r"C:\Program Files\VideoLAN\VLC\vlc.exe"));
+        assert!(!is_game_path(r"C:\Program Files\Microsoft Office\root\Office16\POWERPNT.EXE"));
     }
 }

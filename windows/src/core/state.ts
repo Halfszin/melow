@@ -116,6 +116,8 @@ export interface Settings {
   compactHideDelay: number;
   /** Windows only: the island hides while a full-screen app (a game, a video) has the screen. */
   gameMode: boolean;
+  /** Game mode hides the island in every full-screen app, not only games. */
+  gameModeAllFullscreen: boolean;
   /** The battery level in the closed island (every style but "hidden"). */
   showBattery: boolean;
   /** How the battery shows: "dot" (a coloured dot) or "ring" (an arc that empties). */
@@ -196,6 +198,7 @@ export const DEFAULT_SETTINGS: Settings = {
   windowsNotifications: false,
   compactHideDelay: 5,
   gameMode: true,
+  gameModeAllFullscreen: false,
   showBattery: true,
   batteryStyle: "dot",
   absenceInterval: 180,
