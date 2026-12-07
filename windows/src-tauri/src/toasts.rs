@@ -289,7 +289,7 @@ pub fn start(_app: tauri::AppHandle) {}
 
 #[cfg(windows)]
 mod read {
-    use super::{toast, Row};
+    use super::{payload_text, toast, Row};
     use rusqlite::{Connection, OpenFlags};
     use std::path::PathBuf;
 
