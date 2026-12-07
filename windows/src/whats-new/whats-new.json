@@ -1,6 +1,81 @@
 {
-  "about": "What's new, shown once in the island after Kohako updates itself (src/whats-new/). Every Windows and Linux release adds its entry here, in the 14 languages: 1 to 4 items, a short title and one line each, an icon from scripts/test-whats-new.py. python3 scripts/test-whats-new.py checks it.",
+  "about": "What's new, shown once in the island after Maru updates itself (src/whats-new/). Every Windows and Linux release adds its entry here, in the 14 languages: 1 to 4 items, a short title and one line each, an icon from scripts/test-whats-new.py. python3 scripts/test-whats-new.py checks it.",
   "releases": [
+    {
+      "version": "0.8.0",
+      "items": [
+        {
+          "icon": "heart",
+          "title": {
+            "en": "Kohako is now Maru",
+            "zh-Hans": "Kohako 现在叫 Maru",
+            "hi": "Kohako अब Maru है",
+            "es": "Kohako ahora es Maru",
+            "ar": "Kohako أصبح Maru",
+            "fr": "Kohako s'appelle désormais Maru",
+            "bn": "Kohako এখন Maru",
+            "pt-BR": "Kohako agora é Maru",
+            "ru": "Kohako теперь Maru",
+            "id": "Kohako kini bernama Maru",
+            "de": "Kohako heißt jetzt Maru",
+            "tr": "Kohako artık Maru",
+            "ko": "Kohako가 이제 Maru예요",
+            "ja": "Kohako は Maru に"
+          },
+          "detail": {
+            "en": "One short name for the app and the cat, who is white again.",
+            "zh-Hans": "应用和小猫用同一个短名字，小猫又变回白色。",
+            "hi": "ऐप और बिल्ली का एक ही छोटा नाम, और बिल्ली फिर से सफ़ेद है।",
+            "es": "Un nombre corto para la app y la gata, que vuelve a ser blanca.",
+            "ar": "اسم قصير واحد للتطبيق والقطة، التي عادت بيضاء.",
+            "fr": "Un seul nom court pour l'app et la chatte, redevenue blanche.",
+            "bn": "অ্যাপ আর বিড়ালের একটাই ছোট নাম, বিড়ালটা আবার সাদা।",
+            "pt-BR": "Um nome curto só para o app e a gatinha, que volta a ser branca.",
+            "ru": "Одно короткое имя для приложения и кошки, а кошка снова белая.",
+            "id": "Satu nama pendek untuk aplikasi dan kucingnya, yang kembali putih.",
+            "de": "Ein kurzer Name für App und Katze, die wieder weiß ist.",
+            "tr": "Uygulama ve kedi için tek kısa ad; kedi yine beyaz.",
+            "ko": "앱과 고양이가 같은 짧은 이름이 되고, 고양이는 다시 하얘졌어요.",
+            "ja": "アプリと猫が同じ短い名前に。猫はまた白に。"
+          }
+        },
+        {
+          "icon": "bell",
+          "title": {
+            "en": "WhatsApp app notifications",
+            "zh-Hans": "WhatsApp 应用通知",
+            "hi": "WhatsApp ऐप की सूचनाएँ",
+            "es": "Notificaciones de la app WhatsApp",
+            "ar": "إشعارات تطبيق WhatsApp",
+            "fr": "Notifications de l'app WhatsApp",
+            "bn": "WhatsApp অ্যাপের বিজ্ঞপ্তি",
+            "pt-BR": "Notificações do app WhatsApp",
+            "ru": "Уведомления приложения WhatsApp",
+            "id": "Notifikasi aplikasi WhatsApp",
+            "de": "Benachrichtigungen der WhatsApp-App",
+            "tr": "WhatsApp uygulaması bildirimleri",
+            "ko": "WhatsApp 앱 알림",
+            "ja": "WhatsApp アプリの通知"
+          },
+          "detail": {
+            "en": "The installed WhatsApp, and other Store apps, now reach the island too.",
+            "zh-Hans": "已安装的 WhatsApp 和其他商店应用的通知现在也会出现在岛上。",
+            "hi": "इंस्टॉल किया हुआ WhatsApp और दूसरे स्टोर ऐप भी अब आइलैंड तक पहुँचते हैं।",
+            "es": "El WhatsApp instalado y otras apps de la Store también llegan a la isla.",
+            "ar": "يصل WhatsApp المثبّت وتطبيقات المتجر الأخرى إلى الجزيرة الآن.",
+            "fr": "Le WhatsApp installé et les autres apps du Store arrivent aussi sur l'île.",
+            "bn": "ইনস্টল করা WhatsApp আর অন্য স্টোর অ্যাপও এখন আইল্যান্ডে আসে।",
+            "pt-BR": "O WhatsApp instalado e outros apps da Microsoft Store também chegam à ilha.",
+            "ru": "Установленный WhatsApp и другие приложения из Store теперь тоже доходят до острова.",
+            "id": "WhatsApp terpasang dan aplikasi Store lain kini juga sampai ke pulau.",
+            "de": "Das installierte WhatsApp und andere Store-Apps erreichen jetzt auch die Insel.",
+            "tr": "Kurulu WhatsApp ve diğer Store uygulamaları da artık adaya ulaşıyor.",
+            "ko": "설치한 WhatsApp과 다른 스토어 앱 알림도 이제 아일랜드에 와요.",
+            "ja": "インストール版 WhatsApp やほかのストアアプリもアイランドに届きます。"
+          }
+        }
+      ]
+    },
     {
       "version": "0.7.3",
       "items": [
@@ -1058,20 +1133,20 @@
             "ja": "スマホから Claude Code を開始"
           },
           "detail": {
-            "en": "With Kohako for Android 0.6.0. Off by default: Settings → Android phone.",
-            "zh-Hans": "需要 Kohako Android 0.6.0。默认关闭：设置 → Android 手机。",
-            "hi": "Kohako Android 0.6.0 के साथ। डिफ़ॉल्ट रूप से बंद: सेटिंग्स → Android फ़ोन।",
-            "es": "Con Kohako para Android 0.6.0. Desactivado por defecto: Ajustes → Teléfono Android.",
-            "ar": "مع Kohako لـ Android 0.6.0. متوقف افتراضيًا: الإعدادات ← هاتف Android.",
-            "fr": "Avec Kohako pour Android 0.6.0. Désactivé par défaut : Réglages → Téléphone Android.",
-            "bn": "Kohako Android 0.6.0 দিয়ে। ডিফল্টভাবে বন্ধ: সেটিংস → Android ফোন।",
-            "pt-BR": "Com o Kohako para Android 0.6.0. Desligado por padrão: Ajustes → Celular Android.",
-            "ru": "С Kohako для Android 0.6.0. По умолчанию выключено: Настройки → Телефон Android.",
-            "id": "Dengan Kohako untuk Android 0.6.0. Mati secara bawaan: Pengaturan → Ponsel Android.",
-            "de": "Mit Kohako für Android 0.6.0. Standardmäßig aus: Einstellungen → Android-Telefon.",
-            "tr": "Android için Kohako 0.6.0 ile. Varsayılan olarak kapalı: Ayarlar → Android telefon.",
-            "ko": "Android용 Kohako 0.6.0과 함께. 기본값은 꺼짐: 설정 → Android 휴대폰.",
-            "ja": "Android 版 Kohako 0.6.0 で。初期設定はオフ：設定 → Android スマートフォン。"
+            "en": "With Maru for Android 0.6.0. Off by default: Settings → Android phone.",
+            "zh-Hans": "需要 Maru Android 0.6.0。默认关闭：设置 → Android 手机。",
+            "hi": "Maru Android 0.6.0 के साथ। डिफ़ॉल्ट रूप से बंद: सेटिंग्स → Android फ़ोन।",
+            "es": "Con Maru para Android 0.6.0. Desactivado por defecto: Ajustes → Teléfono Android.",
+            "ar": "مع Maru لـ Android 0.6.0. متوقف افتراضيًا: الإعدادات ← هاتف Android.",
+            "fr": "Avec Maru pour Android 0.6.0. Désactivé par défaut : Réglages → Téléphone Android.",
+            "bn": "Maru Android 0.6.0 দিয়ে। ডিফল্টভাবে বন্ধ: সেটিংস → Android ফোন।",
+            "pt-BR": "Com o Maru para Android 0.6.0. Desligado por padrão: Ajustes → Celular Android.",
+            "ru": "С Maru для Android 0.6.0. По умолчанию выключено: Настройки → Телефон Android.",
+            "id": "Dengan Maru untuk Android 0.6.0. Mati secara bawaan: Pengaturan → Ponsel Android.",
+            "de": "Mit Maru für Android 0.6.0. Standardmäßig aus: Einstellungen → Android-Telefon.",
+            "tr": "Android için Maru 0.6.0 ile. Varsayılan olarak kapalı: Ayarlar → Android telefon.",
+            "ko": "Android용 Maru 0.6.0과 함께. 기본값은 꺼짐: 설정 → Android 휴대폰.",
+            "ja": "Android 版 Maru 0.6.0 で。初期設定はオフ：設定 → Android スマートフォン。"
           }
         }
       ]
@@ -1098,20 +1173,20 @@
             "ja": "アイランドが画面に残る"
           },
           "detail": {
-            "en": "Closed, it keeps Maru or the time at the top of the screen. Hover it to bring Kohako back.",
-            "zh-Hans": "关闭后，屏幕顶部仍显示 Maru 或时间。将指针移上去即可唤回 Kohako。",
-            "hi": "बंद होने पर ऊपर Maru या समय दिखता रहता है। Kohako लौटाने के लिए पॉइंटर रखें।",
-            "es": "Cerrada, muestra a Maru o la hora arriba. Pasa el puntero para recuperar Kohako.",
-            "ar": "عند الإغلاق يبقى Maru أو الوقت أعلى الشاشة. مرّر المؤشر لإعادة Kohako.",
-            "fr": "Fermée, elle garde Maru ou l'heure en haut de l'écran. Survolez-la pour retrouver Kohako.",
-            "bn": "বন্ধ হলেও উপরে Maru বা সময় থাকে। Kohako ফেরাতে পয়েন্টার রাখুন।",
-            "pt-BR": "Fechada, mostra o Maru ou a hora no topo. Passe o ponteiro para trazer o Kohako.",
-            "ru": "Закрытый, он показывает Maru или время вверху. Наведите указатель, чтобы вернуть Kohako.",
-            "id": "Saat ditutup, Maru atau jam tetap di atas. Arahkan penunjuk untuk memunculkan Kohako.",
-            "de": "Geschlossen zeigt sie oben Maru oder die Uhrzeit. Zeiger darüber holt Kohako zurück.",
-            "tr": "Kapalıyken üstte Maru ya da saat kalır. Kohako'yu geri getirmek için üzerine gelin.",
-            "ko": "닫혀도 화면 위에 Maru나 시간이 남아요. 포인터를 올리면 Kohako가 돌아와요.",
-            "ja": "閉じても上部に Maru か時刻が残ります。ポインタを乗せると Kohako が戻ります。"
+            "en": "Closed, it keeps Maru or the time at the top of the screen. Hover it to bring Maru back.",
+            "zh-Hans": "关闭后，屏幕顶部仍显示 Maru 或时间。将指针移上去即可唤回 Maru。",
+            "hi": "बंद होने पर ऊपर Maru या समय दिखता रहता है। Maru लौटाने के लिए पॉइंटर रखें।",
+            "es": "Cerrada, muestra a Maru o la hora arriba. Pasa el puntero para recuperar Maru.",
+            "ar": "عند الإغلاق يبقى Maru أو الوقت أعلى الشاشة. مرّر المؤشر لإعادة Maru.",
+            "fr": "Fermée, elle garde Maru ou l'heure en haut de l'écran. Survolez-la pour retrouver Maru.",
+            "bn": "বন্ধ হলেও উপরে Maru বা সময় থাকে। Maru ফেরাতে পয়েন্টার রাখুন।",
+            "pt-BR": "Fechada, mostra o Maru ou a hora no topo. Passe o ponteiro para trazer o Maru.",
+            "ru": "Закрытый, он показывает Maru или время вверху. Наведите указатель, чтобы вернуть Maru.",
+            "id": "Saat ditutup, Maru atau jam tetap di atas. Arahkan penunjuk untuk memunculkan Maru.",
+            "de": "Geschlossen zeigt sie oben Maru oder die Uhrzeit. Zeiger darüber holt Maru zurück.",
+            "tr": "Kapalıyken üstte Maru ya da saat kalır. Maru'yu geri getirmek için üzerine gelin.",
+            "ko": "닫혀도 화면 위에 Maru나 시간이 남아요. 포인터를 올리면 Maru가 돌아와요.",
+            "ja": "閉じても上部に Maru か時刻が残ります。ポインタを乗せると Maru が戻ります。"
           }
         },
         {
@@ -1203,20 +1278,20 @@
             "ja": "話している間は静かに"
           },
           "detail": {
-            "en": "On Windows, videos, music and calls go quiet while Kohako listens, then come back.",
-            "zh-Hans": "在 Windows 上，Kohako 聆听时视频、音乐和通话会静音，之后恢复。",
-            "hi": "Windows पर Kohako के सुनते समय वीडियो, संगीत और कॉल शांत होकर फिर लौट आते हैं।",
-            "es": "En Windows, vídeos, música y llamadas se callan mientras Kohako escucha y luego vuelven.",
-            "ar": "على Windows تصمت الفيديوهات والموسيقى والمكالمات أثناء استماع Kohako ثم تعود.",
-            "fr": "Sur Windows, vidéos, musique et appels se taisent pendant que Kohako écoute, puis reviennent.",
-            "bn": "Windows-এ Kohako শোনার সময় ভিডিও, গান ও কল চুপ থাকে, পরে ফিরে আসে।",
-            "pt-BR": "No Windows, vídeos, música e chamadas silenciam enquanto o Kohako ouve e depois voltam.",
-            "ru": "В Windows видео, музыка и звонки затихают, пока Kohako слушает, а потом возвращаются.",
-            "id": "Di Windows, video, musik, dan panggilan senyap saat Kohako mendengar, lalu kembali.",
-            "de": "Unter Windows verstummen Videos, Musik und Anrufe, während Kohako zuhört.",
-            "tr": "Windows'ta Kohako dinlerken videolar, müzik ve aramalar susar, sonra geri gelir.",
-            "ko": "Windows에서 Kohako가 듣는 동안 영상·음악·통화가 조용해졌다가 돌아와요.",
-            "ja": "Windows では Kohako が聞く間、動画・音楽・通話が静かになり、その後戻ります。"
+            "en": "On Windows, videos, music and calls go quiet while Maru listens, then come back.",
+            "zh-Hans": "在 Windows 上，Maru 聆听时视频、音乐和通话会静音，之后恢复。",
+            "hi": "Windows पर Maru के सुनते समय वीडियो, संगीत और कॉल शांत होकर फिर लौट आते हैं।",
+            "es": "En Windows, vídeos, música y llamadas se callan mientras Maru escucha y luego vuelven.",
+            "ar": "على Windows تصمت الفيديوهات والموسيقى والمكالمات أثناء استماع Maru ثم تعود.",
+            "fr": "Sur Windows, vidéos, musique et appels se taisent pendant que Maru écoute, puis reviennent.",
+            "bn": "Windows-এ Maru শোনার সময় ভিডিও, গান ও কল চুপ থাকে, পরে ফিরে আসে।",
+            "pt-BR": "No Windows, vídeos, música e chamadas silenciam enquanto o Maru ouve e depois voltam.",
+            "ru": "В Windows видео, музыка и звонки затихают, пока Maru слушает, а потом возвращаются.",
+            "id": "Di Windows, video, musik, dan panggilan senyap saat Maru mendengar, lalu kembali.",
+            "de": "Unter Windows verstummen Videos, Musik und Anrufe, während Maru zuhört.",
+            "tr": "Windows'ta Maru dinlerken videolar, müzik ve aramalar susar, sonra geri gelir.",
+            "ko": "Windows에서 Maru가 듣는 동안 영상·음악·통화가 조용해졌다가 돌아와요.",
+            "ja": "Windows では Maru が聞く間、動画・音楽・通話が静かになり、その後戻ります。"
           }
         }
       ]
@@ -1423,20 +1498,20 @@
             "ja": "設定を検索"
           },
           "detail": {
-            "en": "Type in the Kohako window's sidebar to find any setting.",
-            "zh-Hans": "在 Kohako 窗口的侧边栏输入，即可找到任何设置。",
-            "hi": "कोई भी सेटिंग ढूँढने के लिए Kohako विंडो की साइडबार में टाइप करें।",
-            "es": "Escribe en la barra lateral de la ventana de Kohako para encontrar cualquier ajuste.",
-            "ar": "اكتب في الشريط الجانبي لنافذة Kohako لتجد أي إعداد.",
-            "fr": "Tape dans la barre latérale de la fenêtre Kohako pour trouver n'importe quel réglage.",
-            "bn": "যেকোনো সেটিং খুঁজতে Kohako উইন্ডোর সাইডবারে টাইপ করুন।",
-            "pt-BR": "Digite na barra lateral da janela do Kohako para achar qualquer ajuste.",
-            "ru": "Начните печатать в боковой панели окна Kohako, чтобы найти любую настройку.",
-            "id": "Ketik di bilah samping jendela Kohako untuk menemukan pengaturan apa pun.",
-            "de": "Tippe in der Seitenleiste des Kohako-Fensters, um jede Einstellung zu finden.",
-            "tr": "Herhangi bir ayarı bulmak için Kohako penceresinin kenar çubuğuna yazın.",
-            "ko": "Kohako 창의 사이드바에 입력해 원하는 설정을 찾으세요.",
-            "ja": "Kohako ウインドウのサイドバーに入力して、どの設定もすぐ見つかります。"
+            "en": "Type in the Maru window's sidebar to find any setting.",
+            "zh-Hans": "在 Maru 窗口的侧边栏输入，即可找到任何设置。",
+            "hi": "कोई भी सेटिंग ढूँढने के लिए Maru विंडो की साइडबार में टाइप करें।",
+            "es": "Escribe en la barra lateral de la ventana de Maru para encontrar cualquier ajuste.",
+            "ar": "اكتب في الشريط الجانبي لنافذة Maru لتجد أي إعداد.",
+            "fr": "Tape dans la barre latérale de la fenêtre Maru pour trouver n'importe quel réglage.",
+            "bn": "যেকোনো সেটিং খুঁজতে Maru উইন্ডোর সাইডবারে টাইপ করুন।",
+            "pt-BR": "Digite na barra lateral da janela do Maru para achar qualquer ajuste.",
+            "ru": "Начните печатать в боковой панели окна Maru, чтобы найти любую настройку.",
+            "id": "Ketik di bilah samping jendela Maru untuk menemukan pengaturan apa pun.",
+            "de": "Tippe in der Seitenleiste des Maru-Fensters, um jede Einstellung zu finden.",
+            "tr": "Herhangi bir ayarı bulmak için Maru penceresinin kenar çubuğuna yazın.",
+            "ko": "Maru 창의 사이드바에 입력해 원하는 설정을 찾으세요.",
+            "ja": "Maru ウインドウのサイドバーに入力して、どの設定もすぐ見つかります。"
           }
         }
       ]
@@ -1498,20 +1573,20 @@
             "ja": "韓国語と日本語"
           },
           "detail": {
-            "en": "Kohako now speaks 14 languages. Korean thanks to @lovyestar.",
-            "zh-Hans": "Kohako 现在支持 14 种语言。韩语由 @lovyestar 贡献。",
-            "hi": "Kohako अब 14 भाषाएँ बोलता है। कोरियाई @lovyestar की बदौलत।",
-            "es": "Kohako ya habla 14 idiomas. El coreano gracias a @lovyestar.",
-            "ar": "يتحدث Kohako الآن 14 لغة. الكورية بفضل @lovyestar.",
-            "fr": "Kohako parle maintenant 14 langues. Le coréen grâce à @lovyestar.",
-            "bn": "Kohako এখন 14টি ভাষায় কথা বলে। কোরিয়ান @lovyestar-এর সৌজন্যে।",
-            "pt-BR": "O Kohako agora fala 14 idiomas. O coreano graças a @lovyestar.",
-            "ru": "Kohako теперь говорит на 14 языках. Корейский — благодаря @lovyestar.",
-            "id": "Kohako kini berbicara 14 bahasa. Bahasa Korea berkat @lovyestar.",
-            "de": "Kohako spricht jetzt 14 Sprachen. Koreanisch dank @lovyestar.",
-            "tr": "Kohako artık 14 dil konuşuyor. Korece @lovyestar sayesinde.",
-            "ko": "Kohako가 이제 14개 언어를 지원합니다. 한국어는 @lovyestar 덕분이에요.",
-            "ja": "Kohako は 14 言語に対応しました。韓国語は @lovyestar のおかげです。"
+            "en": "Maru now speaks 14 languages. Korean thanks to @lovyestar.",
+            "zh-Hans": "Maru 现在支持 14 种语言。韩语由 @lovyestar 贡献。",
+            "hi": "Maru अब 14 भाषाएँ बोलता है। कोरियाई @lovyestar की बदौलत।",
+            "es": "Maru ya habla 14 idiomas. El coreano gracias a @lovyestar.",
+            "ar": "يتحدث Maru الآن 14 لغة. الكورية بفضل @lovyestar.",
+            "fr": "Maru parle maintenant 14 langues. Le coréen grâce à @lovyestar.",
+            "bn": "Maru এখন 14টি ভাষায় কথা বলে। কোরিয়ান @lovyestar-এর সৌজন্যে।",
+            "pt-BR": "O Maru agora fala 14 idiomas. O coreano graças a @lovyestar.",
+            "ru": "Maru теперь говорит на 14 языках. Корейский — благодаря @lovyestar.",
+            "id": "Maru kini berbicara 14 bahasa. Bahasa Korea berkat @lovyestar.",
+            "de": "Maru spricht jetzt 14 Sprachen. Koreanisch dank @lovyestar.",
+            "tr": "Maru artık 14 dil konuşuyor. Korece @lovyestar sayesinde.",
+            "ko": "Maru가 이제 14개 언어를 지원합니다. 한국어는 @lovyestar 덕분이에요.",
+            "ja": "Maru は 14 言語に対応しました。韓国語は @lovyestar のおかげです。"
           }
         }
       ]
@@ -1562,19 +1637,19 @@
         {
           "icon": "shield",
           "title": {
-            "en": "Kohako keeps listening",
-            "zh-Hans": "Kohako 始终在线",
-            "hi": "Kohako हमेशा सुनता रहे",
-            "es": "Kohako sigue escuchando",
-            "ar": "Kohako يبقى منصتًا",
-            "fr": "Kohako reste à l’écoute",
-            "bn": "Kohako সবসময় শোনে",
-            "pt-BR": "O Kohako continua ouvindo",
-            "ru": "Kohako всегда на связи",
-            "id": "Kohako terus mendengarkan",
-            "de": "Kohako hört weiter zu",
-            "tr": "Kohako dinlemeye devam eder",
-            "ja": "Kohako は聞き続けます"
+            "en": "Maru keeps listening",
+            "zh-Hans": "Maru 始终在线",
+            "hi": "Maru हमेशा सुनता रहे",
+            "es": "Maru sigue escuchando",
+            "ar": "Maru يبقى منصتًا",
+            "fr": "Maru reste à l’écoute",
+            "bn": "Maru সবসময় শোনে",
+            "pt-BR": "O Maru continua ouvindo",
+            "ru": "Maru всегда на связи",
+            "id": "Maru terus mendengarkan",
+            "de": "Maru hört weiter zu",
+            "tr": "Maru dinlemeye devam eder",
+            "ja": "Maru は聞き続けます"
           },
           "detail": {
             "en": "One failed connection no longer cuts Claude Code off, and a card goes once the terminal takes over.",
@@ -1684,20 +1759,20 @@
             "ja": "1 クリックで設定"
           },
           "detail": {
-            "en": "Kohako installs the gateway, checks it and shows the QR code to scan.",
-            "zh-Hans": "Kohako 安装网关、进行校验，并显示要扫描的二维码。",
-            "hi": "Kohako गेटवे इंस्टॉल करता है, जाँचता है और स्कैन के लिए QR कोड दिखाता है।",
-            "es": "Kohako instala la pasarela, la comprueba y muestra el código QR.",
-            "ar": "يثبّت Kohako البوابة ويتحقق منها ويعرض رمز QR للمسح.",
-            "fr": "Kohako installe la passerelle, la vérifie et affiche le QR code à scanner.",
-            "bn": "Kohako গেটওয়ে ইনস্টল করে, যাচাই করে, তারপর স্ক্যানের QR কোড দেখায়।",
-            "pt-BR": "O Kohako instala o gateway, verifica e mostra o QR code para escanear.",
-            "ru": "Kohako ставит шлюз, проверяет его и показывает QR-код.",
-            "id": "Kohako memasang gateway, memeriksanya, dan menampilkan kode QR.",
-            "de": "Kohako installiert das Gateway, prüft es und zeigt den QR-Code.",
-            "tr": "Kohako ağ geçidini kurar, doğrular ve taranacak QR kodunu gösterir.",
-            "ko": "Kohako가 게이트웨이를 설치하고 확인한 다음, 스캔할 QR 코드까지 보여 줘요.",
-            "ja": "Kohako がゲートウェイをインストールして確認し、読み取る QR コードを表示します。"
+            "en": "Maru installs the gateway, checks it and shows the QR code to scan.",
+            "zh-Hans": "Maru 安装网关、进行校验，并显示要扫描的二维码。",
+            "hi": "Maru गेटवे इंस्टॉल करता है, जाँचता है और स्कैन के लिए QR कोड दिखाता है।",
+            "es": "Maru instala la pasarela, la comprueba y muestra el código QR.",
+            "ar": "يثبّت Maru البوابة ويتحقق منها ويعرض رمز QR للمسح.",
+            "fr": "Maru installe la passerelle, la vérifie et affiche le QR code à scanner.",
+            "bn": "Maru গেটওয়ে ইনস্টল করে, যাচাই করে, তারপর স্ক্যানের QR কোড দেখায়।",
+            "pt-BR": "O Maru instala o gateway, verifica e mostra o QR code para escanear.",
+            "ru": "Maru ставит шлюз, проверяет его и показывает QR-код.",
+            "id": "Maru memasang gateway, memeriksanya, dan menampilkan kode QR.",
+            "de": "Maru installiert das Gateway, prüft es und zeigt den QR-Code.",
+            "tr": "Maru ağ geçidini kurar, doğrular ve taranacak QR kodunu gösterir.",
+            "ko": "Maru가 게이트웨이를 설치하고 확인한 다음, 스캔할 QR 코드까지 보여 줘요.",
+            "ja": "Maru がゲートウェイをインストールして確認し、読み取る QR コードを表示します。"
           }
         },
         {
@@ -1719,20 +1794,20 @@
             "ja": "何もパソコンの外に出ません"
           },
           "detail": {
-            "en": "Messages stay in memory and are gone when Kohako quits.",
-            "zh-Hans": "消息只保存在内存中，退出 Kohako 后即消失。",
-            "hi": "संदेश सिर्फ़ मेमोरी में रहते हैं और Kohako बंद होते ही मिट जाते हैं।",
-            "es": "Los mensajes quedan en memoria y se borran al cerrar Kohako.",
-            "ar": "تبقى الرسائل في الذاكرة وتُمحى عند إغلاق Kohako.",
-            "fr": "Les messages restent en mémoire et disparaissent quand Kohako quitte.",
-            "bn": "বার্তা শুধু মেমোরিতে থাকে, Kohako বন্ধ হলেই মুছে যায়।",
-            "pt-BR": "As mensagens ficam na memória e somem quando o Kohako fecha.",
-            "ru": "Сообщения хранятся только в памяти и исчезают при выходе из Kohako.",
-            "id": "Pesan hanya di memori dan hilang saat Kohako ditutup.",
-            "de": "Nachrichten bleiben im Speicher und sind weg, wenn Kohako beendet wird.",
-            "tr": "Mesajlar bellekte kalır, Kohako kapanınca silinir.",
-            "ko": "메시지는 메모리에만 남고, Kohako를 끄면 사라져요.",
-            "ja": "メッセージはメモリ上にだけあり、Kohako を終了すると消えます。"
+            "en": "Messages stay in memory and are gone when Maru quits.",
+            "zh-Hans": "消息只保存在内存中，退出 Maru 后即消失。",
+            "hi": "संदेश सिर्फ़ मेमोरी में रहते हैं और Maru बंद होते ही मिट जाते हैं।",
+            "es": "Los mensajes quedan en memoria y se borran al cerrar Maru.",
+            "ar": "تبقى الرسائل في الذاكرة وتُمحى عند إغلاق Maru.",
+            "fr": "Les messages restent en mémoire et disparaissent quand Maru quitte.",
+            "bn": "বার্তা শুধু মেমোরিতে থাকে, Maru বন্ধ হলেই মুছে যায়।",
+            "pt-BR": "As mensagens ficam na memória e somem quando o Maru fecha.",
+            "ru": "Сообщения хранятся только в памяти и исчезают при выходе из Maru.",
+            "id": "Pesan hanya di memori dan hilang saat Maru ditutup.",
+            "de": "Nachrichten bleiben im Speicher und sind weg, wenn Maru beendet wird.",
+            "tr": "Mesajlar bellekte kalır, Maru kapanınca silinir.",
+            "ko": "메시지는 메모리에만 남고, Maru를 끄면 사라져요.",
+            "ja": "メッセージはメモリ上にだけあり、Maru を終了すると消えます。"
           }
         }
       ]
@@ -1794,20 +1869,20 @@
             "ja": "新機能をここで"
           },
           "detail": {
-            "en": "After each update: what it brings, then your Kohako so far.",
-            "fr": "Après chaque mise à jour : ce qu’elle apporte, puis ton Kohako jusqu’ici.",
-            "es": "Tras cada actualización: lo que trae y luego tu Kohako hasta ahora.",
-            "pt-BR": "Após cada atualização: o que ela traz e depois seu Kohako até agora.",
-            "ru": "После каждого обновления — что нового, а затем ваш Kohako на сегодня.",
-            "zh-Hans": "每次更新后：先看新内容，再看你的 Kohako 至今。",
-            "hi": "हर अपडेट के बाद: उसमें क्या नया है, फिर अब तक आपका Kohako।",
-            "ar": "بعد كل تحديث: ما الجديد فيه، ثم Kohako الخاص بك حتى الآن.",
-            "bn": "প্রতিটি আপডেটের পর: কী নতুন, তারপর এ পর্যন্ত আপনার Kohako।",
-            "id": "Setelah tiap pembaruan: isinya, lalu Kohako-mu sejauh ini.",
-            "de": "Nach jedem Update: was es bringt, dann dein Kohako bisher.",
-            "tr": "Her güncellemeden sonra: getirdikleri, ardından şimdiye kadar Kohako’n.",
-            "ko": "업데이트할 때마다 새로 뭐가 생겼는지 보여 주고, 지금까지의 Kohako도 알려 줘요.",
-            "ja": "アップデートのたびに、新しい内容とこれまでのあなたの Kohako を表示します。"
+            "en": "After each update: what it brings, then your Maru so far.",
+            "fr": "Après chaque mise à jour : ce qu’elle apporte, puis ton Maru jusqu’ici.",
+            "es": "Tras cada actualización: lo que trae y luego tu Maru hasta ahora.",
+            "pt-BR": "Após cada atualização: o que ela traz e depois seu Maru até agora.",
+            "ru": "После каждого обновления — что нового, а затем ваш Maru на сегодня.",
+            "zh-Hans": "每次更新后：先看新内容，再看你的 Maru 至今。",
+            "hi": "हर अपडेट के बाद: उसमें क्या नया है, फिर अब तक आपका Maru।",
+            "ar": "بعد كل تحديث: ما الجديد فيه، ثم Maru الخاص بك حتى الآن.",
+            "bn": "প্রতিটি আপডেটের পর: কী নতুন, তারপর এ পর্যন্ত আপনার Maru।",
+            "id": "Setelah tiap pembaruan: isinya, lalu Maru-mu sejauh ini.",
+            "de": "Nach jedem Update: was es bringt, dann dein Maru bisher.",
+            "tr": "Her güncellemeden sonra: getirdikleri, ardından şimdiye kadar Maru’n.",
+            "ko": "업데이트할 때마다 새로 뭐가 생겼는지 보여 주고, 지금까지의 Maru도 알려 줘요.",
+            "ja": "アップデートのたびに、新しい内容とこれまでのあなたの Maru を表示します。"
           }
         },
         {
@@ -1903,19 +1978,19 @@
             "ja": "アイランドに新バージョン"
           },
           "detail": {
-            "en": "Kohako tells you when a new version is out. On Windows, one click installs it.",
-            "zh-Hans": "有新版本时 Kohako 会告诉你。在 Windows 上一键即可安装。",
-            "hi": "नया वर्ज़न आने पर Kohako बताता है। Windows पर एक क्लिक में इंस्टॉल।",
-            "es": "Kohako te avisa cuando sale una versión nueva. En Windows, un clic la instala.",
-            "ar": "يخبرك Kohako بصدور إصدار جديد. على Windows تثبّته نقرة واحدة.",
-            "fr": "Kohako te prévient quand une nouvelle version sort. Sur Windows, un clic l'installe.",
-            "bn": "নতুন ভার্সন এলে Kohako জানায়। Windows-এ এক ক্লিকে ইনস্টল।",
-            "pt-BR": "O Kohako avisa quando sai uma nova versão. No Windows, um clique instala.",
-            "ru": "Kohako сообщит о новой версии. В Windows она ставится одним кликом.",
-            "id": "Kohako memberi tahu saat versi baru keluar. Di Windows, sekali klik untuk memasang.",
-            "de": "Kohako sagt dir, wenn eine neue Version da ist. Unter Windows installiert sie ein Klick.",
-            "tr": "Yeni sürüm çıkınca Kohako haber verir. Windows'ta tek tıkla kurulur.",
-            "ja": "新しいバージョンが出ると Kohako が知らせます。Windows では 1 クリックでインストール。"
+            "en": "Maru tells you when a new version is out. On Windows, one click installs it.",
+            "zh-Hans": "有新版本时 Maru 会告诉你。在 Windows 上一键即可安装。",
+            "hi": "नया वर्ज़न आने पर Maru बताता है। Windows पर एक क्लिक में इंस्टॉल।",
+            "es": "Maru te avisa cuando sale una versión nueva. En Windows, un clic la instala.",
+            "ar": "يخبرك Maru بصدور إصدار جديد. على Windows تثبّته نقرة واحدة.",
+            "fr": "Maru te prévient quand une nouvelle version sort. Sur Windows, un clic l'installe.",
+            "bn": "নতুন ভার্সন এলে Maru জানায়। Windows-এ এক ক্লিকে ইনস্টল।",
+            "pt-BR": "O Maru avisa quando sai uma nova versão. No Windows, um clique instala.",
+            "ru": "Maru сообщит о новой версии. В Windows она ставится одним кликом.",
+            "id": "Maru memberi tahu saat versi baru keluar. Di Windows, sekali klik untuk memasang.",
+            "de": "Maru sagt dir, wenn eine neue Version da ist. Unter Windows installiert sie ein Klick.",
+            "tr": "Yeni sürüm çıkınca Maru haber verir. Windows'ta tek tıkla kurulur.",
+            "ja": "新しいバージョンが出ると Maru が知らせます。Windows では 1 クリックでインストール。"
           }
         },
         {
@@ -1936,19 +2011,19 @@
             "ja": "ドイツ語とトルコ語"
           },
           "detail": {
-            "en": "Kohako now speaks 12 languages.",
-            "zh-Hans": "Kohako 现在支持 12 种语言。",
-            "hi": "Kohako अब 12 भाषाएँ बोलता है।",
-            "es": "Kohako ya habla 12 idiomas.",
-            "ar": "يتحدث Kohako الآن 12 لغة.",
-            "fr": "Kohako parle maintenant 12 langues.",
-            "bn": "Kohako এখন ১২টি ভাষায় কথা বলে।",
-            "pt-BR": "O Kohako agora fala 12 idiomas.",
-            "ru": "Теперь Kohako говорит на 12 языках.",
-            "id": "Kohako kini berbicara 12 bahasa.",
-            "de": "Kohako spricht jetzt 12 Sprachen.",
-            "tr": "Kohako artık 12 dil konuşuyor.",
-            "ja": "Kohako は 12 言語を話せるようになりました。"
+            "en": "Maru now speaks 12 languages.",
+            "zh-Hans": "Maru 现在支持 12 种语言。",
+            "hi": "Maru अब 12 भाषाएँ बोलता है।",
+            "es": "Maru ya habla 12 idiomas.",
+            "ar": "يتحدث Maru الآن 12 لغة.",
+            "fr": "Maru parle maintenant 12 langues.",
+            "bn": "Maru এখন ১২টি ভাষায় কথা বলে।",
+            "pt-BR": "O Maru agora fala 12 idiomas.",
+            "ru": "Теперь Maru говорит на 12 языках.",
+            "id": "Maru kini berbicara 12 bahasa.",
+            "de": "Maru spricht jetzt 12 Sprachen.",
+            "tr": "Maru artık 12 dil konuşuyor.",
+            "ja": "Maru は 12 言語を話せるようになりました。"
           }
         },
         {

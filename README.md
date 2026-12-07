@@ -1,4 +1,4 @@
-# Kohako
+# Maru
 
 Fork pessoal do [Coucou](https://github.com/Louis-CFM/coucou), só com as versões **Windows/Linux** e **Android**, com a interface em **português (Brasil)** por padrão.
 

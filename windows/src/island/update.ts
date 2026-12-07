@@ -108,7 +108,7 @@ class UpdateController {
     }
   }
 
-  /** Tray → "Update Kohako to X…", Settings → Install X. */
+  /** Tray → "Update Maru to X…", Settings → Install X. */
   show() {
     this.offer("show");
   }

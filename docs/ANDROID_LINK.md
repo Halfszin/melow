@@ -1,6 +1,6 @@
 # Android link (protocol v1)
 
-How *Kohako for Android* talks to a desktop Kohako. The iPhone uses iCloud (CloudKit) and Apple
+How *Maru for Android* talks to a desktop Maru. The iPhone uses iCloud (CloudKit) and Apple
 push, neither of which exists on Android, so the Android app connects to the desktop directly over
 the local network.
 
@@ -268,7 +268,7 @@ sent nothing about it, and its `launch` messages are an unknown type: ignored an
 
 - **The list** is the one of the island's card: the folders Claude Code sessions ran in (and a folder the user chose there). `name` is
   the **folder name only**, at most 64 characters; `id` is 16 lowercase hex characters, the start of the SHA-256 of a random value made
-  at each start of Kohako and the path. **The path never leaves the computer**, and an id says nothing about it. The list is sent right
+  at each start of Maru and the path. **The path never leaves the computer**, and an id says nothing about it. The list is sent right
   after the first `sessions` (even when empty) and again whenever it changes.
 - **The phone can only name a project of the list.** `launch` has no field for a path, a command or an option, and the computer reads
   none. A `project` that is not an id of the list is refused, whatever it looks like.
@@ -350,10 +350,10 @@ simply keeps using the saved address.**
      that copied the short id) is dropped and never saved. When the paired fingerprint is announced twice, the first that
      passes wins.
   5. The stored host and port are replaced; the token and the pinned fingerprint are untouched. The link reconnects.
-- If nothing is found, the phone says so calmly (same Wi-Fi? computer awake and Kohako running? firewall? hotspots and guest
+- If nothing is found, the phone says so calmly (same Wi-Fi? computer awake and Maru running? firewall? hotspots and guest
   networks can block devices from finding each other, "client isolation") and offers to pair again or to type the address.
 - Limits, honestly: multicast does not cross routers or VPNs; some access points block it between clients; a firewall that
-  blocks UDP 5353 on the private profile hides the computer (the Windows prompt "allow Kohako on private networks" covers
+  blocks UDP 5353 on the private profile hides the computer (the Windows prompt "allow Maru on private networks" covers
   it); two computers with the same certificate do not exist (each has its own).
 
 ## Behaviour rules (same as the other ports)
@@ -403,7 +403,7 @@ The Mac app speaks the same protocol v1 as the Windows/Linux one, in Swift with 
   (island changes are published after a short debounce, a phone's lines are handled as they arrive), with no polling. Not in the
   App Store build (the sandbox has no server entitlement); that build keeps the iPhone link only.
 - **Transport**: an `NWListener` on port 47821 (else any free port), IPv4 only, TLS 1.2 or 1.3, with the self-signed certificate
-  (ECDSA P-256, valid 2024 to 2124, common name `Kohako phone link`). Peers that are not on the local network are dropped before any byte
+  (ECDSA P-256, valid 2024 to 2124, common name `Maru phone link`). Peers that are not on the local network are dropped before any byte
   is read. At most 8 connections, 10 s to say hello (3 s when the pool is filling up), 20 min idle, 64 KiB lines.
 - **Secrets**: the certificate, its key and the pairing token are generic-password items of the Keychain
   (`android-link-cert`, `android-link-key`, `android-link-token`), never a file and never UserDefaults. Network.framework needs a

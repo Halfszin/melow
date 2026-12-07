@@ -94,3 +94,8 @@ test("the closed island warns when the CPU reaches 90 °C or the GPU 85 °C", ()
   assert.equal(withBattery.text, "🌡 92°C");
   assert.equal(withBattery.battery, "#34d399");
 });
+
+test("an empty ring draws no arc at all (a round cap would leave a dot)", () => {
+  assert.equal((batterySvg("ring", "#f4505e", 0, false).match(/<circle/g) ?? []).length, 1);
+  assert.equal((batterySvg("ring", "#f4505e", 2, false).match(/<circle/g) ?? []).length, 2);
+});

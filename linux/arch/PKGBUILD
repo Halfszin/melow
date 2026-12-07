@@ -1,5 +1,5 @@
 # Maintainer: FabioLukas123
-# Kohako for Arch Linux — built from the Tauri app in windows/, which runs on
+# Maru for Arch Linux — built from the Tauri app in windows/, which runs on
 # Windows and Linux alike.
 
 pkgname=kohako-git
@@ -25,8 +25,8 @@ depends=(
 optdepends=(
   'gnome-keyring: store API keys (or any other Secret Service provider)'
   'kwallet: store API keys (or any other Secret Service provider)'
-  'speech-dispatcher: « OK Kohako » answers out loud where the webview has no voice'
-  'espeak-ng: « OK Kohako » answers out loud where the webview has no voice'
+  'speech-dispatcher: « OK Maru » answers out loud where the webview has no voice'
+  'espeak-ng: « OK Maru » answers out loud where the webview has no voice'
 )
 makedepends=('git' 'cargo' 'nodejs' 'npm')
 provides=("$_pkgname")

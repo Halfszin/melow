@@ -432,7 +432,7 @@ html[dir="rtl"] :is(.diff, .path, .keycap, input[type="password"], input[type="t
 .qr { width: 220px; max-width: 100%; background: #fff; border-radius: 8px; padding: 4px; }
 .qr svg { display: block; width: 100%; height: auto; }
 
-/* ── Notch pages, the Kohako window's look ─────────────────────────────────────
+/* ── Notch pages, the Maru window's look ─────────────────────────────────────
    settings/polish.ts puts each label and its hint in .row-text; these rules give
    the rows the layout of the Flow pages (hub/ui.ts row): text on the left,
    controls on the right, a hairline between items, readable contrast. */

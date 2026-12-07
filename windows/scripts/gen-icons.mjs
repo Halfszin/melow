@@ -12,11 +12,11 @@ import { fileURLToPath } from "node:url";
 const OUT = join(dirname(fileURLToPath(import.meta.url)), "..", "src-tauri", "icons");
 
 // ── Maru ─────────────────────────────────────────────────────────────────────
-// The peach cat face of BotEngine (engine.ts): ears, round eyes with a sparkle,
+// The white cat face of BotEngine (engine.ts): ears, round eyes with a sparkle,
 // nose, "w" mouth and cheeks, seen from the front.
 
-const BASE_TOP = [255, 217, 184]; // #FFD9B8
-const BASE_BOTTOM = [240, 166, 115]; // #F0A673
+const BASE_TOP = [250, 250, 251]; // #FAFAFB
+const BASE_BOTTOM = [212, 214, 219]; // #D4D6DB
 const INK = [58, 34, 26]; // #3A221A
 const EAR_INNER = [255, 160, 170];
 const NOSE = [232, 96, 110];

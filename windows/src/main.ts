@@ -18,7 +18,7 @@ import { Updates } from "./island/update";
 import { WhatsNew } from "./whats-new/controller";
 import { onLanguageChange, resolveLanguage, setLanguage, systemLanguages } from "./i18n/i18n";
 
-/** Shows the language Settings asks for ("" = the system's, when Kohako has it). */
+/** Shows the language Settings asks for ("" = the system's, when Maru has it). */
 function applyLanguage() {
   setLanguage(resolveLanguage(State.settings.language, systemLanguages()));
 }
@@ -90,7 +90,7 @@ async function main() {
         setPaused(false);
         island.alert("wardrobe");
         break;
-      // "Update Kohako to X…", only in the menu while a new version is out.
+      // "Update Maru to X…", only in the menu while a new version is out.
       case "update":
         setPaused(false);
         Updates.show();

@@ -1,6 +1,6 @@
-// Everything the Kohako window shows and edits about dictation: the history,
+// Everything the Maru window shows and edits about dictation: the history,
 // the numbers, the dictionary, the snippets, the styles and the preferences.
-// Small JSON files in the app's folder (%LOCALAPPDATA%\Kohako\Flow or
+// Small JSON files in the app's folder (%LOCALAPPDATA%\Maru\Flow or
 // ~/.local/share/kohako/Flow), on this computer only. Port of FlowStore.swift.
 
 use std::collections::{BTreeMap, HashSet};
@@ -106,13 +106,13 @@ pub struct Prefs {
     /// The style of the apps that have none of their own.
     pub default_style: Style,
     pub summary_engine: SummaryEngine,
-    /// Open the Kohako window when Kohako is opened (not when it starts with the computer).
+    /// Open the Maru window when Maru is opened (not when it starts with the computer).
     pub open_at_launch: bool,
-    /// « OK Kohako »: listen for it and answer with Claude (needs the Claude key).
+    /// « OK Maru »: listen for it and answer with Claude (needs the Claude key).
     pub voice: bool,
-    /// The other apps' sound is muted while Kohako listens to you (Windows).
+    /// The other apps' sound is muted while Maru listens to you (Windows).
     pub mute_others: bool,
-    /// How Kohako answers out loud: "system", "elevenlabs" or "off".
+    /// How Maru answers out loud: "system", "elevenlabs" or "off".
     pub voice_output: String,
     /// The ElevenLabs voice: "female" or "male".
     pub voice_gender: String,
@@ -376,7 +376,7 @@ mod tests {
     #[test]
     fn dictionary_edits_are_durable_and_failed_writes_keep_the_live_and_saved_words() {
         let (mut store, path) = temp_store();
-        let words = Words { words: vec!["Kohako".into()], replacements: vec![
+        let words = Words { words: vec!["Maru".into()], replacements: vec![
             Replacement { id: "one".into(), from: "cloud code".into(), to: "Claude Code".into() },
         ] };
         store.set_words(words.clone()).unwrap();
@@ -386,7 +386,7 @@ mod tests {
         assert!(store.set_words(Words::default()).is_err());
         assert_eq!(store.words, words);
         assert_eq!(std::fs::read(path.join("words.json")).unwrap(), before);
-        assert_eq!(store.prepare("kohako cloud code").text, "Kohako Claude Code");
+        assert_eq!(store.prepare("maru cloud code").text, "Maru Claude Code");
         std::fs::remove_dir(path.join("words.json.tmp")).unwrap();
         store.set_words(Words::default()).unwrap();
         assert_eq!(Store::load_from(path.clone()).words, Words::default());

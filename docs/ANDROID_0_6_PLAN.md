@@ -1,4 +1,4 @@
-# Kohako for Android 0.6.0: plan
+# Maru for Android 0.6.0: plan
 
 For Louis, to review before any pull request. Two features that only Coucou can do, because the phone is linked to the
 computer. Nothing here changes the Mac app. Dictation and a voice keyboard are not part of this release and are not built.
@@ -65,7 +65,7 @@ The states it can say, each in plain words:
 | Sent | the computer answered that the terminal opened. The session then shows on Home like any other |
 | Refused | the computer answered no, with why: the switch was turned off, the project is no longer in its list, too many starts, the terminal could not open |
 | No answer | nothing came back in 10 seconds (the link dropped). The phone says to look at the computer before sending again |
-| Your computer doesn't offer this yet | the computer did not offer the feature: an older Kohako, a Mac, or the switch is off there. The sheet says where the switch is |
+| Your computer doesn't offer this yet | the computer did not offer the feature: an older Maru, a Mac, or the switch is off there. The sheet says where the switch is |
 | No project yet | the feature is on but the computer has no project to offer yet (no Claude Code session has run there) |
 | Not connected | the computer is not reachable right now |
 
@@ -82,7 +82,7 @@ computer → phone   {"type":"launchResult","id":"…","ok":true}
 
 - `projects` is the list of the island's own card: the folders Claude Code sessions ran in (and any folder you chose there),
   ten at most. The phone is told a **folder name** and an **id** for each. The id is 16 hex characters derived from the path
-  and a random value made at each start of Kohako; **the path never leaves the computer**.
+  and a random value made at each start of Maru; **the path never leaves the computer**.
 - `launch` carries an id of that list and the text. **There is no field for a path**, and the computer reads none: a phone
   cannot name a folder, a command or an option.
 - The text is at most 4000 characters, like a chat message.
@@ -123,7 +123,7 @@ the row is there when a computer is paired, and says what is missing.
 
 - Any folder that is not in the computer's list (no typed path, no "Choose a folder…" from the phone).
 - Any agent but Claude Code; any option of `claude` (model, permission mode, flags).
-- Dictating the prompt. The text field takes whatever keyboard the phone has; Kohako adds no microphone.
+- Dictating the prompt. The text field takes whatever keyboard the phone has; Maru adds no microphone.
 - Seeing the terminal, or typing into the session afterwards. The session shows on Home like any other, and its requests
   arrive as usual.
 - The Mac: Windows and Linux only, as agreed. The relay needs nothing new: the same messages travel through it.

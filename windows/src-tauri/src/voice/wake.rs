@@ -1,4 +1,4 @@
-// « OK Kohako »: hearing the wake phrase in what Parakeet wrote, and telling
+// « OK Maru »: hearing the wake phrase in what Parakeet wrote, and telling
 // speech from silence on the microphone. Nothing here touches the OS.
 
 /// Lower case, accents gone, everything but letters and digits a space.
@@ -27,7 +27,8 @@ fn is_ok(word: &str) -> bool {
     matches!(word, "ok" | "okay" | "oke" | "okey" | "hey")
 }
 
-/// How Parakeet may write "kohako", in one word. Said with a Brazilian
+/// How Parakeet may write the name, in one word: "maru" (the name now), or
+/// "kohako" and the earlier spellings, so the old phrase keeps working. Said with a Brazilian
 /// Portuguese accent it comes out as "cocku" (#813), with a Spanish accent as
 /// "coco" (the Mac's spotter takes "coco" too); the others are the close spellings
 /// of those accents. Not "cool": "okay, cool" is too common to wake on, nor
@@ -35,7 +36,14 @@ fn is_ok(word: &str) -> bool {
 fn is_kohako(word: &str) -> bool {
     matches!(
         word,
-        "kohako"
+        // « OK Maru », the name now, and how Parakeet may spell it.
+        "maru"
+            | "marus"
+            | "maro"
+            | "marou"
+            | "maroo"
+            | "marru"
+            | "kohako"
             | "kohakos"
             | "cuckoo"
             | "cucu"
@@ -193,7 +201,7 @@ impl Vad {
         done
     }
 
-    /// Forgets what is being heard (Kohako speaks, or dictation starts).
+    /// Forgets what is being heard (Maru speaks, or dictation starts).
     pub fn reset(&mut self) {
         self.in_speech = false;
         self.speech_frames = 0;
@@ -219,26 +227,28 @@ mod tests {
 
     #[test]
     fn the_wake_phrase_however_parakeet_writes_it() {
-        assert_eq!(after_wake("OK Kohako, play some music.").as_deref(), Some("play some music."));
+        assert_eq!(after_wake("OK Maru, play some music.").as_deref(), Some("play some music."));
         assert_eq!(after_wake("Okay, kohako! Quelle heure est-il ?").as_deref(), Some("Quelle heure est-il ?"));
         assert_eq!(after_wake("O.K. Cuckoo what's the weather").as_deref(), Some("what's the weather"));
         assert_eq!(after_wake("ok cou cou ajoute Stripe").as_deref(), Some("ajoute Stripe"));
-        assert_eq!(after_wake("OK Kohako.").as_deref(), Some(""));
+        assert_eq!(after_wake("OK Maru.").as_deref(), Some(""));
         assert_eq!(after_wake("Hey kohako, ça va ?").as_deref(), Some("ça va ?"));
-        // A Brazilian speaker's « OK Kohako », as Parakeet wrote it (#813).
+        // A Brazilian speaker's « OK Maru », as Parakeet wrote it (#813).
         assert_eq!(after_wake("Okay, cocku.").as_deref(), Some(""));
         assert_eq!(after_wake("Ok, cocku, que horas são?").as_deref(), Some("que horas são?"));
         assert_eq!(after_wake("Okay, cuco.").as_deref(), Some(""));
         // "cool" stays out: it is what people say, not the wake phrase.
         assert_eq!(after_wake("Okay, cool."), None);
         assert_eq!(after_wake("Okay, cool cool."), None);
-        // A Spanish speaker's « OK Kohako », as Parakeet wrote it.
+        // A Spanish speaker's « OK Maru », as Parakeet wrote it.
         assert_eq!(after_wake("Okay, coco.").as_deref(), Some(""));
         assert_eq!(after_wake("Okay, Co Co, ¿qué hora es?").as_deref(), Some("¿qué hora es?"));
-        // "go go" stays out, and another assistant's wake phrase never wakes Kohako.
+        // "go go" stays out, and another assistant's wake phrase never wakes Maru.
         assert_eq!(after_wake("Okay, go go."), None);
         assert_eq!(after_wake("Okay, Google."), None);
         assert_eq!(after_wake("on a dit kohako à Paul"), None);
+        assert_eq!(after_wake("Okay, Marou, que horas são?").as_deref(), Some("que horas são?"));
+        assert_eq!(after_wake("o Maru é fofo"), None);
         assert_eq!(after_wake("ok let's go"), None);
         assert_eq!(normalize("Ça VA, Élodie ?"), "ca va elodie");
     }

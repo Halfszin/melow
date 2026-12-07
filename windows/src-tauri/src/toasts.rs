@@ -2,7 +2,7 @@
 //
 // Windows keeps the toasts it shows in the user's own database,
 // %LOCALAPPDATA%\Microsoft\Windows\Notifications\wpndatabase.db. While the
-// switch is on, Kohako checks it every 2 s and, when it changed, reads a copy of
+// switch is on, Maru checks it every 2 s and, when it changed, reads a copy of
 // it (with its -wal, where new toasts land first) and hands each new toast's app,
 // title and text to the island. Reading it needs no package identity, unlike
 // UserNotificationListener. Nothing of a toast is stored, logged or sent anywhere
@@ -166,7 +166,7 @@ pub fn app_name(id: &str) -> String {
     part.to_string()
 }
 
-/// One toast row → what the island shows, or None for an empty one, Kohako's own
+/// One toast row → what the island shows, or None for an empty one, Maru's own
 /// or Windows' own. A browser's toast is named after its site ("WhatsApp", not "Chrome").
 pub fn toast(app_id: &str, payload: &str) -> Option<Toast> {
     if is_system(app_id) {
@@ -189,13 +189,38 @@ pub fn toast(app_id: &str, payload: &str) -> Option<Toast> {
     Some(Toast { app, title, body })
 }
 
-/// A row of the database, newest first: a key for (row, content) and the toast it shows.
-pub type Row = (u64, Option<Toast>);
+/// A row of the database, newest first: a key for (row, content), the toast it
+/// shows, and the app it came from (named in the log when it could not be read).
+pub type Row = (u64, Option<Toast>, String);
 
 /// The toasts among `rows` whose key `seen` lacks, oldest first. A new row has a new
 /// key, and so does a row Windows updated in place (Chrome replaces a site's toast).
 pub fn fresh(seen: &std::collections::HashSet<u64>, rows: &[Row]) -> Vec<Toast> {
-    rows.iter().rev().filter(|(k, _)| !seen.contains(k)).filter_map(|(_, t)| t.clone()).collect()
+    rows.iter().rev().filter(|(k, ..)| !seen.contains(k)).filter_map(|(_, t, _)| t.clone()).collect()
+}
+
+/// The apps among the new rows whose toast could not be read (not Windows' own), for the log.
+pub fn unread(seen: &std::collections::HashSet<u64>, rows: &[Row]) -> Vec<String> {
+    let mut apps: Vec<String> = rows
+        .iter()
+        .filter(|(k, t, app)| !seen.contains(k) && t.is_none() && !is_system(app))
+        .map(|(.., app)| app_name(app))
+        .collect();
+    apps.dedup();
+    apps
+}
+
+/// A toast's stored XML as text: UTF-8, or UTF-16 (little-endian), which some
+/// Store apps' toasts are kept in.
+pub fn payload_text(bytes: &[u8]) -> String {
+    let utf16 = bytes.starts_with(&[0xFF, 0xFE]) || (bytes.len() >= 4 && bytes[1] == 0 && bytes[3] == 0);
+    let text = if utf16 {
+        let units: Vec<u16> = bytes.chunks_exact(2).map(|c| u16::from_le_bytes([c[0], c[1]])).collect();
+        String::from_utf16_lossy(&units)
+    } else {
+        String::from_utf8_lossy(bytes).into_owned()
+    };
+    text.trim_start_matches('\u{feff}').to_string()
 }
 
 #[cfg(windows)]
@@ -234,6 +259,10 @@ pub fn start(app: tauri::AppHandle) {
                         None => crate::log::line("windows notifications: watching"),
                         Some(seen) => {
                             let toasts = fresh(seen, &rows);
+                            for app in unread(seen, &rows) {
+                                // The app's name only, never what the toast said.
+                                crate::log::line(format!("windows notifications: unreadable toast from {app}"));
+                            }
                             if !toasts.is_empty() {
                                 crate::log::line(format!("windows notifications: +{}", toasts.len()));
                             }
@@ -242,7 +271,7 @@ pub fn start(app: tauri::AppHandle) {
                             }
                         }
                     }
-                    known = Some(rows.iter().map(|(k, _)| *k).collect());
+                    known = Some(rows.iter().map(|(k, ..)| *k).collect());
                 }
                 Err(err) => {
                     if !failed {
@@ -323,7 +352,7 @@ mod read {
             let (row, app, payload) = r?;
             let mut h = std::collections::hash_map::DefaultHasher::new();
             std::hash::Hash::hash(&(row, &payload), &mut h);
-            out.push((std::hash::Hasher::finish(&h), toast(&app, &String::from_utf8_lossy(&payload))));
+            out.push((std::hash::Hasher::finish(&h), toast(&app, &payload_text(&payload)), app));
         }
         Ok(out)
     }
@@ -355,9 +384,28 @@ mod tests {
         let t = |s: &str| Some(Toast { app: "Chrome".into(), title: s.into(), body: String::new() });
         let seen: std::collections::HashSet<u64> = [1, 2].into_iter().collect();
         // Newest first: 4 is new, 3 is row 1 updated in place (a new key), 2 unchanged, 9 not a toast.
-        let rows = vec![(4, t("d")), (9, None), (3, t("a again")), (2, t("b"))];
+        let app = |s: &str| s.to_string();
+        let rows = vec![(4, t("d"), app("Chrome")), (9, None, app("Chrome")), (3, t("a again"), app("Chrome")), (2, t("b"), app("Chrome"))];
         assert_eq!(fresh(&seen, &rows), vec![t("a again").unwrap(), t("d").unwrap()]);
         assert!(fresh(&rows.iter().map(|r| r.0).collect(), &rows).is_empty());
+        // Unread: named once, Windows' own left out.
+        let rows = vec![(7, None, app("5319275A.WhatsAppDesktop_cv1g1gvanyjgm!App")), (8, None, app("Windows.SystemToast.ScreenClip"))];
+        assert_eq!(unread(&seen, &rows), vec!["WhatsApp".to_string()]);
+    }
+
+    #[test]
+    fn a_store_apps_utf16_toast_reads_like_any_other() {
+        let xml = "<toast><visual><binding><text>Erika</text><text>oi</text></binding></visual></toast>";
+        let mut utf16 = vec![0xFF, 0xFE];
+        utf16.extend(xml.encode_utf16().flat_map(u16::to_le_bytes));
+        assert_eq!(payload_text(&utf16), xml);
+        let bare: Vec<u8> = xml.encode_utf16().flat_map(u16::to_le_bytes).collect();
+        assert_eq!(payload_text(&bare), xml);
+        assert_eq!(payload_text(xml.as_bytes()), xml);
+        assert_eq!(
+            toast("5319275A.WhatsAppDesktop_cv1g1gvanyjgm!App", &payload_text(&utf16)),
+            Some(Toast { app: "WhatsApp".into(), title: "Erika".into(), body: "oi".into() })
+        );
     }
 
     #[test]

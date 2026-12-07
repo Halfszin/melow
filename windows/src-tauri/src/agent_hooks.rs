@@ -6,7 +6,7 @@
 //
 // Claude Code is read here, with the Mac's own rule. Every other agent is read
 // by agents.rs — the code that writes their configs is the one source of truth
-// for where those files are and what Kohako's entries look like, so the pill
+// for where those files are and what Maru's entries look like, so the pill
 // and Settings → Agents always agree.
 
 use std::collections::HashMap;
@@ -17,7 +17,7 @@ use serde_json::Value;
 
 /// Port of `kohakoHooksPresent(inSettings:)` (ClaudeHookDetection.swift): true
 /// when a parsed `~/.claude/settings.json` routes Claude Code's SessionStart
-/// events to Kohako. The command text is what tells: Kohako's relay here is
+/// events to Maru. The command text is what tells: Maru's relay here is
 /// `kohako-hook`, the Mac's is `~/.claude/kohako/nb-hook` (or NotchBuddy in the
 /// App Store build), so a settings file shared between machines reads the same.
 pub fn claude_hooks_present(settings: &Value) -> bool {

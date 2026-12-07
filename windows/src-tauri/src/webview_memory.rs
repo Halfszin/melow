@@ -1,6 +1,6 @@
 // Memory of the webviews that nobody is looking at.
 //
-// Kohako keeps four WebView2 windows alive (the island, the Kohako window, the
+// Maru keeps four WebView2 windows alive (the island, the Maru window, the
 // pill, Maru on the desktop): windows made later come up blank (see
 // create_settings_window in lib.rs), so they cannot simply be closed and made
 // again. What WebView2 offers instead is a memory target: at "low" it trims what

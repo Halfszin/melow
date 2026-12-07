@@ -65,8 +65,9 @@ export function batterySvg(style: BatteryStyle, color: string, level: number, ch
     const len = 2 * Math.PI * r;
     const on = (len * Math.max(0, Math.min(100, level))) / 100;
     body = `<circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="2.2"/>`
-      + `<circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="${color}" stroke-width="2.2" stroke-linecap="round"`
-      + ` stroke-dasharray="${on.toFixed(2)} ${len.toFixed(2)}" transform="rotate(-90 ${c} ${c})"/>`
+      // A round cap draws a dot even at 0: no arc below half a pixel.
+      + (on < 0.5 ? "" : `<circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="${color}" stroke-width="2.2" stroke-linecap="round"`
+      + ` stroke-dasharray="${on.toFixed(2)} ${len.toFixed(2)}" transform="rotate(-90 ${c} ${c})"/>`)
       + (charging ? bolt(1.15, color) : "");
   } else {
     body = `<circle cx="${c}" cy="${c}" r="3.4" fill="${color}"/>`

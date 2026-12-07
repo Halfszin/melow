@@ -577,14 +577,14 @@ export class Island {
     this.expand(view);
   }
 
-  /** A new Kohako waits and Maru has nothing else to say (he is blue). */
+  /** A new Maru waits and Maru has nothing else to say (he is blue). */
   private updateHintOn(): boolean {
     return !State.paused && showsUpdateHint(Updates.waiting(), State.effectiveState, State.pendingApproval != null);
   }
 
   /**
    * What a click or a hover opens on: while Maru is blue, the new version
-   * ("Kohako X is out", Update now); otherwise the usual view. A waiting
+   * ("Maru X is out", Update now); otherwise the usual view. A waiting
    * permission or question always comes first.
    */
   private openingView(): IslandViewName {
@@ -1489,7 +1489,7 @@ export class Island {
     if (!ctx) return;
 
     const focus = State.focusTask;
-    // A new Kohako waits: over an idle or sleeping Maru, the blue and the arrow
+    // A new Maru waits: over an idle or sleeping Maru, the blue and the arrow
     // badge (whats-new.ts). Anything Maru has to say comes first.
     this.engine.setUpdateHint(this.updateHintOn() ? UPDATE_BLUE_RGB : null);
     // While a plan card is open Maru wears the plan's colour, like its pill.

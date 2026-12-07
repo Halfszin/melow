@@ -290,12 +290,12 @@ export const Bridge = {
 
   openSettingsWindow: () => call<void>("open_settings_window"),
 
-  /** Writes to %LOCALAPPDATA%\Kohako\kohako.log, next to the Rust lines. */
+  /** Writes to %LOCALAPPDATA%\Maru\kohako.log, next to the Rust lines. */
   log: (message: string) => call<void>("log_line", { message }),
 
   // ── Claude Code hooks ─────────────────────────────────────────────────────
   hooksStatus: () => call<HookStatus>("hooks_status"),
-  /** Pill ID → whether that agent's hooks reach Kohako (read-only, Mac #183). */
+  /** Pill ID → whether that agent's hooks reach Maru (read-only, Mac #183). */
   agentHooksStatus: () => call<Record<string, boolean>>("agent_hooks_status"),
   /** Diff to show before anything is written. `install: false` previews removal. */
   hooksPreview: (install: boolean) => callOrThrow<HookPreview>("hooks_preview", { install }),
@@ -346,7 +346,7 @@ export const Bridge = {
   /** "Nobody can act on this" — Claude Code asks in the terminal right away. */
   approvalDecline: (requestId: string) => call<void>("approval_decline", { requestId }),
 
-  // ── Phone link (Kohako for Android) ───────────────────────────────────────
+  // ── Phone link (Maru for Android) ───────────────────────────────────────
   phoneLinkStatus: () => call<PhoneLinkStatus>("phone_link_status"),
   /** Only ever from the switch in Settings. Throws with the reason if it cannot start. */
   phoneLinkSetEnabled: (enabled: boolean) => callOrThrow<PhoneLinkStatus>("phone_link_set_enabled", { enabled }),
@@ -519,7 +519,7 @@ export const Bridge = {
 
   // ── New versions (src-tauri/src/update.rs) ────────────────────────────────
   updateStatus: () => call<UpdateStatus>("update_status"),
-  /** The island's question or Settings' toggle: may Kohako look at GitHub on its own? */
+  /** The island's question or Settings' toggle: may Maru look at GitHub on its own? */
   updateSetConsent: (allowed: boolean) => call<void>("update_set_consent", { allowed }),
   /** "Check now": one look at GitHub, the toggle on or off. */
   updateCheck: () => call<UpdateStatus>("update_check"),
@@ -620,7 +620,7 @@ export interface DroppedFile {
 
 export interface HookStatus {
   installed: boolean;
-  /** Kohako's status line relay (plan usage) is the status line in settings.json. */
+  /** Maru's status line relay (plan usage) is the status line in settings.json. */
   planRelayInstalled: boolean;
   settingsPath: string;
   hookPath: string;
@@ -631,7 +631,7 @@ export interface HookStatus {
 /** One agent other than Claude Code, as agents.rs reports it. */
 export interface AgyApprovalsStatus {
   enabled: boolean;
-  /** Kohako's PreToolUse hook can wait for a click (120 s); older hooks (10 s) must be installed again. */
+  /** Maru's PreToolUse hook can wait for a click (120 s); older hooks (10 s) must be installed again. */
   hooksReady: boolean;
 }
 
@@ -640,7 +640,7 @@ export interface AgentHookStatus {
   id: string;
   name: string;
   installed: boolean;
-  /** The file (or files, one per line) Kohako writes. */
+  /** The file (or files, one per line) Maru writes. */
   path: string;
   hookReady: boolean;
   /** The island can allow or deny this agent's permission requests. */
@@ -667,7 +667,7 @@ export interface HookPreview {
 
 /** Same as `call`, but surfaces the error so the UI can show what went wrong. */
 async function callOrThrow<T>(cmd: string, args?: Record<string, unknown>): Promise<T> {
-  if (!IS_TAURI) throw new Error("not running inside Kohako");
+  if (!IS_TAURI) throw new Error("not running inside Maru");
   return invoke<T>(cmd, args);
 }
 

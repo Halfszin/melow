@@ -1,6 +1,6 @@
 # Maintainer: Dorian Luyet (@DurianTheWAV)
 #
-# Kohako for Linux: the Tauri 2 app in windows/ (Rust + TypeScript), built from source.
+# Maru for Linux: the Tauri 2 app in windows/ (Rust + TypeScript), built from source.
 # Exposed by the flake at the root of the repo (flake.nix); see "NixOS" in README.md.
 #
 # Nothing here needs touching for a release: the version is read from windows/Cargo.toml,
@@ -121,7 +121,7 @@ stdenv.mkDerivation {
       --replace-fail "libayatana-appindicator3.so.1" \
         "${libayatana-appindicator}/lib/libayatana-appindicator3.so.1"
 
-    # "Start at login" (~/.config/autostart/Kohako.desktop) and the command Settings
+    # "Start at login" (~/.config/autostart/Maru.desktop) and the command Settings
     # shows for desktop shortcuts would record this build's own executable,
     # /nix/store/…/bin/.kohako-wrapped: it skips the wrapper (GTK, GStreamer and TLS
     # modules) and is gone after the next garbage collection. Use `kohako` from PATH.
@@ -168,7 +168,7 @@ stdenv.mkDerivation {
 
   preFixup = ''
     gappsWrapperArgs+=(
-      # xdg-open (links, files), gsettings (theme), gtk-launch (« OK Kohako » opens apps).
+      # xdg-open (links, files), gsettings (theme), gtk-launch (« OK Maru » opens apps).
       --suffix PATH : ${
         lib.makeBinPath [
           glib
@@ -182,14 +182,14 @@ stdenv.mkDerivation {
   # For the flake's dev shell.
   passthru = { inherit sherpaOnnxStatic; };
 
-  # Kohako copies the relay from $out/lib/Kohako/kohako-hook to
+  # Maru copies the relay from $out/lib/Maru/kohako-hook to
   # ~/.local/share/kohako/bin/ at each launch, so Claude Code's hooks keep a stable
   # path across updates rather than pointing into the Nix store.
 
   meta = {
     description = "Maru lives at the top of your screen and keeps an eye on your AI coding agents";
     longDescription = ''
-      Kohako shows your Claude Code, Codex, Cursor, Gemini CLI and other agent sessions
+      Maru shows your Claude Code, Codex, Cursor, Gemini CLI and other agent sessions
       at the top of the screen, and lets you approve, answer, chat and drop files without
       leaving what you are doing. Also: Flow dictation with Parakeet offline, and a
       notetaker for your calls.

@@ -1,4 +1,4 @@
-// Gives the Notch pages the row layout of the rest of the Kohako window
+// Gives the Notch pages the row layout of the rest of the Maru window
 // (hub/ui.ts `row`): a setting's label with its hint underneath on the left,
 // its controls on the right. It only moves nodes the sections built — nothing
 // is removed or rewritten, and the references the sections keep stay valid.

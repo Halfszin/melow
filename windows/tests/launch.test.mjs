@@ -85,7 +85,7 @@ test("on Windows the same folder in another letter case is the same project", ()
 
 test("a project is shown by its last folder name", () => {
   assert.equal(projectName("/home/me/my-app/"), "my-app");
-  assert.equal(projectName("C:\\code\\Kohako"), "Kohako");
+  assert.equal(projectName("C:\\code\\Maru"), "Maru");
   assert.equal(projectName("/"), "/");
 });
 

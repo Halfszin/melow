@@ -1,17 +1,17 @@
-// "Kohako 0.6.0 is out" in the island, and on Windows one click to install it.
+// "Maru 0.6.0 is out" in the island, and on Windows one click to install it.
 // Port of MacUpdate.swift / MacUpdater.swift (the Mac's GitHub build).
 //
 // Nothing is asked of GitHub before the user says yes: the island asks once
 // (again a day later at most if the card was left unanswered), or Settings →
 // General → Updates. "Check now" is a click, so it works either way. Once
-// allowed, Kohako looks at launch and every 6 hours: one unauthenticated
+// allowed, Maru looks at launch and every 6 hours: one unauthenticated
 // `GET /repos/Halfszin/melow/releases`, no cookies, nothing about the user.
 //
 // Windows: the installer this copy came from — the per-user setup.exe in
-// %LOCALAPPDATA%\Kohako, the per-machine .msi under Program Files — is
+// %LOCALAPPDATA%\Maru, the per-machine .msi under Program Files — is
 // downloaded from GitHub only (redirects to github.com, api.github.com and
 // *.githubusercontent.com, nothing else), checked against the SHA-256 GitHub
-// publishes for that asset, then run; Kohako quits and the installer starts it
+// publishes for that asset, then run; Maru quits and the installer starts it
 // again. Anything else (the portable exe, every Linux package) gets the
 // release page: people update those the way they installed them.
 //
@@ -50,7 +50,7 @@ pub const ASK_AGAIN: i64 = 24 * 3600;
 const FIRST_TICK: Duration = Duration::from_secs(30);
 /// How often the schedule is looked at; GitHub is only called when `should_check` says so.
 const TICK: Duration = Duration::from_secs(3600);
-/// An installer bigger than this is not Kohako's (0.5.0's .msi is 14 MB).
+/// An installer bigger than this is not Maru's (0.5.0's .msi is 14 MB).
 const MAX_INSTALLER: u64 = 512 * 1024 * 1024;
 
 // ── Releases ──────────────────────────────────────────────────────────────────
@@ -189,9 +189,9 @@ pub fn parse_digest(digest: &str) -> Option<String> {
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub enum InstallKind {
-    /// The per-user setup.exe (NSIS): %LOCALAPPDATA%\Kohako.
+    /// The per-user setup.exe (NSIS): %LOCALAPPDATA%\Maru.
     Setup,
-    /// The per-machine .msi (WiX): Program Files\Kohako.
+    /// The per-machine .msi (WiX): Program Files\Maru.
     Msi,
     /// Anything else — the portable exe, a build, Linux: the release page only.
     Manual,
@@ -203,8 +203,8 @@ fn win_path(p: &str) -> String {
 }
 
 /// The installer that put `exe` where it is, from its folder alone: Tauri's
-/// NSIS installer (per user) uses %LOCALAPPDATA%\Kohako, its MSI (per machine)
-/// Program Files\Kohako. `has_uninstaller` is whether NSIS's uninstall.exe sits
+/// NSIS installer (per user) uses %LOCALAPPDATA%\Maru, its MSI (per machine)
+/// Program Files\Maru. `has_uninstaller` is whether NSIS's uninstall.exe sits
 /// next to it, so a portable exe someone copied into that folder isn't taken
 /// for an installed one.
 #[cfg_attr(not(windows), allow(dead_code))]
@@ -240,7 +240,7 @@ pub fn pick_asset(release: &Release, kind: InstallKind) -> Option<&Asset> {
 /// What runs the downloaded installer. The setup.exe with Tauri's own update
 /// flags: `/P` passive (a progress bar, no questions), `/UPDATE` (no "reinstall
 /// or uninstall?" step, the old uninstaller never runs, shortcuts are left as
-/// they are), `/R` (start Kohako again once done). The MSI through msiexec,
+/// they are), `/R` (start Maru again once done). The MSI through msiexec,
 /// passive, with Tauri's `AUTOLAUNCHAPP` to start it again; being per machine
 /// it asks for admin rights, as installing it by hand does.
 pub fn installer_command(kind: InstallKind, file: &Path, system_root: Option<&str>) -> Option<(PathBuf, Vec<String>)> {
@@ -273,7 +273,7 @@ pub fn should_ask(asked_at: Option<i64>, now: i64) -> bool {
     due(asked_at, now, ASK_AGAIN)
 }
 
-/// Whether Maru says "Kohako X is out": newer than what runs, and not shown
+/// Whether Maru says "Maru X is out": newer than what runs, and not shown
 /// or put off for that version in the last day.
 pub fn should_announce(version: &str, current: &str, snoozed_version: Option<&str>, snoozed_at: Option<i64>, now: i64) -> bool {
     if !is_newer(version, current) {
@@ -288,7 +288,7 @@ pub fn should_announce(version: &str, current: &str, snoozed_version: Option<&st
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", default)]
 struct Prefs {
-    /// None: not asked yet. true: Kohako may look at GitHub. false: never on its own.
+    /// None: not asked yet. true: Maru may look at GitHub. false: never on its own.
     consent: Option<bool>,
     last_check: Option<i64>,
     snoozed_version: Option<String>,
@@ -430,7 +430,7 @@ pub fn status() -> Status {
     }
 }
 
-/// Tells both windows, and the tray's "Update Kohako to X…".
+/// Tells both windows, and the tray's "Update Maru to X…".
 fn changed(app: &AppHandle) {
     let status = status();
     crate::tray::set_update(app, status.latest.as_ref().map(|l| l.version.as_str()));
@@ -514,7 +514,7 @@ fn github_client(timeout: Duration) -> Result<reqwest::Client, String> {
     reqwest::Client::builder()
         .connect_timeout(Duration::from_secs(15))
         .timeout(timeout)
-        .user_agent("Kohako")
+        .user_agent("Maru")
         .redirect(policy)
         .build()
         .map_err(|e| e.to_string())
@@ -586,7 +586,7 @@ pub async fn check(app: &AppHandle, manual: bool) {
 
 // ── Install (Windows) ─────────────────────────────────────────────────────────
 
-/// Old downloads left in the temp folder by an update that ran: Kohako quits
+/// Old downloads left in the temp folder by an update that ran: Maru quits
 /// before the installer is done with its file, so they go at the next launch.
 fn remove_old_downloads() {
     let Ok(entries) = std::fs::read_dir(std::env::temp_dir()) else { return };
@@ -620,7 +620,7 @@ pub fn install(app: &AppHandle) {
             Ok(()) => {
                 crate::log::line(format!("update: running the {kind:?} installer for {}, quitting", release.version));
                 set_phase(&app, Phase::Installing);
-                // Long enough for the card to say so; the installer closes a Kohako still open.
+                // Long enough for the card to say so; the installer closes a Maru still open.
                 tokio::time::sleep(Duration::from_millis(1200)).await;
                 app.exit(0);
             }
@@ -816,12 +816,12 @@ mod tests {
             { "tag_name": "v0.9.0", "draft": false, "prerelease": false,
               "html_url": "https://github.com/Halfszin/melow/releases/tag/v0.9.0",
               "body": "## What's new\n\n- **WhatsApp in one click** — Mac",
-              "assets": [{ "name": "Kohako.zip", "size": 34228988,
-                "browser_download_url": "https://github.com/Halfszin/melow/releases/download/v0.9.0/Kohako.zip",
+              "assets": [{ "name": "Maru.zip", "size": 34228988,
+                "browser_download_url": "https://github.com/Halfszin/melow/releases/download/v0.9.0/Maru.zip",
                 "digest": "sha256:24175a765704082c8b2e751f8b5ccb76b1eb3440ff2fd1e9c4cbe780c2193baa" }] },
             { "tag_name": "windows-v0.5.0", "draft": false, "prerelease": false,
               "html_url": "https://github.com/Halfszin/melow/releases/tag/windows-v0.5.0",
-              "body": "Kohako for Windows 0.5.0 — Maru at the top of your screen.\n\n## What's new\n\n- **Flow dictation** on Windows — hold right Ctrl\n- Other things",
+              "body": "Maru for Windows 0.5.0 — Maru at the top of your screen.\n\n## What's new\n\n- **Flow dictation** on Windows — hold right Ctrl\n- Other things",
               "assets": [
                 { "name": "Kohako-Windows-0.5.0-setup.exe", "size": 10950620,
                   "browser_download_url": "https://github.com/Halfszin/melow/releases/download/windows-v0.5.0/Kohako-Windows-0.5.0-setup.exe",
@@ -835,7 +835,7 @@ mod tests {
                 "browser_download_url": "https://github.com/Halfszin/melow/releases/download/windows-latest/Kohako-Windows-setup.exe",
                 "digest": "sha256:e8234a092e8fe1bf6eed0395e6db13052be8fe47413949c2b7fa368467342337" }] },
             { "tag_name": "linux-v0.5.0", "draft": false, "prerelease": false,
-              "html_url": "https://github.com/Halfszin/melow/releases/tag/linux-v0.5.0", "body": "Kohako for Linux 0.5.0",
+              "html_url": "https://github.com/Halfszin/melow/releases/tag/linux-v0.5.0", "body": "Maru for Linux 0.5.0",
               "assets": [{ "name": "Kohako-Linux-0.5.0-x86_64.AppImage", "size": 107960824,
                 "browser_download_url": "https://github.com/Halfszin/melow/releases/download/linux-v0.5.0/Kohako-Linux-0.5.0-x86_64.AppImage",
                 "digest": "sha256:b59e0a8e432b782ea029cc825d37675033e7ff4069d70d376c1d268495a242af" }] },
@@ -935,11 +935,11 @@ mod tests {
         // The portable exe, a build, a folder that only looks alike.
         assert_eq!(kind(r"C:\Users\Ana\Downloads\kohako.exe", true), InstallKind::Manual);
         assert_eq!(kind(r"C:\dev\kohako\windows\target\release\kohako.exe", false), InstallKind::Manual);
-        assert_eq!(kind(r"C:\Program Files\Kohako\bin\kohako.exe", false), InstallKind::Manual);
+        assert_eq!(kind(r"C:\Program Files\Maru\bin\kohako.exe", false), InstallKind::Manual);
         assert_eq!(kind(r"C:\Users\Ana\AppData\Local\Kohako\bin\kohako-hook.exe", true), InstallKind::Manual);
         assert_eq!(kind("kohako.exe", true), InstallKind::Manual);
-        assert_eq!(install_kind(r"C:\Program Files\Kohako\kohako.exe", false, None, &[]), InstallKind::Manual);
-        assert_eq!(install_kind("/opt/Kohako/kohako", false, Some(""), &[String::new()]), InstallKind::Manual);
+        assert_eq!(install_kind(r"C:\Program Files\Maru\kohako.exe", false, None, &[]), InstallKind::Manual);
+        assert_eq!(install_kind("/opt/Maru/kohako", false, Some(""), &[String::new()]), InstallKind::Manual);
     }
 
     #[test]

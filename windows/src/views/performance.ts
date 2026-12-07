@@ -40,7 +40,8 @@ function ring(f: number | null, stroke?: string): string {
   const r = 16, w = 3.6, s = (r + w) * 2, c = s / 2, len = 2 * Math.PI * r;
   const on = f == null ? 0 : len * Math.max(0, Math.min(1, f));
   return `<svg width="${s}" height="${s}" aria-hidden="true"><circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="${w}"/>`
-    + (f == null ? "" : `<circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="${stroke ?? color(f)}" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${on.toFixed(1)} ${len.toFixed(1)}" transform="rotate(-90 ${c} ${c})"/>`)
+    // A round cap draws a dot even at 0: no arc below half a pixel.
+    + (f == null || on < 0.5 ? "" : `<circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="${stroke ?? color(f)}" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${on.toFixed(1)} ${len.toFixed(1)}" transform="rotate(-90 ${c} ${c})"/>`)
     + "</svg>";
 }
 

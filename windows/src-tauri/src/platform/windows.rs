@@ -64,20 +64,20 @@ const CREATE_NO_WINDOW: u32 = 0x0800_0000;
 
 // ── Files ─────────────────────────────────────────────────────────────────────
 
-/// %APPDATA%\Kohako — preferences.
+/// %APPDATA%\Maru — preferences.
 pub fn config_dir() -> PathBuf {
     let base = std::env::var_os("APPDATA")
         .map(PathBuf::from)
         .unwrap_or_else(|| PathBuf::from("."));
-    base.join("Kohako")
+    base.join("Maru")
 }
 
-/// %LOCALAPPDATA%\Kohako — where kohako-hook.exe, the inbox and the log live.
+/// %LOCALAPPDATA%\Maru — where kohako-hook.exe, the inbox and the log live.
 pub fn local_dir() -> PathBuf {
     let base = std::env::var_os("LOCALAPPDATA")
         .map(PathBuf::from)
         .unwrap_or_else(|| PathBuf::from("."));
-    base.join("Kohako")
+    base.join("Maru")
 }
 
 /// Where a saved image goes, best first: Pictures (also where OneDrive moves
@@ -688,7 +688,7 @@ fn bring_forward(raw: isize) -> bool {
             let _ = ShowWindow(hwnd, SW_SHOW);
         }
 
-        // The island window has WS_EX_NOACTIVATE, so clicks on it do not make Kohako
+        // The island window has WS_EX_NOACTIVATE, so clicks on it do not make Maru
         // the active foreground window. Windows blocks SetForegroundWindow unless the
         // calling thread is attached to the foreground thread or owns foreground rights.
         let fg_hwnd = GetForegroundWindow();

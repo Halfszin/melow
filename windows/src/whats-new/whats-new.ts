@@ -77,7 +77,7 @@ export interface LaunchFacts {
   /** The last version this install saw (null: none stored yet). */
   lastSeen: string | null;
   /**
-   * Signs that Kohako ran here before, for installs from before this card
+   * Signs that Maru ran here before, for installs from before this card
    * (0.5.1 stored no version): the update question answered, agent sessions
    * or decisions in the recap, dictations, notes.
    */
@@ -105,7 +105,7 @@ export function decideOnLaunch(f: LaunchFacts): LaunchDecision {
   return { show: cmp > 0 && f.hasEntry, record: true };
 }
 
-/** Whether anything shows Kohako ran here before (see LaunchFacts.usedBefore). */
+/** Whether anything shows Maru ran here before (see LaunchFacts.usedBefore). */
 export function usedBefore(facts: {
   consent: boolean | null;
   history: RecapHistory | null | undefined;
@@ -131,7 +131,7 @@ export interface Later {
 }
 
 /**
- * A newer version is out, the user let Kohako look for it, it is not being
+ * A newer version is out, the user let Maru look for it, it is not being
  * installed, and "Later" was not pressed for it in the last day.
  */
 export function updateWaiting(status: UpdateStatus, later: Later | null, nowMs: number): boolean {

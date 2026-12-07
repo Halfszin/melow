@@ -1,5 +1,5 @@
 // Copyright (c) 2026 Rhytam Biswas. MIT License, like the rest of Coucou; see android/LICENSE for the text.
-// The phone link: lets the Android app ("Kohako for Android") see the agents'
+// The phone link: lets the Android app ("Maru for Android") see the agents'
 // sessions and answer permission requests from the phone.
 // Protocol: docs/ANDROID_LINK.md.
 //
@@ -402,11 +402,11 @@ pub struct RelayStatus {
     pub has_access: bool,
     pub state: relay_client::State,
     /// The "Away from home Wi-Fi" block is shown in Settings. It stays hidden until a relay is ready to use, except for
-    /// testers who start Kohako with `KOHAKO_RELAY_SETTINGS=1`, and for a relay that is already turned on.
+    /// testers who start Maru with `KOHAKO_RELAY_SETTINGS=1`, and for a relay that is already turned on.
     pub shown: bool,
 }
 
-/// Testers start Kohako with `KOHAKO_RELAY_SETTINGS=1` to see the relay settings (docs/RELAY_DEPLOY.md).
+/// Testers start Maru with `KOHAKO_RELAY_SETTINGS=1` to see the relay settings (docs/RELAY_DEPLOY.md).
 fn relay_settings_for_testers() -> bool {
     std::env::var("KOHAKO_RELAY_SETTINGS").map(|v| v == "1").unwrap_or(false)
 }

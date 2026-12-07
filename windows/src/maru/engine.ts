@@ -67,9 +67,9 @@ const EYE_W = 0.25;
 const EYE_H = 0.27;
 const EYE_SP = 0.37;
 const EYE_P = -0.12;
-// Kohako: peach fox-cat, not the original grey Maru.
-const BASE_TOP: RGB = [1, 0.851, 0.722]; // #FFD9B8
-const BASE_BOTTOM: RGB = [0.941, 0.651, 0.451]; // #F0A673
+// Maru: a white cat (pink inner ears and cheeks).
+const BASE_TOP: RGB = [0.929, 0.929, 0.937]; // #EDEDEF
+const BASE_BOTTOM: RGB = [0.769, 0.773, 0.792]; // #C4C5CA
 const INK = "rgb(58,34,26)"; // #3A221A
 const EAR_INNER = "rgb(255,160,170)";
 const NOSE = "rgb(232,96,110)";
@@ -202,7 +202,7 @@ export class BotEngine {
   /** Solid body colour for mini bots / integration pills (null = Maru gradient). */
   bodyColor: RGB | null = null;
   /**
-   * A new Kohako waits (whats-new/whats-new.ts): while Maru is idle or asleep
+   * A new Maru waits (whats-new/whats-new.ts): while Maru is idle or asleep
    * he wears the up-arrow badge. The island turns his body blue alongside.
    */
   private updateHint: RGB | null = null;
@@ -1073,7 +1073,7 @@ export class BotEngine {
         break;
       case "pill": {
         const hh = Math.max(h * this.open, w * 0.3);
-        // Kohako: round eyes with a sparkle while they are open.
+        // Maru: round eyes with a sparkle while they are open.
         const ww = w * 1.15;
         x.beginPath();
         x.ellipse(0, 0, ww / 2, Math.max(hh, w * 0.3) / 2 * 1.05, 0, 0, Math.PI * 2);
@@ -1331,7 +1331,7 @@ export class BotEngine {
         }
       }
     } else if (badge.kind === "arrow") {
-      // The "!" badge's ring and disc, with a white up-arrow: a new Kohako is out.
+      // The "!" badge's ring and disc, with a white up-arrow: a new Maru is out.
       x.fillStyle = "#000";
       x.beginPath();
       x.arc(0, 0, R * 0.3, 0, Math.PI * 2);

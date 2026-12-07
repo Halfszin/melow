@@ -390,8 +390,8 @@ export class UploadCanvas {
         const w = R * 0.32;
         const h = R * 0.74 * ek;
         const eg = ctx.createLinearGradient(w, -h, -w, 0);
-        eg.addColorStop(0, "#FFD9B8");
-        eg.addColorStop(1, "#F0A673");
+        eg.addColorStop(0, "#EDEDEF");
+        eg.addColorStop(1, "#C4C5CA");
         ctx.fillStyle = eg;
         ear(w, h);
         ctx.fill();
@@ -406,8 +406,8 @@ export class UploadCanvas {
 
     // Body.
     const bg = ctx.createLinearGradient(rx * 0.7, -ry * 0.9, -rx * 0.8, ry * 0.9);
-    bg.addColorStop(0, "#FFD9B8");
-    bg.addColorStop(1, "#F0A673");
+    bg.addColorStop(0, "#EDEDEF");
+    bg.addColorStop(1, "#C4C5CA");
     ctx.fillStyle = bg;
     ctx.fill();
 

@@ -41,7 +41,7 @@ pub struct PillState {
     pub enabled: bool,
     /// The user chose to hide the resting pill: it shows only while something happens.
     pub hide_idle: bool,
-    /// « OK Kohako » is talking with you.
+    /// « OK Maru » is talking with you.
     pub voice: Option<crate::voice::VoiceView>,
 }
 
@@ -100,7 +100,7 @@ pub fn setup(app: &AppHandle) {
         let park = cfg!(windows);
         let mut builder = WebviewWindowBuilder::new(app, LABEL, page_url(app))
             .additional_browser_args(crate::BROWSER_ARGS)
-            .title("Kohako")
+            .title("Maru")
             .inner_size(BOTTOM.0, BOTTOM.1)
             .resizable(cfg!(target_os = "linux"))
             .decorations(false)

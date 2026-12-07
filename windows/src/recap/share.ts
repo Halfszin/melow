@@ -30,7 +30,7 @@ const T = {
   get longestSession() { return t("Longest session"); },
   get approved() { return t("Approved"); },
   get denied() { return t("Denied"); },
-  footer: "Kohako · github.com/Halfszin/melow",
+  footer: "Maru · github.com/Halfszin/melow",
 };
 
 /**
@@ -175,7 +175,7 @@ export function renderShareImage(s: WeeklySummary, hideProjects: boolean): HTMLC
   const MARU = 220;
   const MARU_DRAW = 320;
   const blockH =
-    MARU + 20 + 62 + 6 + 36 + 14 + 29 + 80 + // Maru, Kohako, title, range
+    MARU + 20 + 62 + 6 + 36 + 14 + 29 + 80 + // Maru, Maru, title, range
     110 + 6 + 26 + // time + caption
     56 + 94 + // stat row
     (hasLines ? 24 + 34 : 0) +
@@ -191,7 +191,7 @@ export function renderShareImage(s: WeeklySummary, hideProjects: boolean): HTMLC
   x.fillStyle = INK;
   x.textAlign = "center";
   font(x, 900, 52);
-  x.fillText("Kohako", cx, y);
+  x.fillText("Maru", cx, y);
   y += 62 + 6;
 
   x.fillStyle = DIM;

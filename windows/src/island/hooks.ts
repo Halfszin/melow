@@ -171,7 +171,7 @@ interface HookPayload {
   kohako_diff_truncated?: boolean;
   /** Optional agent tag: lowercase, digits and hyphens, ≤ 24 chars. */
   kohako_agent?: string;
-  /** "agy_pre_tool": an Antigravity command Kohako may show on the card (agents.ts). */
+  /** "agy_pre_tool": an Antigravity command Maru may show on the card (agents.ts). */
   kohako_kind?: string;
   /** Hermes: where the session runs (telegram, discord…; "cli" in a terminal). */
   platform?: string;
@@ -649,7 +649,7 @@ function handleHook(island: Island, payload: HookPayload) {
         ...(questions ? { questions } : {}),
       };
 
-      // Kohako answers within 108 s or not at all; after that the terminal has
+      // Maru answers within 108 s or not at all; after that the terminal has
       // taken over and the card would be lying.
       armRequestTimeout(island, requestId);
       Sound.play(view);

@@ -1,4 +1,4 @@
-# Kohako — guia para agentes de IA
+# Maru — guia para agentes de IA
 
 Fork do Coucou só com Windows/Linux e Android; o app de Mac e o de iPhone foram removidos. Maru, um personagem animado numa ilha no topo da tela, mostra as sessões de agentes de IA (Claude Code, Gemini CLI, Antigravity e outros) e deixa aprovar, responder, conversar e soltar arquivos. O app Android conversa com o computador pela conexão com o celular.
 

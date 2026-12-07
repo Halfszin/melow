@@ -1,10 +1,10 @@
 // What's new after an update — when the card opens. Once per version, a few
-// seconds after Kohako starts (after the greeting), and only when nothing
+// seconds after Maru starts (after the greeting), and only when nothing
 // waits in the island: a permission or a question always comes first, and
 // another card the user is reading is never replaced. The rules are in
 // whats-new.ts; the card is views/whatsnew.ts.
 //
-// The numbers of "Your Kohako so far" are read from this computer (the
+// The numbers of "Your Maru so far" are read from this computer (the
 // recap, Flow, the Notetaker) at that moment; nothing goes out.
 
 import { Bridge, IS_TAURI } from "../core/bridge";
@@ -59,7 +59,7 @@ class WhatsNewController {
   private host: WhatsNewHost | null = null;
   private started = false;
 
-  /** At launch, once: show the card if Kohako was just updated. */
+  /** At launch, once: show the card if Maru was just updated. */
   async launch(host: WhatsNewHost) {
     if (this.started) return;
     this.started = true;

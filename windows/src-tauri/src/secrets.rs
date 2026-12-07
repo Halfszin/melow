@@ -8,7 +8,7 @@ use keyring::Entry;
 
 const SERVICE: &str = "io.github.halfszin.kohako";
 
-/// Every key Kohako may store. Anything outside this list is refused.
+/// Every key Maru may store. Anything outside this list is refused.
 pub const KNOWN_KEYS: &[&str] = &[
     "anthropic-api-key",
     "openai-api-key",
@@ -27,7 +27,7 @@ pub const KNOWN_KEYS: &[&str] = &[
     "resend-api-key",
     "notion-api-key",
     "calcom-api-key",
-    // « OK Kohako »'s answers in an ElevenLabs voice.
+    // « OK Maru »'s answers in an ElevenLabs voice.
     "elevenlabs-api-key",
 ];
 
