@@ -63,9 +63,11 @@ pub fn site_name(host: &str) -> String {
     let host = host.trim().trim_start_matches("https://").trim_start_matches("http://");
     let host = host.split('/').next().unwrap_or(host).to_ascii_lowercase();
     let host = host.trim_start_matches("www.").trim_start_matches("web.").trim_start_matches("m.");
-    const KNOWN: [(&str, &str); 7] = [
+    const KNOWN: [(&str, &str); 8] = [
         ("whatsapp.", "WhatsApp"), ("mail.google.", "Gmail"), ("youtube.", "YouTube"), ("github.", "GitHub"),
         ("linkedin.", "LinkedIn"), ("teams.microsoft.", "Teams"), ("outlook.", "Outlook"),
+        // Claude Duet and the rest of claude.ai.
+        ("claude.", "Claude"),
     ];
     if let Some((_, name)) = KNOWN.iter().find(|(k, _)| host.starts_with(k)) {
         return name.to_string();
@@ -416,6 +418,7 @@ mod tests {
         let plain = "<toast><text>Ana</text><text>oi</text><text>discord.com</text></toast>";
         assert_eq!(toast("Chrome", plain), Some(Toast { app: "Discord".into(), title: "Ana".into(), body: "oi".into() }));
         assert_eq!(site_name("mail.google.com"), "Gmail");
+        assert_eq!(site_name("claude.ai"), "Claude");
         assert_eq!(site_name("https://www.example.org/x"), "Example");
         // Another app's last line is left alone.
         let slack = "<toast><text>Ana</text><text>see example.com</text></toast>";

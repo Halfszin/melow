@@ -7758,6 +7758,36 @@
       "tr": "Sadece oyunlar değil; videolar, slaytlar ve tam ekrandaki diğer uygulamalar da.",
       "ko": "게임뿐 아니라 동영상, 슬라이드 등 전체 화면인 모든 앱에서도요.",
       "ja": "ゲームだけでなく、動画やスライドなど全画面のほかのアプリでも。"
+    },
+    "Notifications": {
+      "zh-Hans": "通知",
+      "hi": "सूचनाएँ",
+      "es": "Notificaciones",
+      "ar": "الإشعارات",
+      "fr": "Notifications",
+      "bn": "বিজ্ঞপ্তি",
+      "pt-BR": "Notificações",
+      "ru": "Уведомления",
+      "id": "Notifikasi",
+      "de": "Benachrichtigungen",
+      "tr": "Bildirimler",
+      "ko": "알림",
+      "ja": "通知"
+    },
+    "No notifications yet": {
+      "zh-Hans": "还没有通知",
+      "hi": "अभी कोई सूचना नहीं",
+      "es": "Aún no hay notificaciones",
+      "ar": "لا إشعارات بعد",
+      "fr": "Pas encore de notification",
+      "bn": "এখনো কোনো বিজ্ঞপ্তি নেই",
+      "pt-BR": "Nenhuma notificação ainda",
+      "ru": "Уведомлений пока нет",
+      "id": "Belum ada notifikasi",
+      "de": "Noch keine Benachrichtigungen",
+      "tr": "Henüz bildirim yok",
+      "ko": "아직 알림이 없어요",
+      "ja": "まだ通知はありません"
     }
   }
 }

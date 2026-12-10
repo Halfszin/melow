@@ -9,6 +9,7 @@ import { Sound } from "../core/sound";
 import { State } from "../core/state";
 import type { Island } from "./island";
 import type { SystemStats } from "../views/performance";
+import { remember } from "../core/notices";
 
 const GITHUB = "integration_github";
 
@@ -60,6 +61,10 @@ let toastTimer: number | undefined;
 
 /** A Windows notification shows on the island for 5 s, unless something else is open there. */
 function handleWindowsNotification(island: Island, n: WindowsToast) {
+  // Every one goes into the history, even while paused, so nothing is lost.
+  State.notices = remember(State.notices, n, Date.now());
+  if (!(State.mode === "expanded" && State.view === "notices")) State.noticesUnread++;
+  State.notify();
   if (State.paused) return;
   // Folded: the closed island shows it (Maru + the app's icon). Open: the note, if nothing else is up.
   if (island.showToast(n)) return;

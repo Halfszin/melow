@@ -297,6 +297,87 @@ body {
   color: #f4505e;
 }
 
+/* The notification history. */
+.notices-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.notices-clear {
+  padding: 3px 10px;
+  font-size: 11.5px;
+}
+
+.notices-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 6px;
+  max-height: 150px;
+  overflow-y: auto;
+}
+
+.notice-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 2px;
+  font-size: 12.5px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.notice-icon {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  object-fit: contain;
+}
+
+.notice-text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--dim);
+}
+
+.notice-text b {
+  color: var(--ink);
+  font-weight: 650;
+}
+
+.notice-when {
+  flex: none;
+  font-size: 11px;
+  color: var(--dim-2);
+}
+
+.notices-empty {
+  padding: 18px 0;
+}
+
+/* How many notifications arrived since the history was opened. */
+.tab {
+  position: relative;
+}
+
+.tab-count {
+  position: absolute;
+  top: -2px;
+  right: -4px;
+  min-width: 15px;
+  height: 15px;
+  padding: 0 4px;
+  border-radius: 8px;
+  background: #f4505e;
+  color: #fff;
+  font: 700 9.5px/15px var(--font);
+  text-align: center;
+}
+
 /* The Performance tab: four rings, a value, its name, a detail line. */
 .perf-grid {
   display: grid;

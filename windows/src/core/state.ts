@@ -1,5 +1,6 @@
 // App state — mirror of AppState.swift (the parts the island needs).
 
+import type { Notice } from "./notices";
 import type { SystemStats } from "../views/performance";
 import type { BotEmoteName, BotStateName, IslandMode, IslandViewName } from "./layout";
 import type { EyeShape } from "../maru/engine";
@@ -275,6 +276,10 @@ class AppState {
   battery: { pct: number; charging: boolean } | null = null;
   /** CPU, GPU, RAM and temperatures (src-tauri/src/sysmon.rs), every 3 s. */
   system: SystemStats | null = null;
+  /** The notification history (core/notices.ts), newest first; memory only. */
+  notices: Notice[] = [];
+  /** Notifications that arrived since the history was last looked at. */
+  noticesUnread = 0;
   /** Codex's limits, from `codex app-server` (null until it has answered). */
   codexPlanUsage: CodexPlanUsage | null = null;
   /** A plan card is open in place of the overview's left card. */

@@ -14,20 +14,9 @@ import {
   type BotEmoteName, type IslandMode, type IslandViewName,
 } from "../core/layout";
 import { Sound } from "../core/sound";
-import whatsappIcon from "../assets/apps/whatsapp.svg";
-import discordIcon from "../assets/apps/discord.svg";
-import outlookIcon from "../assets/apps/outlook.svg";
-import gmailIcon from "../assets/apps/gmail.svg";
+import { appIcon } from "./app-icons";
 import type { WindowsToast } from "./integrations";
 
-/** A Windows notification's app → its icon on Maru's corner; the others get a bell. */
-const APP_ICONS: Record<string, string> = {
-  whatsapp: whatsappIcon, discord: discordIcon, outlook: outlookIcon, gmail: gmailIcon,
-};
-const BELL_ICON = "data:image/svg+xml," + encodeURIComponent(
-  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><rect width="24" height="24" rx="7" fill="#3b3e45"/>'
-  + '<path d="M8 10a4 4 0 1 1 8 0c0 4.5 2 6 2 6H6s2-1.5 2-6M10.6 18.5a1.5 1.5 0 0 0 2.8 0" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-);
 /** A notification in the closed island: a taller strip, a bigger Maru, room for the message. */
 const TOAST_H = 36;
 const TOAST_BOT_D = 24;
@@ -1105,7 +1094,7 @@ export class Island {
    */
   showToast(n: WindowsToast): boolean {
     if (State.mode !== "hidden" || !this.closedShows) return false;
-    this.toast = { who: n.title, msg: n.body, icon: APP_ICONS[n.app.toLowerCase()] ?? BELL_ICON };
+    this.toast = { who: n.title, msg: n.body, icon: appIcon(n.app) };
     this.closedKey = "";
     this.updateClosed();
     this.updateBotTargets();

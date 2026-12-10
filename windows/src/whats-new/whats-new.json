@@ -2,6 +2,81 @@
   "about": "What's new, shown once in the island after Maru updates itself (src/whats-new/). Every Windows and Linux release adds its entry here, in the 14 languages: 1 to 4 items, a short title and one line each, an icon from scripts/test-whats-new.py. python3 scripts/test-whats-new.py checks it.",
   "releases": [
     {
+      "version": "0.8.1",
+      "items": [
+        {
+          "icon": "bell",
+          "title": {
+            "en": "Notification history",
+            "zh-Hans": "通知历史",
+            "hi": "सूचनाओं का इतिहास",
+            "es": "Historial de notificaciones",
+            "ar": "سجل الإشعارات",
+            "fr": "Historique des notifications",
+            "bn": "বিজ্ঞপ্তির ইতিহাস",
+            "pt-BR": "Histórico de notificações",
+            "ru": "История уведомлений",
+            "id": "Riwayat notifikasi",
+            "de": "Benachrichtigungsverlauf",
+            "tr": "Bildirim geçmişi",
+            "ko": "알림 기록",
+            "ja": "通知の履歴"
+          },
+          "detail": {
+            "en": "The bell in the island keeps what you missed; it stays on this computer, in memory.",
+            "zh-Hans": "岛上的铃铛保存你错过的通知，只在这台电脑的内存里。",
+            "hi": "आइलैंड की घंटी वह रखती है जो आपसे छूट गया; सिर्फ़ इस कंप्यूटर की मेमोरी में।",
+            "es": "La campana de la isla guarda lo que te perdiste, solo en la memoria de este equipo.",
+            "ar": "يحتفظ جرس الجزيرة بما فاتك، في ذاكرة هذا الكمبيوتر فقط.",
+            "fr": "La cloche de l'île garde ce que tu as manqué, en mémoire sur cet ordinateur.",
+            "bn": "আইল্যান্ডের ঘণ্টা আপনার মিস করা বিজ্ঞপ্তি রাখে, শুধু এই কম্পিউটারের মেমরিতে।",
+            "pt-BR": "O sino da ilha guarda o que você perdeu, só na memória deste computador.",
+            "ru": "Колокольчик на острове хранит пропущенное — только в памяти этого компьютера.",
+            "id": "Lonceng di pulau menyimpan yang terlewat, hanya di memori komputer ini.",
+            "de": "Die Glocke auf der Insel hebt Verpasstes auf, nur im Speicher dieses Computers.",
+            "tr": "Adadaki zil kaçırdıklarınızı tutar, yalnızca bu bilgisayarın belleğinde.",
+            "ko": "아일랜드의 종이 놓친 알림을 이 컴퓨터 메모리에만 보관해요.",
+            "ja": "アイランドのベルが見逃した通知を、この PC のメモリにだけ残します。"
+          }
+        },
+        {
+          "icon": "sparkles",
+          "title": {
+            "en": "Claude Duet on the island",
+            "zh-Hans": "岛上的 Claude Duet",
+            "hi": "आइलैंड पर Claude Duet",
+            "es": "Claude Duet en la isla",
+            "ar": "Claude Duet على الجزيرة",
+            "fr": "Claude Duet sur l'île",
+            "bn": "আইল্যান্ডে Claude Duet",
+            "pt-BR": "Claude Duet na ilha",
+            "ru": "Claude Duet на острове",
+            "id": "Claude Duet di pulau",
+            "de": "Claude Duet auf der Insel",
+            "tr": "Adada Claude Duet",
+            "ko": "아일랜드에 Claude Duet",
+            "ja": "アイランドに Claude Duet"
+          },
+          "detail": {
+            "en": "Its messages from claude.ai show as \"Claude\", with their own icon.",
+            "zh-Hans": "来自 claude.ai 的消息显示为“Claude”，并带有自己的图标。",
+            "hi": "claude.ai से आए संदेश \"Claude\" नाम और अपने आइकन के साथ दिखते हैं।",
+            "es": "Sus mensajes de claude.ai aparecen como \"Claude\", con su icono.",
+            "ar": "تظهر رسائله من claude.ai باسم \"Claude\" وبأيقونتها.",
+            "fr": "Ses messages de claude.ai s'affichent comme « Claude », avec leur icône.",
+            "bn": "claude.ai থেকে আসা বার্তা \"Claude\" নামে, নিজের আইকনসহ দেখায়।",
+            "pt-BR": "As mensagens dele pelo claude.ai aparecem como \"Claude\", com ícone próprio.",
+            "ru": "Его сообщения с claude.ai видны как «Claude» со своим значком.",
+            "id": "Pesannya dari claude.ai tampil sebagai \"Claude\" dengan ikonnya.",
+            "de": "Seine Nachrichten von claude.ai erscheinen als „Claude“ mit eigenem Symbol.",
+            "tr": "claude.ai'den gelen mesajları kendi simgesiyle \"Claude\" olarak görünür.",
+            "ko": "claude.ai에서 온 메시지가 고유 아이콘과 함께 \"Claude\"로 보여요.",
+            "ja": "claude.ai からのメッセージが専用アイコン付きの「Claude」として表示。"
+          }
+        }
+      ]
+    },
+    {
       "version": "0.8.0",
       "items": [
         {

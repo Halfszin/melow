@@ -2,6 +2,7 @@
 // colours and wording are copied from the Swift views so both platforms read
 // identically.
 
+import { buildNotices } from "./notices";
 import { buildPerformance } from "./performance";
 import { h, svg, clear, dot } from "./dom";
 import { ICONS } from "./icons";
@@ -137,6 +138,15 @@ export function buildHeader(actions: ViewActions): ViewHost {
     svg(ICONS.gauge, 18, { stroke: 1.8 }),
   );
 
+  // The notification history, with how many arrived since it was last opened.
+  const noticesCount = h("span", { class: "tab-count" });
+  const tabNotices = h(
+    "button",
+    { class: "tab", title: tl("Notifications"), onclick: () => go("notices") },
+    svg(ICONS.bell, 18, { stroke: 1.8 }),
+    noticesCount,
+  );
+
   const gearBtn = h("button", { title: tl("Settings"), onclick: () => go("settings") }, svg(ICONS.gearLine, 18, { stroke: 1.6 }));
   const soundBtn = h("button", { title: tl("Mute"), onclick: () => actions.toggleSound() }, svg(ICONS.speakerLine, 18, { stroke: 1.6 }));
   // Folds back to the compact island now, without waiting for the timer (the
@@ -156,7 +166,7 @@ export function buildHeader(actions: ViewActions): ViewHost {
   const el = h(
     "div",
     { id: "header" },
-    h("div", { class: "tabs" }, tabHome, tabChat, tabDrop, tabLaunch, tabPerf),
+    h("div", { class: "tabs" }, tabHome, tabChat, tabDrop, tabLaunch, tabPerf, tabNotices),
     h("div", { class: "header-actions" }, planPills, gearBtn, soundBtn, closeBtn),
   );
   const headerActions = el.lastElementChild as HTMLElement;
@@ -170,6 +180,10 @@ export function buildHeader(actions: ViewActions): ViewHost {
       tabDrop.classList.toggle("on", v === "upload");
       tabLaunch.classList.toggle("on", v === "launch");
       tabPerf.classList.toggle("on", v === "performance");
+      tabNotices.classList.toggle("on", v === "notices");
+      const unread = v === "notices" ? 0 : State.noticesUnread;
+      noticesCount.textContent = unread > 9 ? "9+" : String(unread);
+      noticesCount.style.display = unread ? "" : "none";
       gearBtn.classList.toggle("on", v === "settings");
       clear(gearBtn);
       gearBtn.append(v === "settings" ? svg(ICONS.gearFill, 18) : svg(ICONS.gearLine, 18, { stroke: 1.6 }));
@@ -891,6 +905,7 @@ export function buildViews(
   map.set("whatsNew", buildWhatsNew());
   map.set("launch", buildLaunch(actions));
   map.set("performance", buildPerformance());
+  map.set("notices", buildNotices());
   // Not in the Windows v1: sending a file by email, window attach + web result.
   map.set("mail", buildPlaceholder(tl("Sending by email isn't in this version."), ""));
   map.set("searching", buildPlaceholder(tl("Claude is searching…"), ""));

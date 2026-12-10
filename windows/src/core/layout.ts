@@ -27,7 +27,8 @@ export type IslandViewName =
   | "update"
   | "whatsNew"
   | "launch"
-  | "performance";
+  | "performance"
+  | "notices";
 
 export type BotStateName =
   | "idle"
@@ -106,6 +107,8 @@ export const VIEW_LAYOUTS: Record<IslandViewName, ViewLayout> = {
   launch: { height: 160, botX: 58, botY: null, botDiameter: 52, agentMode: "none" },
   // CPU, GPU, RAM and temperature: Maru on the left, four rings.
   performance: { height: 160, botX: 58, botY: null, botDiameter: 52, agentMode: "none" },
+  // The notification history: a taller card, for a few rows of it.
+  notices: { height: 236, botX: 58, botY: null, botDiameter: 52, agentMode: "none" },
 };
 
 // The upload views above are only the fallback geometry. Once a file is actually
