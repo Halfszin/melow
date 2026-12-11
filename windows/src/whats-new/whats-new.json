@@ -2,6 +2,46 @@
   "about": "What's new, shown once in the island after Maru updates itself (src/whats-new/). Every Windows and Linux release adds its entry here, in the 14 languages: 1 to 4 items, a short title and one line each, an icon from scripts/test-whats-new.py. python3 scripts/test-whats-new.py checks it.",
   "releases": [
     {
+      "version": "0.8.2",
+      "items": [
+        {
+          "icon": "bug",
+          "title": {
+            "en": "Your settings are back",
+            "zh-Hans": "你的设置回来了",
+            "hi": "आपकी सेटिंग्स वापस आ गईं",
+            "es": "Tus ajustes vuelven",
+            "ar": "عادت إعداداتك",
+            "fr": "Tes réglages sont de retour",
+            "bn": "আপনার সেটিংস ফিরে এসেছে",
+            "pt-BR": "Seus ajustes voltaram",
+            "ru": "Ваши настройки вернулись",
+            "id": "Pengaturan Anda kembali",
+            "de": "Deine Einstellungen sind zurück",
+            "tr": "Ayarlarınız geri geldi",
+            "ko": "설정이 돌아왔어요",
+            "ja": "設定が戻りました"
+          },
+          "detail": {
+            "en": "0.8.0 looked for them in a new folder after the rename to Maru; they are read from the old one again.",
+            "zh-Hans": "改名为 Maru 后，0.8.0 在新文件夹里找设置；现在又从原来的文件夹读取。",
+            "hi": "Maru नाम होने के बाद 0.8.0 नए फ़ोल्डर में ढूँढ रहा था; अब फिर पुराने फ़ोल्डर से पढ़ता है।",
+            "es": "Tras el cambio a Maru, la 0.8.0 los buscaba en otra carpeta; vuelven a leerse de la antigua.",
+            "ar": "بعد تغيير الاسم إلى Maru بحث 0.8.0 عنها في مجلد جديد؛ تُقرأ الآن من المجلد القديم.",
+            "fr": "Après le passage à Maru, la 0.8.0 les cherchait ailleurs ; ils sont relus depuis l'ancien dossier.",
+            "bn": "Maru নাম হওয়ার পর 0.8.0 নতুন ফোল্ডারে খুঁজছিল; এখন আবার পুরনো ফোল্ডার থেকে পড়ে।",
+            "pt-BR": "Depois da troca para Maru, a 0.8.0 procurava numa pasta nova; agora volta a ler da pasta antiga.",
+            "ru": "После переименования в Maru версия 0.8.0 искала их в новой папке; теперь снова читает из старой.",
+            "id": "Setelah ganti nama ke Maru, 0.8.0 mencarinya di folder baru; kini dibaca lagi dari folder lama.",
+            "de": "Nach der Umbenennung suchte 0.8.0 sie in einem neuen Ordner; sie kommen wieder aus dem alten.",
+            "tr": "Maru adına geçişte 0.8.0 onları yeni klasörde arıyordu; artık yine eski klasörden okunuyor.",
+            "ko": "Maru로 이름을 바꾼 뒤 0.8.0이 새 폴더를 찾았지만, 이제 다시 기존 폴더에서 읽어요.",
+            "ja": "Maru への改名後 0.8.0 は新しいフォルダーを見ていましたが、元のフォルダーから読み直します。"
+          }
+        }
+      ]
+    },
+    {
       "version": "0.8.1",
       "items": [
         {

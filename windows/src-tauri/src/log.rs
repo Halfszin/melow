@@ -1,4 +1,4 @@
-// Small append-only log at %LOCALAPPDATA%\Maru\kohako.log (Windows) or
+// Small append-only log at %LOCALAPPDATA%\Kohako\kohako.log (Windows) or
 // ~/.local/share/kohako/kohako.log (Linux) — the equivalent of nbLog() in
 // HookServer.swift. Nothing leaves the machine.
 

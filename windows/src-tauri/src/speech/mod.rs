@@ -4,7 +4,7 @@
 //
 // Nothing is downloaded until the user clicks Download in Maru → Settings.
 // The files come from Hugging Face at a pinned revision, are checked against
-// their SHA-256 and kept in %LOCALAPPDATA%\Maru\Models (Windows) or
+// their SHA-256 and kept in %LOCALAPPDATA%\Kohako\Models (Windows) or
 // ~/.local/share/kohako/Models (Linux). From then on everything runs offline.
 
 pub mod audio;

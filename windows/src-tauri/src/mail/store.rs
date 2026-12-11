@@ -1,6 +1,6 @@
 // The Mail section's settings, the journal of what Maru sorted, what it sent for the chat,
 // and the messages the automatic sorting already looked at. Small JSON files in
-// %APPDATA%\Maru\mail, on this computer only (MailTriageStore.swift on the Mac).
+// %APPDATA%\Kohako\mail, on this computer only (MailTriageStore.swift on the Mac).
 
 use std::path::PathBuf;
 

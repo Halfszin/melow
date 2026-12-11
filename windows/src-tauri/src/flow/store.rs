@@ -1,6 +1,6 @@
 // Everything the Maru window shows and edits about dictation: the history,
 // the numbers, the dictionary, the snippets, the styles and the preferences.
-// Small JSON files in the app's folder (%LOCALAPPDATA%\Maru\Flow or
+// Small JSON files in the app's folder (%LOCALAPPDATA%\Kohako\Flow or
 // ~/.local/share/kohako/Flow), on this computer only. Port of FlowStore.swift.
 
 use std::collections::{BTreeMap, HashSet};

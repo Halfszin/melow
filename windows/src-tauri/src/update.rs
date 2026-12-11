@@ -8,7 +8,7 @@
 // `GET /repos/Halfszin/melow/releases`, no cookies, nothing about the user.
 //
 // Windows: the installer this copy came from — the per-user setup.exe in
-// %LOCALAPPDATA%\Maru, the per-machine .msi under Program Files — is
+// %LOCALAPPDATA%\Kohako, the per-machine .msi under Program Files — is
 // downloaded from GitHub only (redirects to github.com, api.github.com and
 // *.githubusercontent.com, nothing else), checked against the SHA-256 GitHub
 // publishes for that asset, then run; Maru quits and the installer starts it
@@ -189,9 +189,9 @@ pub fn parse_digest(digest: &str) -> Option<String> {
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub enum InstallKind {
-    /// The per-user setup.exe (NSIS): %LOCALAPPDATA%\Maru.
+    /// The per-user setup.exe (NSIS): %LOCALAPPDATA%\Kohako.
     Setup,
-    /// The per-machine .msi (WiX): Program Files\Maru.
+    /// The per-machine .msi (WiX): Program Files\Kohako.
     Msi,
     /// Anything else — the portable exe, a build, Linux: the release page only.
     Manual,
@@ -203,8 +203,8 @@ fn win_path(p: &str) -> String {
 }
 
 /// The installer that put `exe` where it is, from its folder alone: Tauri's
-/// NSIS installer (per user) uses %LOCALAPPDATA%\Maru, its MSI (per machine)
-/// Program Files\Maru. `has_uninstaller` is whether NSIS's uninstall.exe sits
+/// NSIS installer (per user) uses %LOCALAPPDATA%\Kohako, its MSI (per machine)
+/// Program Files\Kohako. `has_uninstaller` is whether NSIS's uninstall.exe sits
 /// next to it, so a portable exe someone copied into that folder isn't taken
 /// for an installed one.
 #[cfg_attr(not(windows), allow(dead_code))]
@@ -935,10 +935,10 @@ mod tests {
         // The portable exe, a build, a folder that only looks alike.
         assert_eq!(kind(r"C:\Users\Ana\Downloads\kohako.exe", true), InstallKind::Manual);
         assert_eq!(kind(r"C:\dev\kohako\windows\target\release\kohako.exe", false), InstallKind::Manual);
-        assert_eq!(kind(r"C:\Program Files\Maru\bin\kohako.exe", false), InstallKind::Manual);
+        assert_eq!(kind(r"C:\Program Files\Kohako\bin\kohako.exe", false), InstallKind::Manual);
         assert_eq!(kind(r"C:\Users\Ana\AppData\Local\Kohako\bin\kohako-hook.exe", true), InstallKind::Manual);
         assert_eq!(kind("kohako.exe", true), InstallKind::Manual);
-        assert_eq!(install_kind(r"C:\Program Files\Maru\kohako.exe", false, None, &[]), InstallKind::Manual);
+        assert_eq!(install_kind(r"C:\Program Files\Kohako\kohako.exe", false, None, &[]), InstallKind::Manual);
         assert_eq!(install_kind("/opt/Maru/kohako", false, Some(""), &[String::new()]), InstallKind::Manual);
     }
 

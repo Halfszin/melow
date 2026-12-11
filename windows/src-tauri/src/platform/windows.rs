@@ -64,20 +64,22 @@ const CREATE_NO_WINDOW: u32 = 0x0800_0000;
 
 // ── Files ─────────────────────────────────────────────────────────────────────
 
-/// %APPDATA%\Maru — preferences.
+/// %APPDATA%\Kohako — preferences. The folder keeps its old name though the app
+/// is called Maru now: renaming it would leave every install without its settings.
 pub fn config_dir() -> PathBuf {
     let base = std::env::var_os("APPDATA")
         .map(PathBuf::from)
         .unwrap_or_else(|| PathBuf::from("."));
-    base.join("Maru")
+    base.join("Kohako")
 }
 
-/// %LOCALAPPDATA%\Maru — where kohako-hook.exe, the inbox and the log live.
+/// %LOCALAPPDATA%\Kohako — where kohako-hook.exe, the inbox and the log live
+/// (the installer's folder too). Keeps its old name, as `config_dir`.
 pub fn local_dir() -> PathBuf {
     let base = std::env::var_os("LOCALAPPDATA")
         .map(PathBuf::from)
         .unwrap_or_else(|| PathBuf::from("."));
-    base.join("Maru")
+    base.join("Kohako")
 }
 
 /// Where a saved image goes, best first: Pictures (also where OneDrive moves
@@ -991,6 +993,13 @@ pub fn set_pill_input(_win: &WebviewWindow, _rects: Vec<(f64, f64, f64, f64)>) {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn the_data_folders_keep_their_name_across_the_rename() {
+        // Settings, the hook relay and the inbox live there: a new name would lose them.
+        assert!(config_dir().ends_with("Kohako"));
+        assert!(local_dir().ends_with("Kohako"));
+    }
 
     #[test]
     fn ensure_private_dir_applies_protected_owner_dacl() {
