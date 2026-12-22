@@ -2,6 +2,116 @@
   "about": "What's new, shown once in the island after Maru updates itself (src/whats-new/). Every Windows and Linux release adds its entry here, in the 14 languages: 1 to 4 items, a short title and one line each, an icon from scripts/test-whats-new.py. python3 scripts/test-whats-new.py checks it.",
   "releases": [
     {
+      "version": "0.9.0",
+      "items": [
+        {
+          "icon": "bell",
+          "title": {
+            "en": "Reminders",
+            "zh-Hans": "提醒",
+            "hi": "रिमाइंडर",
+            "es": "Recordatorios",
+            "ar": "التذكيرات",
+            "fr": "Rappels",
+            "bn": "রিমাইন্ডার",
+            "pt-BR": "Lembretes",
+            "ru": "Напоминания",
+            "id": "Pengingat",
+            "de": "Erinnerungen",
+            "tr": "Hatırlatıcılar",
+            "ko": "리마인더",
+            "ja": "リマインダー"
+          },
+          "detail": {
+            "en": "Type \"remind me to call the bank at 3pm\" in the chat; Maru warns you with a sound.",
+            "zh-Hans": "在聊天中输入“下午3点提醒我给银行打电话”，Maru 会响铃提醒你。",
+            "hi": "चैट में \"3 बजे बैंक को कॉल करना याद दिलाओ\" लिखें; Maru आवाज़ के साथ बताएगा।",
+            "es": "Escribe \"recuérdame llamar al banco a las 15h\" en el chat; Maru te avisa con un sonido.",
+            "ar": "اكتب \"ذكرني بالاتصال بالبنك الساعة 3\" في الدردشة؛ ينبهك Maru بصوت.",
+            "fr": "Tape « rappelle-moi d'appeler la banque à 15h » dans le chat ; Maru te prévient avec un son.",
+            "bn": "চ্যাটে \"৩টায় ব্যাংকে ফোন করতে মনে করিয়ে দাও\" লিখুন; Maru শব্দ করে জানাবে।",
+            "pt-BR": "Digite \"me lembre de ligar pro banco às 15h\" no chat; o Maru avisa com som na ilha.",
+            "ru": "Напишите в чате «напомни позвонить в банк в 15:00»; Maru предупредит звуком.",
+            "id": "Ketik \"ingatkan aku menelepon bank jam 3\" di chat; Maru memberi tahu dengan suara.",
+            "de": "Schreib „erinnere mich, um 15 Uhr die Bank anzurufen“ in den Chat; Maru meldet sich mit Ton.",
+            "tr": "Sohbete \"saat 15'te bankayı aramayı hatırlat\" yazın; Maru sesle uyarır.",
+            "ko": "채팅에 \"3시에 은행에 전화하라고 알려줘\"라고 입력하면 Maru가 소리로 알려줘요.",
+            "ja": "チャットで「15時に銀行に電話するようリマインド」と入力すると、Maru が音で知らせます。"
+          }
+        },
+        {
+          "icon": "sparkles",
+          "title": {
+            "en": "Jarvis mode",
+            "zh-Hans": "Jarvis 模式",
+            "hi": "Jarvis मोड",
+            "es": "Modo Jarvis",
+            "ar": "وضع Jarvis",
+            "fr": "Mode Jarvis",
+            "bn": "Jarvis মোড",
+            "pt-BR": "Modo Jarvis",
+            "ru": "Режим Jarvis",
+            "id": "Mode Jarvis",
+            "de": "Jarvis-Modus",
+            "tr": "Jarvis modu",
+            "ko": "Jarvis 모드",
+            "ja": "Jarvis モード"
+          },
+          "detail": {
+            "en": "A full screen with a sphere, chat, reminders, weather and headlines. Esc closes it.",
+            "zh-Hans": "全屏显示球体、聊天、提醒、天气和新闻。按 Esc 关闭。",
+            "hi": "गोला, चैट, रिमाइंडर, मौसम और सुर्खियों वाली पूरी स्क्रीन। Esc से बंद करें।",
+            "es": "Pantalla completa con esfera, chat, recordatorios, clima y titulares. Esc la cierra.",
+            "ar": "شاشة كاملة مع كرة ودردشة وتذكيرات وطقس وعناوين. Esc يغلقها.",
+            "fr": "Un plein écran avec sphère, chat, rappels, météo et titres. Échap le ferme.",
+            "bn": "গোলক, চ্যাট, রিমাইন্ডার, আবহাওয়া ও শিরোনাম সহ পূর্ণ স্ক্রিন। Esc বন্ধ করে।",
+            "pt-BR": "Tela cheia com esfera, chat, lembretes, clima e manchetes. Esc fecha.",
+            "ru": "Полный экран со сферой, чатом, напоминаниями, погодой и новостями. Esc закрывает.",
+            "id": "Layar penuh dengan bola, chat, pengingat, cuaca, dan berita. Esc menutupnya.",
+            "de": "Vollbild mit Kugel, Chat, Erinnerungen, Wetter und Schlagzeilen. Esc schließt es.",
+            "tr": "Küre, sohbet, hatırlatıcılar, hava ve manşetlerle tam ekran. Esc kapatır.",
+            "ko": "구체, 채팅, 리마인더, 날씨, 헤드라인이 있는 전체 화면. Esc로 닫아요.",
+            "ja": "球体、チャット、リマインダー、天気、見出しの全画面。Esc で閉じます。"
+          }
+        },
+        {
+          "icon": "keyboard",
+          "title": {
+            "en": "Open programs from the chat",
+            "zh-Hans": "从聊天打开程序",
+            "hi": "चैट से प्रोग्राम खोलें",
+            "es": "Abre programas desde el chat",
+            "ar": "افتح البرامج من الدردشة",
+            "fr": "Ouvre des programmes depuis le chat",
+            "bn": "চ্যাট থেকে প্রোগ্রাম খুলুন",
+            "pt-BR": "Abra programas pelo chat",
+            "ru": "Открывайте программы из чата",
+            "id": "Buka program dari chat",
+            "de": "Programme aus dem Chat öffnen",
+            "tr": "Sohbetten program açın",
+            "ko": "채팅으로 프로그램 열기",
+            "ja": "チャットからプログラムを開く"
+          },
+          "detail": {
+            "en": "Type \"open excel\" and Maru starts it.",
+            "zh-Hans": "输入“打开 excel”，Maru 就会启动它。",
+            "hi": "\"excel खोलो\" लिखें और Maru उसे शुरू करेगा।",
+            "es": "Escribe \"abrir excel\" y Maru lo inicia.",
+            "ar": "اكتب \"افتح excel\" وسيشغله Maru.",
+            "fr": "Tape « ouvrir excel » et Maru le lance.",
+            "bn": "\"excel খোলো\" লিখুন, Maru চালু করবে।",
+            "pt-BR": "Digite \"abrir excel\" e o Maru abre o programa.",
+            "ru": "Напишите «открой excel», и Maru запустит его.",
+            "id": "Ketik \"buka excel\" dan Maru menjalankannya.",
+            "de": "Schreib „öffne excel“ und Maru startet es.",
+            "tr": "\"excel'i aç\" yazın, Maru başlatsın.",
+            "ko": "\"엑셀 열기\"라고 입력하면 Maru가 실행해요.",
+            "ja": "「excel を開いて」と入力すると Maru が起動します。"
+          }
+        }
+      ]
+    },
+    {
       "version": "0.8.2",
       "items": [
         {
