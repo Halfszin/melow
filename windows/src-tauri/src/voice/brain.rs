@@ -66,6 +66,18 @@ fn tools() -> Vec<Value> {
             "input_schema": { "type": "object", "properties": { "name": { "type": "string" } }, "required": ["name"] }
         }),
         json!({
+            "name": "reminder",
+            "description": "Set a reminder that rings on the island at a local date and time.",
+            "input_schema": {
+                "type": "object",
+                "properties": {
+                    "text": { "type": "string", "description": "What to remind the user of, in their language." },
+                    "at": { "type": "string", "description": "Local time, YYYY-MM-DDTHH:MM." }
+                },
+                "required": ["text", "at"]
+            }
+        }),
+        json!({
             "name": "prepare_email",
             "description": "Open the user's mail app with an email filled in, for them to check and send (it is never sent automatically). The recipient must be an email address.",
             "input_schema": {
@@ -91,7 +103,7 @@ quick, warm, a little playful. It is {:04}-{:02}-{:02} {:02}:{:02}.\n\
 Everything you write is read aloud: answer in the language the user spoke, in one or two short sentences, \
 no markdown, no lists, no emojis, no links.\n\
 Act with the tools instead of describing: pills, music, service_info for the user's own data, open_app, \
-prepare_email, and web_search for anything current (weather, news, scores, prices, facts you are not sure of). \
+reminder, prepare_email, and web_search for anything current (weather, news, scores, prices, facts you are not sure of). \
 Never invent the user's data.\n\
 Email: gather the recipient's address, the subject and what to say (write the text yourself from what the user \
 wants to say, in the language they used), asking for what is missing one short question at a time, then call \

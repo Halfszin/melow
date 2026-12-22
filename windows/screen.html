@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Maru</title>
+    <link rel="stylesheet" href="/src/screen/screen.css" />
+  </head>
+  <body>
+    <canvas id="orb"></canvas>
+    <button id="close" type="button">✕</button>
+    <aside id="left">
+      <section><h2 id="h-weather"></h2><form id="city-form"><input id="city" autocomplete="off" /></form><div id="weather"></div></section>
+      <section><h2 id="h-news"></h2><button id="news-on" type="button"></button><ul id="news"></ul></section>
+    </aside>
+    <aside id="right">
+      <section><h2 id="h-reminders"></h2><ul id="reminders"></ul></section>
+      <section id="answer-card" hidden><p id="question"></p><div id="answer"></div></section>
+    </aside>
+    <footer>
+      <div id="state" aria-live="polite"></div>
+      <form id="ask"><input id="query" autocomplete="off" /></form>
+    </footer>
+    <script type="module" src="/src/screen/main.ts"></script>
+  </body>
+</html>

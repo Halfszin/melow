@@ -60,7 +60,7 @@ export function toastLine(n: WindowsToast): string {
 let toastTimer: number | undefined;
 
 /** A Windows notification shows on the island for 5 s, unless something else is open there. */
-function handleWindowsNotification(island: Island, n: WindowsToast) {
+export function handleWindowsNotification(island: Island, n: WindowsToast) {
   // Every one goes into the history, even while paused, so nothing is lost.
   State.notices = remember(State.notices, n, Date.now());
   if (!(State.mode === "expanded" && State.view === "notices")) State.noticesUnread++;

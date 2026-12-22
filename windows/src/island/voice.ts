@@ -7,12 +7,13 @@ import { Bridge, IS_TAURI, onEvent } from "../core/bridge";
 import { MAX_DECLARED, availablePills, chooseMainPill, pillDefinition, sanitizeDeclared, toggleDeclared } from "../core/pills";
 import { Spotify } from "../core/spotify";
 import { State } from "../core/state";
+import { addReminder } from "../core/reminders";
 import { serviceCards } from "./phone-services";
 
 interface Ask {
   id: number;
-  kind: "pills" | "info";
-  input: { action?: string; names?: string[] };
+  kind: "pills" | "info" | "reminder";
+  input: { action?: string; names?: string[]; text?: string; at?: string };
 }
 
 const norm = (s: string) =>
@@ -89,6 +90,14 @@ function pills(input: Ask["input"]): string {
   return JSON.stringify({ done, failed, now: JSON.parse(describe()) });
 }
 
+function reminder(input: Ask["input"]): string {
+  const text = input.text?.trim();
+  const at = new Date(input.at ?? "").getTime();
+  if (!text || !(at > Date.now())) return "not set: ask for what and a future time";
+  addReminder({ text, at });
+  return "reminder set";
+}
+
 function info(): string {
   const sessions = State.tasks
     .filter((t) => !t.isIntegration || t.state !== "idle" || t.steps.length > 0)
@@ -114,7 +123,7 @@ export function registerVoiceHandlers() {
   void onEvent<Ask>("voice-ask", (ask) => {
     let text: string;
     try {
-      text = ask.kind === "pills" ? pills(ask.input ?? {}) : info();
+      text = ask.kind === "pills" ? pills(ask.input ?? {}) : ask.kind === "reminder" ? reminder(ask.input ?? {}) : info();
     } catch (err) {
       text = `error: ${String(err)}`;
     }

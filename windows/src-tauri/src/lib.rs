@@ -50,6 +50,7 @@ mod webview_drop;
 mod webview_memory;
 #[cfg_attr(not(windows), allow(dead_code))]
 mod toasts;
+mod screen;
 mod whatsapp;
 
 use std::process::Command;
@@ -1092,6 +1093,11 @@ pub fn run() {
             notes::notes_markdown,
             notes::notes_export,
             voice::voice_done,
+            voice::open_app_named,
+            screen::show_screen,
+            screen::hide_screen,
+            screen::screen_weather,
+            screen::screen_news,
             voice::voice_say_native,
             update::update_status,
             update::update_set_consent,
@@ -1111,6 +1117,7 @@ pub fn run() {
             tray::build(&handle)?;
             // Before the island: see create_settings_window.
             create_settings_window(&handle);
+            screen::create(&handle);
             // Same rule for Maru's desktop window and the dictation pill.
             desktop::setup(&handle);
             flow::setup(&handle);

@@ -1,0 +1,18 @@
+html, body { margin: 0; height: 100%; overflow: hidden; background: #0d0a12; color: #f6efe9; font: 14px/1.45 "Segoe UI", system-ui, sans-serif; }
+#orb { position: fixed; inset: 0; width: 100%; height: 100%; }
+aside { position: fixed; top: 64px; bottom: 120px; width: min(300px, 26vw); display: flex; flex-direction: column; gap: 14px; overflow-y: auto; }
+#left { left: 24px; }
+#right { right: 24px; }
+section { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 170, 130, 0.18); border-radius: 16px; padding: 14px 16px; }
+h2 { margin: 0 0 8px; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #ffaa82; }
+ul { list-style: none; margin: 0; padding: 0; }
+li { padding: 6px 0; border-top: 1px solid rgba(255, 255, 255, 0.07); }
+input, button { font: inherit; color: inherit; background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 170, 130, 0.25); border-radius: 999px; padding: 8px 14px; box-sizing: border-box; }
+button { cursor: pointer; }
+section input { width: 100%; }
+#close { position: fixed; top: 16px; right: 20px; z-index: 1; }
+footer { position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%); width: min(560px, 60vw); text-align: center; }
+#state { margin-bottom: 12px; letter-spacing: 0.3em; text-transform: uppercase; font-size: 11px; color: #ffaa82; }
+#query { width: 100%; }
+#question { margin: 0 0 8px; color: #ffaa82; }
+.big { font-size: 34px; font-weight: 300; }

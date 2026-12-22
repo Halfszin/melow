@@ -65,6 +65,7 @@ export default defineConfig({
         settings: resolve(__dirname, "settings.html"),
         maru: resolve(__dirname, "maru.html"),
         pill: resolve(__dirname, "pill.html"),
+        screen: resolve(__dirname, "screen.html"),
       },
       output: {
         // The interface's strings in every language (src/i18n/*.json) make a

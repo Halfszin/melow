@@ -2,6 +2,7 @@
 // colours and wording are copied from the Swift views so both platforms read
 // identically.
 
+import { invoke } from "@tauri-apps/api/core";
 import { buildNotices } from "./notices";
 import { buildPerformance } from "./performance";
 import { h, svg, clear, dot } from "./dom";
@@ -147,6 +148,12 @@ export function buildHeader(actions: ViewActions): ViewHost {
     noticesCount,
   );
 
+  // Opens the full screen view (src/screen).
+  const tabJarvis = h("button", { class: "tab tab-jarvis", title: tl("Jarvis mode"), onclick: () => {
+    actions.blip();
+    void invoke("show_screen").catch(() => {});
+  } }, h("span", { text: "Jarvis" }));
+
   const gearBtn = h("button", { title: tl("Settings"), onclick: () => go("settings") }, svg(ICONS.gearLine, 18, { stroke: 1.6 }));
   const soundBtn = h("button", { title: tl("Mute"), onclick: () => actions.toggleSound() }, svg(ICONS.speakerLine, 18, { stroke: 1.6 }));
   // Folds back to the compact island now, without waiting for the timer (the
@@ -166,7 +173,7 @@ export function buildHeader(actions: ViewActions): ViewHost {
   const el = h(
     "div",
     { id: "header" },
-    h("div", { class: "tabs" }, tabHome, tabChat, tabDrop, tabLaunch, tabPerf, tabNotices),
+    h("div", { class: "tabs" }, tabHome, tabChat, tabDrop, tabLaunch, tabPerf, tabNotices, tabJarvis),
     h("div", { class: "header-actions" }, planPills, gearBtn, soundBtn, closeBtn),
   );
   const headerActions = el.lastElementChild as HTMLElement;

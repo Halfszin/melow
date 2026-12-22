@@ -2,6 +2,6 @@
   "$schema": "../gen/schemas/desktop-schema.json",
   "identifier": "default",
   "description": "What Kohako's windows are allowed to do. Everything that touches the OS goes through Kohako's own commands.",
-  "windows": ["island", "settings", "maru", "pill"],
+  "windows": ["island", "settings", "maru", "pill", "screen"],
   "permissions": ["core:default", "autostart:default"]
 }

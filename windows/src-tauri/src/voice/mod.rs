@@ -100,6 +100,7 @@ pub fn restart(app: &AppHandle) {
 }
 
 fn show(app: &AppHandle, view: Option<VoiceView>) {
+    let _ = app.emit_to(crate::screen::LABEL, "voice-view", &view);
     pill::update(app, |s| s.voice = view);
 }
 
@@ -388,6 +389,11 @@ pub fn run_tool(app: &AppHandle, name: &str, input: &Value) -> (String, bool) {
             (answer, acted)
         }
         "service_info" => (ask_island(app, "info", json!({})).unwrap_or_else(|| "no data".into()), false),
+        "reminder" => {
+            let answer = ask_island(app, "reminder", input.clone()).unwrap_or_else(|| "the island did not answer".into());
+            let acted = answer == "reminder set";
+            (answer, acted)
+        }
         "music" => music(app, input),
         "open_app" => open_app(input["name"].as_str().unwrap_or("")),
         "prepare_email" => {
@@ -441,6 +447,12 @@ fn music(app: &AppHandle, input: &Value) -> (String, bool) {
     } else {
         ("Spotify is not running or not playing: tell the user to open it.".into(), false)
     }
+}
+
+/// "abrir X" typed in the chat: true when an app of that name was opened.
+#[tauri::command]
+pub async fn open_app_named(name: String) -> bool {
+    tauri::async_runtime::spawn_blocking(move || open_app(&name).1).await.unwrap_or(false)
 }
 
 /// Opens an app whose name matches: a Start menu shortcut on Windows, a
