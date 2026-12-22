@@ -2,6 +2,46 @@
   "about": "What's new, shown once in the island after Maru updates itself (src/whats-new/). Every Windows and Linux release adds its entry here, in the 14 languages: 1 to 4 items, a short title and one line each, an icon from scripts/test-whats-new.py. python3 scripts/test-whats-new.py checks it.",
   "releases": [
     {
+      "version": "0.9.1",
+      "items": [
+        {
+          "icon": "bug",
+          "title": {
+            "en": "Uses the Claude app's Claude Code",
+            "zh-Hans": "使用 Claude 应用自带的 Claude Code",
+            "hi": "Claude ऐप का Claude Code इस्तेमाल करता है",
+            "es": "Usa el Claude Code de la app de Claude",
+            "ar": "يستخدم Claude Code المرفق بتطبيق Claude",
+            "fr": "Utilise le Claude Code de l'app Claude",
+            "bn": "Claude অ্যাপের Claude Code ব্যবহার করে",
+            "pt-BR": "Usa o Claude Code do app do Claude",
+            "ru": "Использует Claude Code из приложения Claude",
+            "id": "Memakai Claude Code dari aplikasi Claude",
+            "de": "Nutzt das Claude Code der Claude-App",
+            "tr": "Claude uygulamasının Claude Code'unu kullanır",
+            "ko": "Claude 앱의 Claude Code 사용",
+            "ja": "Claude アプリの Claude Code を使用"
+          },
+          "detail": {
+            "en": "The chat no longer asks you to install Claude Code when the Claude app already has it.",
+            "zh-Hans": "Claude 应用已包含 Claude Code 时，聊天不再要求你安装它。",
+            "hi": "Claude ऐप में पहले से Claude Code होने पर चैट अब इसे इंस्टॉल करने को नहीं कहता।",
+            "es": "El chat ya no pide instalar Claude Code si la app de Claude ya lo trae.",
+            "ar": "لم تعد الدردشة تطلب تثبيت Claude Code إذا كان تطبيق Claude يتضمنه.",
+            "fr": "Le chat ne demande plus d'installer Claude Code si l'app Claude l'a déjà.",
+            "bn": "Claude অ্যাপে Claude Code থাকলে চ্যাট আর এটি ইনস্টল করতে বলে না।",
+            "pt-BR": "O chat não pede mais para instalar o Claude Code quando o app do Claude já tem.",
+            "ru": "Чат больше не просит установить Claude Code, если он уже есть в приложении Claude.",
+            "id": "Chat tak lagi meminta memasang Claude Code jika aplikasi Claude sudah memilikinya.",
+            "de": "Der Chat verlangt Claude Code nicht mehr, wenn die Claude-App es schon hat.",
+            "tr": "Claude uygulamasında zaten varsa sohbet artık Claude Code kurmanızı istemez.",
+            "ko": "Claude 앱에 Claude Code가 있으면 채팅이 더 이상 설치를 요청하지 않아요.",
+            "ja": "Claude アプリに Claude Code があれば、チャットはインストールを求めません。"
+          }
+        }
+      ]
+    },
+    {
       "version": "0.9.0",
       "items": [
         {

@@ -3,7 +3,7 @@
 use std::collections::HashMap;
 use std::os::windows::io::RawHandle;
 use std::os::windows::process::CommandExt;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::process::Command;
 
 use tauri::{AppHandle, Manager, WebviewWindow};
@@ -222,6 +222,10 @@ pub fn cli_candidates(name: &str) -> Vec<PathBuf> {
     let var = |k: &str| std::env::var_os(k).map(PathBuf::from).filter(|p| p.is_absolute());
     if let Some(appdata) = var("APPDATA") {
         out.push(appdata.join("npm").join(format!("{name}.cmd")));
+        // The Claude app ships its own Claude Code, one folder per version.
+        if name == "claude" {
+            out.extend(newest_version(&appdata.join("Claude").join("claude-code")).map(|d| d.join("claude.exe")));
+        }
     }
     if let Some(local) = var("LOCALAPPDATA") {
         out.push(local.join("Volta").join("bin").join(format!("{name}.exe")));
@@ -233,6 +237,14 @@ pub fn cli_candidates(name: &str) -> Vec<PathBuf> {
     }
     out.retain(|p| p.is_file());
     out
+}
+
+/// The sub-folder with the highest dotted version (`2.1.10` above `2.1.9`).
+fn newest_version(dir: &Path) -> Option<PathBuf> {
+    let key = |p: &PathBuf| -> Vec<u64> {
+        p.file_name().and_then(|n| n.to_str()).unwrap_or("").split('.').map(|x| x.parse().unwrap_or(0)).collect()
+    };
+    std::fs::read_dir(dir).ok()?.flatten().map(|e| e.path()).filter(|p| p.is_dir()).max_by_key(key)
 }
 
 // ── Who we are ────────────────────────────────────────────────────────────────
