@@ -1098,6 +1098,7 @@ pub fn run() {
             screen::hide_screen,
             screen::screen_weather,
             screen::screen_news,
+            screen::screen_name,
             voice::voice_say_native,
             update::update_status,
             update::update_set_consent,

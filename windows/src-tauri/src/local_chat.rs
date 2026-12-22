@@ -102,6 +102,18 @@ pub fn server(settings: &Settings, id: &str) -> Option<Server> {
     Some(Server { id, name, url: url.clone(), key })
 }
 
+/// Ollama at its address (or the usual one) with the chosen model, else the
+/// first it has: what the chat falls back to when Claude cannot answer.
+pub async fn ollama_fallback(settings: &Settings) -> Option<(Server, String)> {
+    let raw = Some(settings.ollama_url.clone()).filter(|u| !u.trim().is_empty()).or_else(|| usual_address("ollama"))?;
+    let url = net::normalise_server_url(&raw).ok()?;
+    let models = list(&url, None).await.ok()?;
+    let chosen = settings.chat_models.get("ollama").map(|m| m.trim().to_string()).filter(|m| models.contains(m));
+    let model = chosen.or_else(|| models.first().cloned())?;
+    let url = url.as_str().trim_end_matches('/').to_string();
+    Some((Server { id: "ollama", name: "Ollama", url, key: None }, model))
+}
+
 /// The usual address of a server on this machine; none for "custom". Ollama's
 /// own OLLAMA_HOST wins when it is set, as the Ollama CLI does.
 fn usual_address(id: &str) -> Option<String> {
@@ -396,6 +408,30 @@ async fn stream(
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn the_fallback_takes_the_chosen_model_or_the_first_one() {
+        use std::io::{Read, Write};
+        let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+        let port = listener.local_addr().unwrap().port();
+        std::thread::spawn(move || {
+            for stream in listener.incoming().take(3) {
+                let mut stream = stream.unwrap();
+                let _ = stream.read(&mut [0u8; 4096]);
+                let body = r#"{"data":[{"id":"nomic-embed-text"},{"id":"llama3.2"},{"id":"qwen3"}]}"#;
+                let _ = write!(stream, "HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{body}", body.len());
+            }
+        });
+        let mut settings = Settings { ollama_url: format!("http://127.0.0.1:{port}"), ..Settings::default() };
+        let run = |s: &Settings| tauri::async_runtime::block_on(super::ollama_fallback(s)).map(|(_, m)| m);
+        assert_eq!(run(&settings).as_deref(), Some("llama3.2"));
+        settings.chat_models.insert("ollama".into(), "qwen3".into());
+        assert_eq!(run(&settings).as_deref(), Some("qwen3"));
+        settings.chat_models.insert("ollama".into(), "gone".into());
+        assert_eq!(run(&settings).as_deref(), Some("llama3.2"));
+        settings.ollama_url = "http://127.0.0.1:1".into();
+        assert_eq!(run(&settings), None);
+    }
+
     use super::*;
     use crate::net::tests::serve_once;
 

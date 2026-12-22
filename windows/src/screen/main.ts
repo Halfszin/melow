@@ -1,6 +1,8 @@
 // Maru in full screen: an orb that follows what he is doing, the chat, today's
 // weather and headlines. Weather asks Open-Meteo only once a city is typed, and
-// headlines ask Google News only after the button is clicked.
+// headlines ask Google News only after the button is clicked. The first time it
+// opens each day, Maru says good morning: weather, today's reminders and the top
+// headline, in the system's voice.
 
 import { invoke } from "@tauri-apps/api/core";
 import { Bridge, onEvent } from "../core/bridge";
@@ -20,6 +22,8 @@ const LOOK: Record<Phase, { color: string; speed: number; pulse: number; label: 
   speaking: { color: "255,140,110", speed: 0.35, pulse: 0.1, label: N_("Speaking") },
 };
 let phase: Phase = "idle";
+let weather: Weather | null = null;
+let news: string[] = [];
 let frame = 0;
 
 // Points spread evenly on a sphere (golden angle).
@@ -80,7 +84,7 @@ async function showWeather() {
   const city = localStorage.getItem("maru.city");
   if (!city) return;
   try {
-    const w = await invoke<Weather>("screen_weather", { city, lang: language() });
+    const w = (weather = await invoke<Weather>("screen_weather", { city, lang: language() }));
     const big = Object.assign(document.createElement("div"), { className: "big", textContent: `${sky(w.code)} ${Math.round(w.temp)}°` });
     const rest = Object.assign(document.createElement("div"), {
       textContent: `${w.city} · ${Math.round(w.min)}° / ${Math.round(w.max)}° · ${t("Feels like")} ${Math.round(w.feels)}° · 💧 ${w.rain}%`,
@@ -95,7 +99,7 @@ async function showNews() {
   if (!localStorage.getItem("maru.news")) return;
   $("news-on").hidden = true;
   try {
-    list("news", await invoke<string[]>("screen_news"));
+    list("news", (news = await invoke<string[]>("screen_news")));
   } catch {
     list("news", [t("Couldn't load it")]);
   }
@@ -116,6 +120,61 @@ async function ask(query: string) {
   drawReminders();
 }
 
+const greeting = () => {
+  const hour = new Date().getHours();
+  return t(hour < 12 ? N_("Good morning") : hour < 18 ? N_("Good afternoon") : N_("Good evening"));
+};
+
+/** The system's voice in the interface language; the native one where the webview has none. */
+async function say(text: string) {
+  const synth = window.speechSynthesis;
+  if (synth && synth.getVoices().length === 0) {
+    await new Promise((r) => {
+      synth.addEventListener("voiceschanged", r, { once: true });
+      setTimeout(r, 600);
+    });
+  }
+  const lang = language();
+  const voices = synth?.getVoices() ?? [];
+  const voice = voices.find((v) => v.lang.toLowerCase() === lang.toLowerCase())
+    ?? voices.find((v) => v.lang.toLowerCase().startsWith(lang.split("-")[0].toLowerCase()));
+  if (!synth || !voice) {
+    await invoke("voice_say_native", { text, lang }).catch(() => {});
+    return;
+  }
+  await new Promise<void>((resolve) => {
+    const u = Object.assign(new SpeechSynthesisUtterance(text), { voice, lang: voice.lang, onend: resolve, onerror: resolve });
+    synth.cancel();
+    synth.speak(u);
+  });
+}
+
+/** Good morning: the weather, today's reminders and the top headline, shown and said. */
+async function briefing() {
+  const [name] = await Promise.all([invoke<string | null>("screen_name").catch(() => null), showWeather(), showNews()]);
+  drawReminders();
+  const hello = `${greeting()}${name ? `, ${name}` : ""}!`;
+  const parts = [hello];
+  if (weather) {
+    parts.push(t("It's {temp}° in {city}, with a high of {max}° and {rain}% chance of rain.", {
+      temp: Math.round(weather.temp), city: weather.city, max: Math.round(weather.max), rain: weather.rain,
+    }));
+  }
+  const today = loadReminders().filter((r) => new Date(r.at).toDateString() === new Date().toDateString());
+  parts.push(today.length
+    ? t("Your reminders today: {list}.", {
+      list: today.map((r) => `${new Date(r.at).toLocaleTimeString(language(), { hour: "2-digit", minute: "2-digit" })} ${r.text}`).join("; "),
+    })
+    : t("No reminders today."));
+  if (news[0]) parts.push(t("Top headline: {title}.", { title: news[0] }));
+  $("answer-card").hidden = false;
+  $("question").textContent = hello;
+  $("answer").textContent = parts.slice(1).join(" ");
+  setPhase("speaking");
+  await say(parts.join(" "));
+  if (phase === "speaking") setPhase("idle");
+}
+
 function refresh() {
   drawReminders();
   void showWeather();
@@ -124,9 +183,16 @@ function refresh() {
 
 function show(on: boolean) {
   cancelAnimationFrame(frame);
-  if (!on) return;
+  if (!on) {
+    window.speechSynthesis?.cancel();
+    return;
+  }
   frame = requestAnimationFrame(draw);
-  refresh();
+  const day = new Date().toDateString();
+  if (localStorage.getItem("maru.briefed") !== day) {
+    localStorage.setItem("maru.briefed", day);
+    void briefing();
+  } else refresh();
   $("query").focus();
 }
 
@@ -141,6 +207,7 @@ async function main() {
     $<HTMLInputElement>("city").placeholder = t("Your city");
     $<HTMLInputElement>("query").placeholder = t("Type to Maru…");
     $("close").title = t("Close");
+    $("brief").textContent = greeting();
     setPhase(phase);
   };
   applyLanguage(boot?.settings.language);
@@ -148,6 +215,7 @@ async function main() {
 
   const close = () => void invoke("hide_screen");
   $("close").addEventListener("click", close);
+  $("brief").addEventListener("click", () => phase !== "speaking" && void briefing());
   addEventListener("keydown", (e) => e.key === "Escape" && close());
   $<HTMLInputElement>("city").value = localStorage.getItem("maru.city") ?? "";
   $("city-form").addEventListener("submit", (e) => {

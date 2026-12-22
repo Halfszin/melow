@@ -2,6 +2,81 @@
   "about": "What's new, shown once in the island after Maru updates itself (src/whats-new/). Every Windows and Linux release adds its entry here, in the 14 languages: 1 to 4 items, a short title and one line each, an icon from scripts/test-whats-new.py. python3 scripts/test-whats-new.py checks it.",
   "releases": [
     {
+      "version": "0.9.2",
+      "items": [
+        {
+          "icon": "sparkles",
+          "title": {
+            "en": "Good morning in Jarvis mode",
+            "zh-Hans": "Jarvis 模式里的早安",
+            "hi": "Jarvis मोड में सुप्रभात",
+            "es": "Buenos días en el modo Jarvis",
+            "ar": "صباح الخير في وضع Jarvis",
+            "fr": "Bonjour en mode Jarvis",
+            "bn": "Jarvis মোডে সুপ্রভাত",
+            "pt-BR": "Bom dia no modo Jarvis",
+            "ru": "Доброе утро в режиме Jarvis",
+            "id": "Selamat pagi di mode Jarvis",
+            "de": "Guten Morgen im Jarvis-Modus",
+            "tr": "Jarvis modunda günaydın",
+            "ko": "Jarvis 모드의 아침 인사",
+            "ja": "Jarvis モードでおはよう"
+          },
+          "detail": {
+            "en": "The first time each day, Maru says the weather, today's reminders and the top headline.",
+            "zh-Hans": "每天第一次打开时，Maru 会说出天气、今天的提醒和头条。",
+            "hi": "हर दिन पहली बार खोलने पर Maru मौसम, आज के रिमाइंडर और मुख्य खबर बताता है।",
+            "es": "La primera vez de cada día, Maru dice el clima, los recordatorios y el titular principal.",
+            "ar": "في أول مرة كل يوم يقول Maru الطقس وتذكيرات اليوم وأبرز عنوان.",
+            "fr": "La première fois chaque jour, Maru dit la météo, les rappels du jour et la une.",
+            "bn": "প্রতিদিন প্রথমবার Maru আবহাওয়া, আজকের রিমাইন্ডার ও প্রধান শিরোনাম বলে।",
+            "pt-BR": "Na primeira vez do dia, o Maru fala o clima, os lembretes de hoje e a principal manchete.",
+            "ru": "В первый раз за день Maru называет погоду, напоминания и главную новость.",
+            "id": "Pertama kali tiap hari, Maru menyebut cuaca, pengingat hari ini, dan berita utama.",
+            "de": "Beim ersten Öffnen am Tag sagt Maru Wetter, Erinnerungen und die Top-Schlagzeile.",
+            "tr": "Her gün ilk açılışta Maru hava durumunu, hatırlatıcıları ve manşeti söyler.",
+            "ko": "매일 처음 열 때 Maru가 날씨, 오늘의 리마인더, 주요 뉴스를 말해요.",
+            "ja": "毎日最初に開くと、Maru が天気、今日のリマインダー、トップニュースを話します。"
+          }
+        },
+        {
+          "icon": "bolt",
+          "title": {
+            "en": "Free local AI",
+            "zh-Hans": "免费的本地 AI",
+            "hi": "मुफ़्त लोकल AI",
+            "es": "IA local gratis",
+            "ar": "ذكاء اصطناعي محلي مجاني",
+            "fr": "IA locale gratuite",
+            "bn": "বিনামূল্যে লোকাল AI",
+            "pt-BR": "IA local grátis",
+            "ru": "Бесплатный локальный ИИ",
+            "id": "AI lokal gratis",
+            "de": "Kostenlose lokale KI",
+            "tr": "Ücretsiz yerel yapay zekâ",
+            "ko": "무료 로컬 AI",
+            "ja": "無料のローカル AI"
+          },
+          "detail": {
+            "en": "Without Claude, the chat answers with Ollama when it runs on this PC.",
+            "zh-Hans": "没有 Claude 时，若本机运行 Ollama，聊天就用它回答。",
+            "hi": "Claude के बिना, इस PC पर Ollama चलने पर चैट उससे जवाब देता है।",
+            "es": "Sin Claude, el chat responde con Ollama si está abierto en este PC.",
+            "ar": "بدون Claude تجيب الدردشة عبر Ollama إذا كان يعمل على هذا الحاسوب.",
+            "fr": "Sans Claude, le chat répond avec Ollama s'il tourne sur ce PC.",
+            "bn": "Claude ছাড়া, এই PC-তে Ollama চললে চ্যাট তা দিয়ে উত্তর দেয়।",
+            "pt-BR": "Sem Claude, o chat responde com o Ollama quando ele está rodando neste PC.",
+            "ru": "Без Claude чат отвечает через Ollama, если он запущен на этом ПК.",
+            "id": "Tanpa Claude, chat menjawab dengan Ollama jika berjalan di PC ini.",
+            "de": "Ohne Claude antwortet der Chat mit Ollama, wenn es auf diesem PC läuft.",
+            "tr": "Claude yoksa sohbet, bu bilgisayarda çalışan Ollama ile yanıt verir.",
+            "ko": "Claude가 없으면 이 PC에서 실행 중인 Ollama로 답해요.",
+            "ja": "Claude がなくても、この PC で Ollama が動いていればそれで答えます。"
+          }
+        }
+      ]
+    },
+    {
       "version": "0.9.1",
       "items": [
         {

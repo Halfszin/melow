@@ -131,6 +131,12 @@ fn titles(rss: &str) -> Vec<String> {
 }
 
 // shortcut: Brazilian headlines whatever the interface language; add a setting if someone wants another country.
+/// The user's first name, for the greeting.
+#[tauri::command]
+pub fn screen_name() -> Option<String> {
+    crate::identity::first_name().map(str::to_string)
+}
+
 #[tauri::command]
 pub async fn screen_news() -> Result<Vec<String>, String> {
     let rss = get("https://news.google.com/rss", &[("hl", "pt-BR"), ("gl", "BR"), ("ceid", "BR:pt-419")]).await?;

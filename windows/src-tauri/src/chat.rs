@@ -212,6 +212,13 @@ pub async fn send(
     let context = context.map(checked_context).transpose()?;
     let provider = settings.chat_provider.as_str();
     let model = model_for(settings, provider);
+    // No Claude key and no Claude Code: a free local Ollama answers instead, when it runs.
+    if (provider == ANTHROPIC || provider.is_empty()) && !claude::ready() {
+        if let Some((server, model)) = local_chat::ollama_fallback(settings).await {
+            return local_chat::send(app, chat, &server, &model, query, context).await;
+        }
+        return Err(crate::i18n::t("No AI to answer yet. Install Ollama (ollama.com) for a free one on this PC, or add a Claude key in Settings."));
+    }
     if cli_relay::uses_subscription(settings, provider) {
         return cli_relay::send(chat, provider, &model, query, context).await;
     }

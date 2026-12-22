@@ -11,6 +11,7 @@ input, button { font: inherit; color: inherit; background: rgba(255, 255, 255, 0
 button { cursor: pointer; }
 section input { width: 100%; }
 #close { position: fixed; top: 16px; right: 20px; z-index: 1; }
+#brief { position: fixed; top: 16px; left: 24px; z-index: 1; }
 footer { position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%); width: min(560px, 60vw); text-align: center; }
 #state { margin-bottom: 12px; letter-spacing: 0.3em; text-transform: uppercase; font-size: 11px; color: #ffaa82; }
 #query { width: 100%; }
