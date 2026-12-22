@@ -24,6 +24,7 @@ const LOOK: Record<Phase, { color: string; speed: number; pulse: number; label: 
 let phase: Phase = "idle";
 let weather: Weather | null = null;
 let news: string[] = [];
+let playing: HTMLAudioElement | null = null;
 let frame = 0;
 
 // Points spread evenly on a sphere (golden angle).
@@ -125,8 +126,20 @@ const greeting = () => {
   return t(hour < 12 ? N_("Good morning") : hour < 18 ? N_("Good afternoon") : N_("Good evening"));
 };
 
-/** The system's voice in the interface language; the native one where the webview has none. */
+/** The voice chosen in the settings: ElevenLabs, or the system's voice in the interface language. */
 async function say(text: string) {
+  const [output, audio] = await invoke<[string, string | null]>("voice_for_screen", { text }).catch(() => ["system", null]);
+  if (output === "off") return;
+  if (audio) {
+    const mp3 = new Audio(URL.createObjectURL(new Blob([Uint8Array.from(atob(audio), (c) => c.charCodeAt(0))], { type: "audio/mpeg" })));
+    playing = mp3;
+    const ended = new Promise<void>((resolve) => {
+      mp3.onended = () => resolve();
+      mp3.onerror = () => resolve();
+      mp3.onpause = () => resolve();
+    });
+    if (await mp3.play().then(() => true, () => false)) return ended;
+  }
   const synth = window.speechSynthesis;
   if (synth && synth.getVoices().length === 0) {
     await new Promise((r) => {
@@ -185,6 +198,7 @@ function show(on: boolean) {
   cancelAnimationFrame(frame);
   if (!on) {
     window.speechSynthesis?.cancel();
+    playing?.pause();
     return;
   }
   frame = requestAnimationFrame(draw);

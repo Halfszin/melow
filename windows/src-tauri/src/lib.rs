@@ -1100,6 +1100,7 @@ pub fn run() {
             screen::screen_news,
             screen::screen_name,
             voice::voice_say_native,
+            voice::voice_for_screen,
             update::update_status,
             update::update_set_consent,
             update::update_check,

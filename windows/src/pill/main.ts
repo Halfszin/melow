@@ -487,7 +487,7 @@ async function sayWithSystem(text: string, lang: string | null, gender: string):
 
 async function sayMp3(base64: string): Promise<boolean> {
   try {
-    const audio = new Audio(`data:audio/mpeg;base64,${base64}`);
+    const audio = new Audio(URL.createObjectURL(new Blob([Uint8Array.from(atob(base64), (c) => c.charCodeAt(0))], { type: "audio/mpeg" })));
     await audio.play();
     await new Promise<void>((resolve) => {
       audio.onended = () => resolve();

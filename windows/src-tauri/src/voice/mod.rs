@@ -267,6 +267,26 @@ fn speak(app: &AppHandle, text: &str) {
     pending().lock().unwrap().remove(&id);
 }
 
+/// How the full screen says its good morning: the voice output chosen in the
+/// settings ("system", "elevenlabs", "off") and, for ElevenLabs, its MP3 in base64.
+#[tauri::command]
+pub async fn voice_for_screen(app: AppHandle, text: String) -> (String, Option<String>) {
+    let (output, gender) = crate::flow::get(&app)
+        .map(|f| {
+            let p = &f.store.lock().unwrap().prefs;
+            (p.voice_output.clone(), p.voice_gender.clone())
+        })
+        .unwrap_or_else(|| ("system".into(), "female".into()));
+    if output != "elevenlabs" {
+        return (output, None);
+    }
+    let audio = tauri::async_runtime::spawn_blocking(move || elevenlabs(&text, &gender).map(|mp3| base64(&mp3)))
+        .await
+        .ok()
+        .flatten();
+    (output, audio)
+}
+
 /// The pill says it has finished speaking (`id`), or the island answers a question.
 #[tauri::command]
 pub fn voice_done(id: u64, text: Option<String>) {

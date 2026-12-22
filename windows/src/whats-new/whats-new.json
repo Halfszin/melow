@@ -2,6 +2,46 @@
   "about": "What's new, shown once in the island after Maru updates itself (src/whats-new/). Every Windows and Linux release adds its entry here, in the 14 languages: 1 to 4 items, a short title and one line each, an icon from scripts/test-whats-new.py. python3 scripts/test-whats-new.py checks it.",
   "releases": [
     {
+      "version": "0.9.3",
+      "items": [
+        {
+          "icon": "bug",
+          "title": {
+            "en": "ElevenLabs voice works again",
+            "zh-Hans": "ElevenLabs 语音恢复正常",
+            "hi": "ElevenLabs आवाज़ फिर काम करती है",
+            "es": "La voz de ElevenLabs vuelve a funcionar",
+            "ar": "صوت ElevenLabs يعمل من جديد",
+            "fr": "La voix ElevenLabs remarche",
+            "bn": "ElevenLabs ভয়েস আবার কাজ করে",
+            "pt-BR": "A voz do ElevenLabs voltou a funcionar",
+            "ru": "Голос ElevenLabs снова работает",
+            "id": "Suara ElevenLabs berfungsi lagi",
+            "de": "Die ElevenLabs-Stimme geht wieder",
+            "tr": "ElevenLabs sesi yeniden çalışıyor",
+            "ko": "ElevenLabs 음성이 다시 작동해요",
+            "ja": "ElevenLabs の音声が再び使えます"
+          },
+          "detail": {
+            "en": "“OK Maru” and Jarvis mode's good morning now speak with your ElevenLabs voice.",
+            "zh-Hans": "“OK Maru”和 Jarvis 模式的早安现在使用你的 ElevenLabs 语音。",
+            "hi": "“OK Maru” और Jarvis मोड का सुप्रभात अब आपकी ElevenLabs आवाज़ में बोलते हैं।",
+            "es": "“OK Maru” y los buenos días del modo Jarvis hablan con tu voz de ElevenLabs.",
+            "ar": "“OK Maru” وتحية صباح وضع Jarvis يتحدثان الآن بصوت ElevenLabs.",
+            "fr": "« OK Maru » et le bonjour du mode Jarvis parlent avec ta voix ElevenLabs.",
+            "bn": "“OK Maru” ও Jarvis মোডের সুপ্রভাত এখন আপনার ElevenLabs ভয়েসে বলে।",
+            "pt-BR": "O “OK Maru” e o bom dia do modo Jarvis agora falam com a sua voz do ElevenLabs.",
+            "ru": "«OK Maru» и утреннее приветствие Jarvis теперь звучат голосом ElevenLabs.",
+            "id": "“OK Maru” dan sapaan pagi mode Jarvis kini memakai suara ElevenLabs Anda.",
+            "de": "„OK Maru“ und das Guten Morgen im Jarvis-Modus sprechen mit deiner ElevenLabs-Stimme.",
+            "tr": "“OK Maru” ve Jarvis modunun günaydını artık ElevenLabs sesinle konuşuyor.",
+            "ko": "“OK Maru”와 Jarvis 모드의 아침 인사가 ElevenLabs 음성으로 말해요.",
+            "ja": "「OK Maru」と Jarvis モードのおはようが ElevenLabs の声で話します。"
+          }
+        }
+      ]
+    },
+    {
       "version": "0.9.2",
       "items": [
         {
