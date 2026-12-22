@@ -2,6 +2,46 @@
   "about": "What's new, shown once in the island after Maru updates itself (src/whats-new/). Every Windows and Linux release adds its entry here, in the 14 languages: 1 to 4 items, a short title and one line each, an icon from scripts/test-whats-new.py. python3 scripts/test-whats-new.py checks it.",
   "releases": [
     {
+      "version": "0.9.6",
+      "items": [
+        {
+          "icon": "paint",
+          "title": {
+            "en": "Maru in the Start menu",
+            "zh-Hans": "开始菜单里叫 Maru",
+            "hi": "स्टार्ट मेनू में Maru",
+            "es": "Maru en el menú Inicio",
+            "ar": "Maru في قائمة ابدأ",
+            "fr": "Maru dans le menu Démarrer",
+            "bn": "স্টার্ট মেনুতে Maru",
+            "pt-BR": "Maru no menu Iniciar",
+            "ru": "Maru в меню «Пуск»",
+            "id": "Maru di menu Start",
+            "de": "Maru im Startmenü",
+            "tr": "Başlat menüsünde Maru",
+            "ko": "시작 메뉴에 Maru",
+            "ja": "スタートメニューに Maru"
+          },
+          "detail": {
+            "en": "The shortcut and the installed apps list now say Maru instead of Kohako.",
+            "zh-Hans": "快捷方式和已安装应用列表现在显示 Maru，而不是 Kohako。",
+            "hi": "शॉर्टकट और इंस्टॉल ऐप सूची में अब Kohako की जगह Maru दिखता है।",
+            "es": "El acceso directo y la lista de apps instaladas dicen Maru en vez de Kohako.",
+            "ar": "الاختصار وقائمة التطبيقات المثبتة تعرض Maru بدل Kohako.",
+            "fr": "Le raccourci et la liste des apps installées affichent Maru au lieu de Kohako.",
+            "bn": "শর্টকাট ও ইনস্টল করা অ্যাপের তালিকায় এখন Kohako-র বদলে Maru।",
+            "pt-BR": "O atalho e a lista de apps instalados agora mostram Maru em vez de Kohako.",
+            "ru": "Ярлык и список приложений теперь показывают Maru вместо Kohako.",
+            "id": "Pintasan dan daftar aplikasi kini menampilkan Maru, bukan Kohako.",
+            "de": "Verknüpfung und App-Liste zeigen jetzt Maru statt Kohako.",
+            "tr": "Kısayol ve yüklü uygulamalar listesi artık Kohako yerine Maru diyor.",
+            "ko": "바로 가기와 설치된 앱 목록에 Kohako 대신 Maru가 보여요.",
+            "ja": "ショートカットとアプリ一覧が Kohako ではなく Maru になりました。"
+          }
+        }
+      ]
+    },
+    {
       "version": "0.9.5",
       "items": [
         {
