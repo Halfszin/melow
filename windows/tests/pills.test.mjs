@@ -346,3 +346,13 @@ test("the Claude Code idle card keeps the agent title when the task has a projec
   assert.ok(!card.textContent.includes("my-project"));
   assert.ok(card.textContent.includes("Open Visual Studio Code"));
 });
+
+test("settings hide the advanced pills unless asked for or already in use", async () => {
+  const { listedInSettings } = await import("../src/core/pills.ts");
+  const d = { showAdvanced: false, mainPill: "integration_claude", activeIntegrations: ["integration_github"] };
+  assert.equal(listedInSettings("integration_spotify", d), true);
+  assert.equal(listedInSettings("integration_stripe", d), false);
+  assert.equal(listedInSettings("integration_github", d), true);
+  assert.equal(listedInSettings("agent_cursor", { ...d, mainPill: "agent_cursor" }), true);
+  assert.equal(listedInSettings("integration_stripe", { ...d, showAdvanced: true }), true);
+});

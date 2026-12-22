@@ -138,6 +138,8 @@ pub struct Settings {
     /// How the battery shows: "dot" or "ring". Kept as it comes, like `closed_island`:
     /// the island reads what it doesn't know as "dot".
     pub battery_style: String,
+    /// Settings list every pill, agent and chat provider, not only the everyday ones.
+    pub show_advanced: bool,
 }
 
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -217,6 +219,7 @@ impl Default for Settings {
             game_mode_all_fullscreen: false,
             show_battery: true,
             battery_style: "dot".into(),
+            show_advanced: false,
         }
     }
 }
@@ -526,7 +529,8 @@ mod tests {
   "gameMode": false,
   "gameModeAllFullscreen": true,
   "showBattery": false,
-  "batteryStyle": "ring"
+  "batteryStyle": "ring",
+  "showAdvanced": true
 }"##;
 
     fn custom() -> Value {
@@ -1066,6 +1070,7 @@ mod tests {
                 "gameModeAllFullscreen",
                 "showBattery",
                 "batteryStyle",
+                "showAdvanced",
             ]
         );
         let _ = std::fs::remove_dir_all(&dir);

@@ -123,6 +123,7 @@ export interface Settings {
   showBattery: boolean;
   /** How the battery shows: "dot" (a coloured dot) or "ring" (an arc that empties). */
   batteryStyle: string;
+  showAdvanced: boolean;
   absenceInterval: number;
   /** Declared pills next to the main one (at most 4), in the order they were added. */
   activeIntegrations: string[];
@@ -202,6 +203,7 @@ export const DEFAULT_SETTINGS: Settings = {
   gameModeAllFullscreen: false,
   showBattery: true,
   batteryStyle: "dot",
+  showAdvanced: false,
   absenceInterval: 180,
   activeIntegrations: [
     "integration_resend", "integration_n8n", "integration_vercel", "integration_github",

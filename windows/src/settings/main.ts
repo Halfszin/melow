@@ -15,7 +15,7 @@ import { closedIsland } from "../core/closed";
 import type { UpdateStatus } from "../core/update";
 import { SOUND_NAMES } from "../core/sound";
 import {
-  MAX_DECLARED, PILL_CATEGORIES, availablePills, chooseMainPill, isComingSoon, mainPillChoices,
+  MAX_DECLARED, PILL_CATEGORIES, availablePills, chooseMainPill, isComingSoon, listedInSettings, mainPillChoices,
   sanitizeDeclared, toggleDeclared, type PillDefinition,
 } from "../core/pills";
 import { h, clear } from "../views/dom";
@@ -576,7 +576,7 @@ function activePillsSection(connected: Record<string, boolean>): HTMLElement {
     clear(groups);
     for (const cat of PILL_CATEGORIES) {
       if (cat.id === "service") continue;
-      const pills = availablePills().filter((p) => p.category === cat.id);
+      const pills = availablePills().filter((p) => p.category === cat.id && listedInSettings(p.id, settings));
       if (pills.length === 0) continue;
       groups.append(h("div", { class: "pill-group" }, h("h3", { text: t(cat.title) }), ...pills.map(row)));
     }
@@ -638,7 +638,8 @@ function chatProvidersSection(
   keyChanged: (key: string, on: boolean) => void,
 ): HTMLElement {
   const list = h("div", { style: "display:flex;flex-direction:column;gap:8px" });
-  for (const def of CLOUD) {
+  // OpenAI and OpenRouter only with the advanced features, or once a key is saved.
+  for (const def of CLOUD.filter((d) => d.id === "google" || settings.showAdvanced || present[providerDef(d.id).key!])) {
     const p = providerDef(def.id);
     const key = p.key!;
     const input = h("input", {
@@ -743,7 +744,9 @@ function localSection(customKey: boolean): HTMLElement {
   );
   const redraw = () => {
     clear(body);
-    for (const id of Object.keys(LOCAL) as LocalId[]) body.append(serverBlock(id));
+    // LM Studio and any other server only with the advanced features, or once connected.
+    const shown = (Object.keys(LOCAL) as LocalId[]).filter((id) => id === "ollama" || settings.showAdvanced || !!settings[`${id as "lmstudio" | "custom"}Url`].trim());
+    for (const id of shown) body.append(serverBlock(id));
   };
 
   function serverBlock(id: LocalId): HTMLElement {
@@ -923,7 +926,7 @@ function integrationsSection(present: Record<string, boolean>): HTMLElement {
   declaredViews.push(updateNote);
 
   const offered = new Set(availablePills().map((p) => p.id));
-  for (const def of INTEGRATIONS.filter((d) => offered.has(d.id))) {
+  for (const def of INTEGRATIONS.filter((d) => offered.has(d.id) && listedInSettings(d.id, settings))) {
     const active = settings.activeIntegrations.includes(def.id);
     const sw = h("button", { class: active ? "switch on" : "switch" });
     sw.addEventListener("click", () => {
@@ -997,7 +1000,7 @@ function integrationsSection(present: Record<string, boolean>): HTMLElement {
 
 /** WhatsApp (experimental), under the other integrations: its pill is turned on from its own switch. */
 function whatsappSections(): HTMLElement[] {
-  if (!availablePills().some((p) => p.id === WHATSAPP_ID)) return [];
+  if (!availablePills().some((p) => p.id === WHATSAPP_ID) || !listedInSettings(WHATSAPP_ID, settings)) return [];
   return [whatsappSection({
     toggle,
     maxPills: MAX_ACTIVE,
@@ -1185,6 +1188,11 @@ function generalSection(): HTMLElement {
       ),
       h("div", { class: "hint", text: t("Also videos, slideshows and any other app in full screen, not only games.") }),
     ] : []),
+    h("div", { class: "row" },
+      h("label", { text: t("Show advanced features") }),
+      toggle(settings.showAdvanced, (v) => { settings.showAdvanced = v; void save(); void render(); }),
+    ),
+    h("div", { class: "hint", text: t("Developer integrations (GitHub, Vercel, Stripe…), more coding agents and more chat providers. Ones already in use always show.") }),
     h("div", { class: "row" },
       h("label", { text: t("Closed island shows") }),
       closed,
@@ -1614,7 +1622,7 @@ async function render() {
   const sections: Partial<Record<PageId, () => HTMLElement[]>> = {
     general: () => [generalSection()],
     pills: () => [activePillsSection(connected)],
-    agents: () => [claudeSection(status), agentsSection(agents), planSection(status)],
+    agents: () => [claudeSection(status), agentsSection(agents?.filter((a) => a.installed || listedInSettings(`agent_${a.id}`, settings)) ?? null), planSection(status)],
     chat: () => [subscriptionsSection(), apiSection(hasKey, claudeRelay), chatProvidersSection(chatKeys, keyChanged), localSection(customKey)],
     integrations: () => [integrationsSection(present), ...whatsappSections()],
     phone: () => [phoneSection(settings.phoneLink ?? false, toggle, settings)],

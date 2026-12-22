@@ -8163,6 +8163,36 @@
       "tr": "Henüz yanıt verecek bir yapay zekâ yok. Bu bilgisayarda ücretsiz olanı için Ollama'yı (ollama.com) kurun ya da Ayarlar'dan bir Claude anahtarı ekleyin.",
       "ko": "아직 답할 AI가 없어요. 이 PC에서 무료로 쓰려면 Ollama(ollama.com)를 설치하거나 설정에서 Claude 키를 추가하세요.",
       "ja": "まだ答えられる AI がありません。この PC で無料で使うには Ollama（ollama.com）を入れるか、設定で Claude のキーを追加してください。"
+    },
+    "Show advanced features": {
+      "zh-Hans": "显示高级功能",
+      "hi": "उन्नत सुविधाएँ दिखाएँ",
+      "es": "Mostrar funciones avanzadas",
+      "ar": "إظهار الميزات المتقدمة",
+      "fr": "Afficher les fonctions avancées",
+      "bn": "উন্নত বৈশিষ্ট্য দেখান",
+      "pt-BR": "Mostrar recursos avançados",
+      "ru": "Показывать расширенные функции",
+      "id": "Tampilkan fitur lanjutan",
+      "de": "Erweiterte Funktionen zeigen",
+      "tr": "Gelişmiş özellikleri göster",
+      "ko": "고급 기능 보기",
+      "ja": "詳細機能を表示"
+    },
+    "Developer integrations (GitHub, Vercel, Stripe…), more coding agents and more chat providers. Ones already in use always show.": {
+      "zh-Hans": "开发者集成（GitHub、Vercel、Stripe…）、更多编程代理和更多聊天提供方。已在使用的始终显示。",
+      "hi": "डेवलपर इंटीग्रेशन (GitHub, Vercel, Stripe…), और कोडिंग एजेंट और चैट प्रदाता। जो पहले से उपयोग में हैं वे हमेशा दिखते हैं।",
+      "es": "Integraciones para desarrolladores (GitHub, Vercel, Stripe…), más agentes de código y más proveedores de chat. Los que ya usas siempre aparecen.",
+      "ar": "تكاملات المطورين (GitHub وVercel وStripe…) ومزيد من وكلاء البرمجة ومزودي الدردشة. ما تستخدمه يظهر دائمًا.",
+      "fr": "Intégrations pour développeurs (GitHub, Vercel, Stripe…), plus d'agents de code et de fournisseurs de chat. Ceux déjà utilisés restent visibles.",
+      "bn": "ডেভেলপার ইন্টিগ্রেশন (GitHub, Vercel, Stripe…), আরও কোডিং এজেন্ট ও চ্যাট প্রদানকারী। যেগুলো ব্যবহারে আছে সেগুলো সবসময় দেখায়।",
+      "pt-BR": "Integrações de programador (GitHub, Vercel, Stripe…), mais agentes de código e mais provedores de chat. Os que você já usa sempre aparecem.",
+      "ru": "Интеграции для разработчиков (GitHub, Vercel, Stripe…), другие агенты и провайдеры чата. Уже используемые видны всегда.",
+      "id": "Integrasi pengembang (GitHub, Vercel, Stripe…), lebih banyak agen kode dan penyedia chat. Yang sudah dipakai selalu tampil.",
+      "de": "Entwickler-Integrationen (GitHub, Vercel, Stripe…), weitere Coding-Agenten und Chat-Anbieter. Bereits genutzte bleiben sichtbar.",
+      "tr": "Geliştirici entegrasyonları (GitHub, Vercel, Stripe…), daha fazla kod ajanı ve sohbet sağlayıcısı. Kullanımdakiler her zaman görünür.",
+      "ko": "개발자 연동(GitHub, Vercel, Stripe…), 더 많은 코딩 에이전트와 채팅 제공자. 이미 쓰는 항목은 항상 보여요.",
+      "ja": "開発者向け連携（GitHub、Vercel、Stripe…）、ほかのコーディングエージェントとチャット提供元。使用中のものは常に表示されます。"
     }
   }
 }

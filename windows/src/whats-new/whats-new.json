@@ -2,6 +2,46 @@
   "about": "What's new, shown once in the island after Maru updates itself (src/whats-new/). Every Windows and Linux release adds its entry here, in the 14 languages: 1 to 4 items, a short title and one line each, an icon from scripts/test-whats-new.py. python3 scripts/test-whats-new.py checks it.",
   "releases": [
     {
+      "version": "0.9.5",
+      "items": [
+        {
+          "icon": "paint",
+          "title": {
+            "en": "Simpler Settings",
+            "zh-Hans": "更简洁的设置",
+            "hi": "सरल सेटिंग्स",
+            "es": "Ajustes más simples",
+            "ar": "إعدادات أبسط",
+            "fr": "Réglages plus simples",
+            "bn": "সহজ সেটিংস",
+            "pt-BR": "Ajustes mais simples",
+            "ru": "Настройки проще",
+            "id": "Pengaturan lebih sederhana",
+            "de": "Einfachere Einstellungen",
+            "tr": "Daha sade Ayarlar",
+            "ko": "더 간단한 설정",
+            "ja": "シンプルな設定"
+          },
+          "detail": {
+            "en": "Developer integrations and rarely used agents hide behind “Show advanced features”.",
+            "zh-Hans": "开发者集成和少用的代理收进“显示高级功能”。",
+            "hi": "डेवलपर इंटीग्रेशन और कम इस्तेमाल एजेंट “उन्नत सुविधाएँ दिखाएँ” में छिपे हैं।",
+            "es": "Las integraciones de desarrollador y agentes poco usados van a “Mostrar funciones avanzadas”.",
+            "ar": "تكاملات المطورين والوكلاء النادرة مخفية خلف «إظهار الميزات المتقدمة».",
+            "fr": "Intégrations pour développeurs et agents rares passent sous « Afficher les fonctions avancées ».",
+            "bn": "ডেভেলপার ইন্টিগ্রেশন ও কম ব্যবহৃত এজেন্ট “উন্নত বৈশিষ্ট্য দেখান”-এ লুকানো।",
+            "pt-BR": "Integrações de programador e agentes pouco usados ficam em “Mostrar recursos avançados”.",
+            "ru": "Интеграции для разработчиков и редкие агенты скрыты за «Расширенными функциями».",
+            "id": "Integrasi pengembang dan agen jarang dipakai ada di “Tampilkan fitur lanjutan”.",
+            "de": "Entwickler-Integrationen und seltene Agenten stecken hinter „Erweiterte Funktionen“.",
+            "tr": "Geliştirici entegrasyonları ve az kullanılan ajanlar “Gelişmiş özellikler”de.",
+            "ko": "개발자 연동과 잘 안 쓰는 에이전트는 “고급 기능 보기”에 숨겼어요.",
+            "ja": "開発者向け連携と使用頻度の低いエージェントは「詳細機能を表示」に。"
+          }
+        }
+      ]
+    },
+    {
       "version": "0.9.4",
       "items": [
         {

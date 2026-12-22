@@ -148,6 +148,19 @@ export const PILL_CATALOG: readonly PillDefinition[] = [
     subtitle: N_("Integration"), source: "n8n", support: "yes", connect: none },
 ];
 
+/** Pills for developers or rarely used: Settings lists them only with "Show advanced features" on. */
+export const ADVANCED_PILLS: ReadonlySet<string> = new Set([
+  "agent_cursor", "agent_copilot", "agent_muse", "agent_opencode", "agent_amp", "agent_hermes",
+  "ai_openai", "ai_lmstudio",
+  "integration_resend", "integration_n8n", "integration_vercel", "integration_github", "integration_gitlab",
+  "integration_gitea", "integration_notion", "integration_calcom", "integration_stripe", "integration_whatsapp",
+]);
+
+/** Whether Settings lists `id`: an everyday pill, advanced ones shown, or one already in use. */
+export function listedInSettings(id: string, d: { showAdvanced: boolean; mainPill: string; activeIntegrations: string[] }): boolean {
+  return d.showAdvanced || !ADVANCED_PILLS.has(id) || d.mainPill === id || d.activeIntegrations.includes(id);
+}
+
 /** The always-on pill unless the user picks another workspace tool. */
 export const DEFAULT_MAIN_PILL = "integration_claude";
 
