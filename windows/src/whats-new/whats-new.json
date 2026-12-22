@@ -2,6 +2,46 @@
   "about": "What's new, shown once in the island after Maru updates itself (src/whats-new/). Every Windows and Linux release adds its entry here, in the 14 languages: 1 to 4 items, a short title and one line each, an icon from scripts/test-whats-new.py. python3 scripts/test-whats-new.py checks it.",
   "releases": [
     {
+      "version": "0.9.4",
+      "items": [
+        {
+          "icon": "sparkles",
+          "title": {
+            "en": "Jarvis searches without AI",
+            "zh-Hans": "Jarvis 无需 AI 也能搜索",
+            "hi": "Jarvis बिना AI के खोजता है",
+            "es": "Jarvis busca sin IA",
+            "ar": "Jarvis يبحث بدون ذكاء اصطناعي",
+            "fr": "Jarvis cherche sans IA",
+            "bn": "Jarvis AI ছাড়াই খোঁজে",
+            "pt-BR": "Jarvis pesquisa sem IA",
+            "ru": "Jarvis ищет без ИИ",
+            "id": "Jarvis mencari tanpa AI",
+            "de": "Jarvis sucht ohne KI",
+            "tr": "Jarvis yapay zekâsız arar",
+            "ko": "Jarvis가 AI 없이 검색해요",
+            "ja": "Jarvis が AI なしで検索"
+          },
+          "detail": {
+            "en": "With no AI to answer, a question gets the summary of a Wikipedia article.",
+            "zh-Hans": "没有 AI 回答时，问题会得到维基百科文章的摘要。",
+            "hi": "जवाब देने को AI न हो तो सवाल पर Wikipedia लेख का सारांश मिलता है।",
+            "es": "Sin IA para responder, la pregunta recibe el resumen de un artículo de Wikipedia.",
+            "ar": "عند غياب الذكاء الاصطناعي يحصل السؤال على ملخص مقالة من ويكيبيديا.",
+            "fr": "Sans IA pour répondre, la question reçoit le résumé d'un article Wikipédia.",
+            "bn": "উত্তর দেওয়ার AI না থাকলে প্রশ্নে উইকিপিডিয়া নিবন্ধের সারাংশ আসে।",
+            "pt-BR": "Sem IA para responder, a pergunta recebe o resumo de um artigo da Wikipédia.",
+            "ru": "Без ИИ на вопрос приходит краткое содержание статьи из Википедии.",
+            "id": "Tanpa AI, pertanyaan dijawab dengan ringkasan artikel Wikipedia.",
+            "de": "Ohne KI bekommt eine Frage die Zusammenfassung eines Wikipedia-Artikels.",
+            "tr": "Yanıtlayacak yapay zekâ yoksa soruya bir Vikipedi maddesinin özeti gelir.",
+            "ko": "답할 AI가 없으면 위키백과 문서 요약을 보여줘요.",
+            "ja": "答える AI がないときは、Wikipedia の記事の要約を表示します。"
+          }
+        }
+      ]
+    },
+    {
       "version": "0.9.3",
       "items": [
         {

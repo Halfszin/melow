@@ -1099,6 +1099,7 @@ pub fn run() {
             screen::screen_weather,
             screen::screen_news,
             screen::screen_name,
+            screen::screen_search,
             voice::voice_say_native,
             voice::voice_for_screen,
             update::update_status,

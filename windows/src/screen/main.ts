@@ -2,7 +2,8 @@
 // weather and headlines. Weather asks Open-Meteo only once a city is typed, and
 // headlines ask Google News only after the button is clicked. The first time it
 // opens each day, Maru says good morning: weather, today's reminders and the top
-// headline, in the system's voice.
+// headline, in the system's voice. A question no AI can answer gets Wikipedia's
+// summary instead.
 
 import { invoke } from "@tauri-apps/api/core";
 import { Bridge, onEvent } from "../core/bridge";
@@ -115,7 +116,12 @@ async function ask(query: string) {
     const text = (await localCommand(query)) ?? (await Bridge.chatSend(query, null)).text;
     renderMarkdown($("answer"), text);
   } catch (err) {
-    $("answer").textContent = String(err).replace(/^Error:\s*/, "");
+    // No AI answered: Wikipedia's summary instead, else why there was no answer.
+    try {
+      renderMarkdown($("answer"), await invoke<string>("screen_search", { query, lang: language() }));
+    } catch {
+      $("answer").textContent = String(err).replace(/^Error:\s*/, "");
+    }
   }
   setPhase("idle");
   drawReminders();

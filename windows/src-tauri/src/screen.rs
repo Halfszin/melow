@@ -61,7 +61,12 @@ pub fn hide_screen(app: AppHandle) {
 }
 
 async fn get(url: &str, query: &[(&str, &str)]) -> Result<String, String> {
-    let client = reqwest::Client::builder().timeout(Duration::from_secs(10)).build().map_err(|e| e.to_string())?;
+    // Wikipedia refuses requests without a user agent.
+    let client = reqwest::Client::builder()
+        .timeout(Duration::from_secs(10))
+        .user_agent("Maru (desktop app)")
+        .build()
+        .map_err(|e| e.to_string())?;
     let response = client.get(url).query(query).send().await.and_then(|r| r.error_for_status()).map_err(|e| e.to_string())?;
     response.text().await.map_err(|e| e.to_string())
 }
@@ -143,8 +148,38 @@ pub async fn screen_news() -> Result<Vec<String>, String> {
     Ok(titles(&rss))
 }
 
+/// A question with no AI to answer it: the summary of the best Wikipedia
+/// article in the interface language, as Markdown with its source.
+#[tauri::command]
+pub async fn screen_search(query: String, lang: String) -> Result<String, String> {
+    let lang = lang.split('-').next().filter(|l| l.chars().all(|c| c.is_ascii_lowercase())).unwrap_or("pt").to_string();
+    let host = format!("https://{lang}.wikipedia.org");
+    let found: Value = serde_json::from_str(
+        &get(&format!("{host}/w/api.php"), &[("action", "query"), ("list", "search"), ("srsearch", &query), ("srlimit", "1"), ("format", "json")]).await?,
+    )
+    .map_err(|e| e.to_string())?;
+    let title = found["query"]["search"][0]["title"].as_str().ok_or("not found")?.to_string();
+    let page: Value = serde_json::from_str(&get(&format!("{host}/api/rest_v1/page/summary/{}", title.replace(' ', "_")), &[]).await?)
+        .map_err(|e| e.to_string())?;
+    summary(&page).ok_or_else(|| "not found".into())
+}
+
+fn summary(page: &Value) -> Option<String> {
+    let extract = page["extract"].as_str().filter(|s| !s.trim().is_empty())?;
+    let title = page["title"].as_str().unwrap_or_default();
+    let link = page["content_urls"]["desktop"]["page"].as_str().unwrap_or_default();
+    Some(format!("**{title}**\n\n{extract}\n\n[Wikipedia]({link})"))
+}
+
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn the_answer_is_the_summary_with_its_source() {
+        let page = serde_json::json!({ "title": "Gato", "extract": "O gato é um mamífero.", "content_urls": { "desktop": { "page": "https://pt.wikipedia.org/wiki/Gato" } } });
+        assert_eq!(super::summary(&page).unwrap(), "**Gato**\n\nO gato é um mamífero.\n\n[Wikipedia](https://pt.wikipedia.org/wiki/Gato)");
+        assert_eq!(super::summary(&serde_json::json!({ "title": "Vazio", "extract": " " })), None);
+    }
+
     #[test]
     fn headlines_come_from_the_items_only() {
         let rss = "<title>Feed</title><item><title>A &amp; B</title></item><item><title><![CDATA[C]]></title></item>";
